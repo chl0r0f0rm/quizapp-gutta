@@ -1,0 +1,55 @@
+body { min-height: 100dvh; height: 100dvh; background-size: 320px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+
+/* ---------- inngang ---------- */
+#inngang { font-size: 1rem; max-width: 26rem; margin: 0 auto; min-height: 100dvh; padding: 1rem; display: flex; flex-direction: column; gap: .8rem; }
+#logo { max-width: 18rem; margin: 0 auto; width: 100%; transform: rotate(-3deg); }
+#inngang label, legend { font: 700 1.15rem/1.2 var(--komisk); padding: 0; }
+#navn { font-size: 1.5rem; font-weight: 700; padding: .5rem .7rem; width: 100%; border: 4px inset var(--gull); background: #fff; }
+fieldset { border: 0; padding: 0; margin: 0; }
+#figurer { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .5rem; }
+#figurer label { position: relative; display: block; padding: .4rem; background: #fff; border: 4px solid #999; }
+#figurer .figur { height: 4.6rem; }
+#figurer input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; }
+#figurer label:has(:checked) { border-color: var(--rod); background: var(--neon); transform: rotate(-3deg) scale(1.04); }
+#figurer label:has(:focus-visible) { outline: 4px solid #00e5ff; }
+#feil { margin: 0; color: #b00015; font-weight: 700; }
+#feil:empty { display: none; }
+#inngang .knapp { font-size: 1.8rem; width: 100%; }
+
+/* ---------- spillet ---------- */
+#spill { height: 100dvh; display: grid; grid-template-rows: auto minmax(min(5.4rem, 12dvh), auto) minmax(0, 1fr); padding-bottom: env(safe-area-inset-bottom); }
+header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; background: var(--blekk); color: #fff; padding: .4rem .9rem; padding-top: max(.4rem, env(safe-area-inset-top)); border-bottom: 5px ridge var(--gull); }
+#meg { display: flex; align-items: center; gap: .5rem; font: 700 1.2rem/1.1 var(--komisk); min-width: 0; overflow-wrap: anywhere; }
+#meg .figur { width: 2.6rem; height: 2.6rem; flex: none; background: #fff; border-radius: 50%; }
+#poeng { font: 900 1.9rem/1 var(--meme); color: var(--gull); white-space: nowrap; }
+#beskjed { font-size: clamp(1.6rem, 8vw, 2.6rem); padding: .6rem .8rem; display: grid; place-content: center; }
+#beskjed small { display: block; font-size: .56em; margin-top: .3em; -webkit-text-stroke-width: .2em; }
+#beskjed.ny { animation: smell .4s cubic-bezier(.2, 1.8, .4, 1); }
+@keyframes smell { from { transform: scale(2.4) rotate(-10deg); } }
+#flate { min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: .5rem; }
+
+.valg { width: 100%; height: 100%; max-width: 34rem; display: grid; grid-auto-rows: minmax(0, 1fr); gap: .6rem; }
+.valg button { display: flex; align-items: center; gap: .8rem; text-align: left; width: 100%; min-height: 0; color: #111; background: var(--krem); border: 5px outset var(--gull); font: 700 clamp(1rem, min(5.2vw, 3dvh), 1.6rem)/1.15 var(--brod); padding: .2rem .9rem .2rem .5rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.valg svg { flex: none; height: min(100%, 6.4rem); width: auto; max-width: 30%; pointer-events: none; }
+.valg text { font-family: var(--meme); }
+.valg button:not(:disabled) svg { animation: dingle .6s ease-in-out infinite alternate; transform-origin: 50% 8%; }
+.valg button:nth-child(even) svg { animation-delay: -.3s; }
+.valg button:active { border-style: inset; background: var(--neon); }
+.valg.laast button { opacity: .75; filter: grayscale(.7); }
+@keyframes dingle { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+
+.lobbylyd { display: grid; justify-items: center; gap: .8rem; }
+.lobbylyd .knapp { font-size: 1.4rem; }
+.lobbylyd p { margin: 0; background: var(--krem); border: 3px solid #111; padding: .5rem .8rem; max-width: 20rem; text-align: center; font-family: var(--komisk); }
+.stor { width: min(70vw, 45dvh); height: min(70vw, 45dvh); }
+.stor .figur { animation: vift .6s ease-in-out infinite alternate; }
+@keyframes vift { from { transform: rotate(-7deg); } to { transform: rotate(7deg) scale(1.05); } }
+
+#brudd { position: fixed; inset: auto 0 0; background: #111; color: var(--neon); padding: .8rem; text-align: center; font-weight: 700; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #spill { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }
+  #beskjed { font-size: 1.5rem; padding-block: .2rem; }
+  #flate { grid-column: 1 / -1; }
+  .valg { grid-template-columns: 1fr 1fr; max-width: none; }
+}

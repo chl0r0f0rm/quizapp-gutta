@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julequiz for gutta – storskjerm</title>
+<link rel="stylesheet" href="/felles.css">
+<link rel="stylesheet" href="/tv.css">
+</head>
+<body>
+<canvas id="sno" aria-hidden="true"></canvas>
+
+<main id="scene"></main>
+
+<aside id="stilling" aria-label="Poeng" hidden></aside>
+
+<div id="reaksjon" aria-live="assertive" hidden></div>
+<canvas id="konfetti" aria-hidden="true"></canvas>
+
+<div id="klikk">Klikk hvor som helst for fullskjerm og lyd</div>
+<div id="brudd" role="status" hidden>Mistet kontakten med quizen. Prøver igjen …</div>
+
+<script type="module" src="/tv.js"></script>
+</body>
+</html>

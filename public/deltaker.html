@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7d0010">
+<title>Julequiz for gutta</title>
+<link rel="stylesheet" href="/felles.css">
+<link rel="stylesheet" href="/deltaker.css">
+</head>
+<body>
+<form id="inngang" class="ramme" hidden>
+  <div id="logo"></div>
+  <label for="navn">Hva heter laget?</label>
+  <input id="navn" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" required>
+  <fieldset><legend>Hvem er dere innerst inne?</legend><div id="figurer"></div></fieldset>
+  <p id="feil" role="alert"></p>
+  <button class="knapp">Inn i varmen</button>
+</form>
+
+<main id="spill" hidden>
+  <header><span id="meg"></span><strong id="poeng"></strong></header>
+  <div id="beskjed" class="meme" aria-live="polite"></div>
+  <div id="flate"></div>
+</main>
+<div id="brudd" role="status" hidden>Mistet kontakten. Prøver igjen …</div>
+<script type="module" src="/deltaker.js"></script>
+</body>
+</html>

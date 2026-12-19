@@ -1,0 +1,81 @@
+/* Gamemasterens arbeidsflate: genser rundt kanten, ro i midten. */
+body { min-height: 100dvh; height: auto; display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; padding: 1rem; background-size: 320px; font-size: 1rem; }
+
+header { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--blekk); color: #fff; border: 4px ridge var(--gull); padding: .6rem 1rem; }
+header h1 { margin: 0; font: 900 1.9rem/1 var(--meme); text-transform: uppercase; color: var(--gull); }
+header p { margin: 0; flex: 1; min-width: 12rem; font-family: var(--komisk); }
+.liten { font-size: 1.05rem; }
+
+main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr); gap: 1rem; align-items: start; }
+.kort { background: var(--krem); border: 5px ridge var(--gull); box-shadow: 0 0 0 3px var(--morkrod); padding: 1rem 1.2rem; }
+.kort h2 { margin: 0 0 .6rem; font: 900 1.4rem/1.1 var(--meme); text-transform: uppercase; color: var(--rod); }
+
+.status { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--gronn); color: #fff; padding: .6rem .9rem; font-weight: 700; font-size: 1.15rem; }
+.status.haster { background: var(--rod); }
+.status b { font: 900 1.8rem/1 var(--meme); min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.hvor { margin: 1rem 0 .3rem; font-family: var(--komisk); color: #5a3a3a; }
+.tekst { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+.svarliste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.svarliste li { display: flex; gap: .6rem; align-items: center; padding: .5rem .7rem; background: #fff; border: 2px solid #777; }
+.svarliste b { font-family: var(--meme); }
+.svarliste .rett { background: var(--neon); border: 3px solid #0a4a00; font-weight: 700; }
+.svarliste .rett::after { content: 'Fasit'; margin-left: auto; font: 700 .85rem/1 var(--brod); background: #0a4a00; color: #fff; padding: .25rem .5rem; }
+.svarliste .strok { background: #ddd; color: #555; text-decoration: line-through; }
+.fakta { margin: 1rem 0 0; padding: .7rem .9rem; background: #fff; border-left: 6px solid var(--rosa); line-height: 1.45; }
+.fakta strong { display: block; }
+
+.lenker { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.lenker .qr svg { display: block; width: 100%; border: 3px solid #111; }
+.lenker dl { margin: 0; display: grid; gap: .7rem; }
+.lenker dt { font-weight: 700; }
+.lenker dd { margin: .15rem 0 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.lenker select { padding: .3rem; max-width: 100%; }
+.lenker small { display: block; margin-top: .2rem; line-height: 1.4; }
+
+.spillere { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; max-height: calc(100dvh - 16rem); overflow: auto; }
+.spillere li { background: #fff; border: 2px solid #111; padding: .35rem .5rem; }
+.spillere > li.borte { background: #ddd; }
+.linje { display: flex; align-items: center; gap: .5rem; }
+.linje .figur { flex: none; width: 2.2rem; height: 2.2rem; }
+.linje .navn { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.linje .navn small { display: block; font-weight: 400; color: #555; }
+.linje em { font: 900 1.5rem/1 var(--meme); min-width: 3ch; text-align: right; }
+.linje button { min-width: 2.2rem; height: 2.2rem; border: 2px outset #bbb; background: #eee; font-weight: 700; padding: 0 .4rem; }
+.linje button.ut { background: var(--rod); color: #fff; }
+.svar { margin-top: .3rem; padding: .3rem .6rem; background: #fff; border-left: 6px solid #777; }
+.svar.ja { background: #c9ffbd; border-color: #0a7a00; }
+.svar.nei { background: #ffd3d8; border-color: #c40018; }
+.svar.tom { background: none; color: #555; padding-block: 0; }
+.spillere details { margin-top: .3rem; font-size: .92rem; }
+.spillere summary { cursor: pointer; }
+.spillere ol { list-style: none; margin: .3rem 0 0; padding: 0; }
+.spillere ol li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: .5rem; border: 0; border-top: 1px solid #bbb; padding: .25rem .2rem; }
+.spillere ol .ja { background: #e4ffdd; }
+.spillere ol .nei { background: #ffe8ea; }
+.hjelp { font-size: .9rem; margin: .8rem 0 0; line-height: 1.5; }
+kbd { background: #fff; border: 1px solid #555; border-bottom-width: 3px; padding: 0 .35rem; font: inherit; }
+
+footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--blekk); color: #fff; border: 4px ridge var(--gull); padding: .7rem 1rem; }
+#melding { flex: 1; min-width: 8rem; color: var(--neon); font-family: var(--komisk); }
+#valgene { display: flex; gap: 1rem; flex-wrap: wrap; }
+#valgene select { color: #111; background: #fff; padding: .3rem; }
+#videre { font-size: 1.8rem; min-width: 14rem; }
+
+#kode { place-self: center; display: grid; gap: 1rem; text-align: center; }
+#kode input { font-size: 2rem; width: 6ch; text-align: center; margin: 0 auto; }
+
+@media (max-width: 800px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .svarliste, .lenker { grid-template-columns: minmax(0, 1fr); }
+  .lenker .qr { max-width: 11rem; }
+}
+
+/* På laptop får hele flaten plass uten at siden ruller. Bare lagene ruller. */
+@media (min-width: 801px) {
+  body { height: 100dvh; grid-template-rows: auto minmax(0, 1fr) auto; }
+  main { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .kort { max-height: 100%; overflow: auto; }
+  .spillere { max-height: none; overflow: visible; }
+  footer { position: static; padding-block: .4rem; }
+  #videre { font-size: 1.5rem; }
+}

@@ -1,0 +1,78 @@
+:root {
+  --rod: #e2001a;
+  --morkrod: #7d0010;
+  --gronn: #00812f;
+  --neon: #39ff14;
+  --gull: #ffd500;
+  --rosa: #ff00a8;
+  --krem: #fffbe8;
+  --blekk: #150305;
+  --meme: Impact, Haettenschweiler, 'HelveticaNeue-CondensedBlack', 'Anton', 'Arial Narrow Bold', 'Roboto Condensed', sans-serif-condensed, sans-serif;
+  --komisk: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Comic Neue', casual, cursive;
+  --brod: Verdana, 'DejaVu Sans', Geneva, Tahoma, sans-serif;
+}
+
+/* Impact finnes bare i én vekt. Uten dette smører nettleseren den ut så tallene gror igjen. */
+*, *::before, *::after { box-sizing: border-box; font-synthesis-weight: none; }
+html, body { height: 100%; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: var(--brod);
+  color: var(--blekk);
+  background: var(--rod) url(/genser.svg) center top;
+  -webkit-text-size-adjust: 100%;
+}
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 4px solid #00e5ff; outline-offset: 3px; }
+
+.figur { display: block; width: 100%; height: 100%; overflow: visible; }
+.wordart { display: block; width: 100%; overflow: visible; }
+.wa-tekst { font-family: var(--meme); font-weight: 900; }
+
+.meme {
+  font-family: var(--meme);
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.04;
+  letter-spacing: .01em;
+  -webkit-text-stroke: .16em #000;
+  paint-order: stroke fill;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Gullramme som om noen fant «Kantlinje»-menyen i 2009 */
+.ramme {
+  background: var(--krem);
+  border: .5em ridge var(--gull);
+  box-shadow: 0 0 0 .2em var(--morkrod), .5em .5em 0 rgb(0 0 0 / .45);
+}
+
+.knapp {
+  font-family: var(--meme);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: #111;
+  background: linear-gradient(#fff9b0, var(--gull) 45%, #ff9d00 55%, #ffc400);
+  border: .2em outset #ffe97a;
+  border-radius: .35em;
+  padding: .35em .9em;
+}
+.knapp:hover { filter: brightness(1.1); }
+.knapp:active { border-style: inset; }
+.knapp:disabled { filter: grayscale(1); opacity: .6; cursor: not-allowed; }
+
+@keyframes dirr { 0%, 100% { transform: skewX(-5deg) scaleY(1); } 50% { transform: skewX(6deg) scaleY(.95); } }
+.dirr { transform-box: fill-box; transform-origin: 50% 100%; animation: dirr .45s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

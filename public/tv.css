@@ -1,0 +1,147 @@
+/* TV-skjermen. Alt skaleres etter skjermen: 1u er omtrent 1/100 av den korteste veien i 16:9. */
+:root { --u: min(1vh, .5625vw); }
+
+body {
+  font-size: calc(var(--u) * 2.4);
+  overflow: hidden;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
+  gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 2);
+}
+
+#sno { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+#konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+#scene { position: relative; min-width: 0; min-height: 0; }
+
+#stilling:not([hidden]) ~ #klikk { left: auto; right: calc(var(--u) * 3); transform: none; width: calc(var(--u) * 36); padding-inline: var(--u); text-align: center; }
+#klikk, #brudd { position: fixed; z-index: 50; left: 50%; bottom: calc(var(--u) * 2); transform: translateX(-50%); background: var(--blekk); color: var(--neon); border: calc(var(--u) * .4) ridge var(--gull); padding: calc(var(--u) * 1) calc(var(--u) * 3); font: 700 calc(var(--u) * 2.6)/1.2 var(--komisk); }
+#brudd { color: #fff; background: var(--rod); }
+
+/* ---------- lobby ---------- */
+.lobby { height: 100%; display: grid; grid-template: minmax(0, 1.15fr) minmax(0, 1fr) / minmax(0, 1fr) calc(var(--u) * 50); gap: calc(var(--u) * 2) calc(var(--u) * 4); }
+.lobby .tittel { align-self: center; display: grid; place-items: center; }
+.lobby .tittel .wordart { width: min(100%, calc(var(--u) * 110)); transform: rotate(-3deg); animation: wordart-inn 1s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes wordart-inn { from { transform: rotate(-740deg) scale(0); } to { transform: rotate(-3deg) scale(1); } }
+
+.bli { grid-row: 1 / -1; grid-column: 2; padding: calc(var(--u) * 2.4); text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 1.2); transform: rotate(1.2deg); }
+.bli h2 { margin: 0; font: 900 calc(var(--u) * 5.4)/1 var(--meme); text-transform: uppercase; color: var(--rod); }
+.bli .qr { flex: 1; min-height: 0; display: grid; place-items: center; }
+.bli .qr svg { width: 100%; height: 100%; max-height: calc(var(--u) * 44); }
+.bli .adr { font: 700 calc(var(--u) * 2.9)/1.2 var(--brod); overflow-wrap: anywhere; }
+.bli p { margin: 0; font-family: var(--komisk); font-size: calc(var(--u) * 2.4); }
+
+.gjester { align-self: stretch; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: calc(var(--u) * 1.6); overflow: hidden; }
+.gjest { position: relative; width: calc(var(--u) * 17); padding: calc(var(--u) * 1); background: var(--krem); border: calc(var(--u) * .4) solid #111; text-align: center; font: 700 calc(var(--u) * 2.3)/1.1 var(--komisk); }
+.gjest.ny { animation: plopp .5s cubic-bezier(.2, 2, .4, 1) both; }
+.gjest:nth-child(odd) { transform: rotate(-3deg); }
+.gjest:nth-child(3n) { transform: rotate(4deg); background: #d9ffcf; }
+.gjest .figur { height: calc(var(--u) * 11); }
+.gjest small { display: block; margin-top: .3em; font-size: .72em; font-weight: 400; }
+.gjest.borte { opacity: .55; }
+.gjest.smaa, .mange .gjest { width: calc(var(--u) * 12); font-size: calc(var(--u) * 1.7); }
+.mange .gjest .figur { height: calc(var(--u) * 6.5); }
+.tomt { font: 700 calc(var(--u) * 3.4)/1.3 var(--komisk); background: var(--gull); border: calc(var(--u) * .5) dashed var(--rod); padding: calc(var(--u) * 2) calc(var(--u) * 3); transform: rotate(-2deg); }
+@keyframes plopp { from { scale: 0; } }
+
+/* ---------- kategoriplakat ---------- */
+.kategori { height: 100%; display: grid; place-content: center; justify-items: center; gap: calc(var(--u) * 4); text-align: center; }
+.kategori .wordart { width: min(92vw, calc(var(--u) * 150)); animation: wordart-inn .9s cubic-bezier(.2, 1.6, .4, 1) both; transform: rotate(-3deg); }
+.kategori .par { display: flex; gap: calc(var(--u) * 8); }
+.kategori .par .figur { width: calc(var(--u) * 24); height: calc(var(--u) * 24); animation: rist .2s linear infinite; }
+.kategori .lapp { font-size: calc(var(--u) * 4.4); transform: rotate(2deg); }
+
+/* ---------- spørsmål ---------- */
+.runde { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: calc(var(--u) * 2); }
+.topp { display: flex; align-items: stretch; gap: calc(var(--u) * 1.6); }
+.lapp { background: var(--gronn); color: #fff; border: calc(var(--u) * .4) outset var(--neon); padding: calc(var(--u) * .8) calc(var(--u) * 2); font: 700 calc(var(--u) * 3)/1.2 var(--komisk); white-space: nowrap; display: flex; align-items: center; }
+.lapp.verdt { background: #111; color: var(--neon); gap: .4em; }
+.lapp.verdt b { font: 900 calc(var(--u) * 4.4)/1 var(--meme); min-width: 1.9em; text-align: right; color: var(--gull); }
+.lapp.gul { background: var(--gull); color: #111; border-color: #fff2a0; }
+.tid { flex: 1; position: relative; background: #111; border: calc(var(--u) * .5) inset var(--gull); overflow: hidden; min-height: calc(var(--u) * 6.4); }
+.tid i { position: absolute; inset: 0; transform-origin: left; background: repeating-linear-gradient(115deg, #fff 0 calc(var(--u) * 1.6), var(--rod) 0 calc(var(--u) * 3.2)); }
+.tid b { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--u) * 4.4); }
+.tid.snart { animation: rist .12s linear infinite; }
+
+.sporsmal { display: grid; place-items: center; text-align: center; padding: calc(var(--u) * 2) calc(var(--u) * 4); min-height: 0; overflow: hidden; }
+.sporsmal h1 { margin: 0; font: 700 calc(var(--u) * 6.6)/1.18 var(--brod); text-wrap: balance; }
+.sporsmal.lang h1 { font-size: calc(var(--u) * 5.4); }
+.sporsmal .fakta { margin: calc(var(--u) * 2) 0 0; font: 400 calc(var(--u) * 3.6)/1.35 var(--komisk); text-wrap: balance; color: var(--morkrod); }
+.runde.fasit .sporsmal h1 { font-size: calc(var(--u) * 4); }
+
+.svarene { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.8); margin: 0; padding: 0; list-style: none; }
+.svarene li { display: flex; align-items: center; gap: calc(var(--u) * 2); min-height: calc(var(--u) * 12); padding: calc(var(--u) * 1) calc(var(--u) * 2); color: #fff; border: calc(var(--u) * .6) outset rgb(255 255 255 / .65); font: 700 calc(var(--u) * 4)/1.12 var(--brod); position: relative; }
+.svarene b { flex: none; width: 1.5em; height: 1.5em; display: grid; place-items: center; background: #fff; color: #111; border: calc(var(--u) * .4) solid #111; border-radius: 50%; font: 900 calc(var(--u) * 4.6)/1 var(--meme); }
+.farge0 { background: #c40018; }
+.farge1 { background: #00712a; }
+.farge2 { background: #0a3fc2; }
+.farge3 { background: #8a1080; }
+.svarene .ord { min-width: 0; }
+.hvem { display: flex; min-width: 0; gap: calc(var(--u) * .8); margin-top: calc(var(--u) * .8); }
+.hvem i { display: inline-flex; align-items: center; gap: .3em; background: #fff; color: #111; padding: .15em .5em; font: 700 calc(var(--u) * 1.85)/1.2 var(--komisk); font-style: normal; white-space: nowrap; min-width: 0; overflow: hidden; }
+.hvem .figur { width: 1.6em; height: 1.6em; flex: none; }
+.runde.fasit .svarene li:not(.rett) { background: #4a4a4a; color: #d0d0d0; }
+.svarene .rett { background: var(--neon); color: #0a1f00; outline: calc(var(--u) * .8) solid var(--gull); animation: puls .5s ease-in-out infinite alternate; }
+.svarene .rett::after { content: '✓'; margin-left: auto; font-size: 1.4em; }
+@keyframes puls { to { transform: scale(1.03) rotate(.6deg); } }
+
+.stripe { white-space: nowrap; overflow: hidden; font-size: calc(var(--u) * 5.4); background: #111; padding: calc(var(--u) * .9); border: calc(var(--u) * .5) ridge var(--gull); }
+.stripe.klar { background: var(--rod); animation: blunk .5s steps(2) infinite; }
+.stripe.forst { background: var(--rosa); animation: zoom .4s cubic-bezier(.2, 1.7, .4, 1) both; }
+@keyframes blunk { 50% { background: var(--gronn); } }
+
+/* ---------- stillingen på siden ---------- */
+#stilling { position: relative; width: calc(var(--u) * 43); padding: calc(var(--u) * 1.4); overflow: hidden; display: flex; flex-direction: column; gap: calc(var(--u) * .8); }
+#stilling h2 { margin: 0; text-align: center; font: 900 calc(var(--u) * 4)/1 var(--meme); color: var(--rod); text-transform: uppercase; }
+.rad { display: flex; align-items: center; gap: calc(var(--u) * 1); padding: calc(var(--u) * .5) calc(var(--u) * 1); background: #fff; border: calc(var(--u) * .3) solid #111; font-weight: 700; font-size: calc(var(--u) * 2.5); }
+.rad .figur { flex: none; width: calc(var(--u) * 5); height: calc(var(--u) * 5); }
+.rad span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rad em { font: 900 calc(var(--u) * 3.6)/1 var(--meme); font-style: normal; }
+.rad em.minus { color: #c40018; }
+.rad.svart { background: #d9ffcf; }
+#stilling .rad small { flex: none; background: var(--gronn); color: #fff; padding: .15em .45em; font: 700 calc(var(--u) * 1.9)/1.2 var(--komisk); }
+.rad.borte { opacity: .55; }
+.flere { text-align: center; font-family: var(--komisk); font-size: calc(var(--u) * 2.1); margin: 0; }
+
+/* ---------- meme-reaksjon over hele skjermen ---------- */
+/* Uten egen z-index, så konfettien kan falle mellom figuren og teksten. */
+#reaksjon { position: absolute; inset: 0; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; padding: calc(var(--u) * 5) calc(var(--u) * 6); }
+#reaksjon .straaler { position: absolute; z-index: 20; inset: -60%; background: repeating-conic-gradient(var(--a) 0 10deg, var(--b) 0 20deg); animation: snurr 9s linear infinite; }
+#reaksjon.riktig { --a: #39ff14; --b: #ffd500; }
+#reaksjon.feil { --a: #7d0010; --b: #ff00a8; }
+#reaksjon.ingen { --a: #16324f; --b: #1f4a3a; }
+#reaksjon .meme { position: relative; z-index: 40; font-size: calc(var(--u) * 17); animation: zoom .55s cubic-bezier(.2, 1.7, .4, 1) both; }
+#reaksjon .meme.lang { font-size: calc(var(--u) * 13); }
+#reaksjon .meme.bunn { font-size: calc(var(--u) * 10); animation-delay: .25s; }
+#reaksjon .meme.bunn.lang { font-size: calc(var(--u) * 8); }
+#reaksjon .midt { position: relative; z-index: 21; min-height: 0; height: 100%; aspect-ratio: 1; animation: snurr-inn .7s cubic-bezier(.2, 1.5, .4, 1) both; }
+#reaksjon .midt .figur { animation: rist .14s linear infinite; }
+#reaksjon.ingen .midt .figur { animation: none; }
+@keyframes snurr { to { transform: rotate(360deg); } }
+@keyframes snurr-inn { from { transform: rotate(-1080deg) scale(0); } }
+@keyframes zoom { from { transform: scale(6) rotate(-14deg); opacity: 0; } }
+@keyframes rist { 0%, 100% { transform: translate(.6%, -.8%) rotate(-1.4deg); } 50% { transform: translate(-.8%, .7%) rotate(1.6deg); } }
+
+/* ---------- poengtavle ---------- */
+.tavle { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: calc(var(--u) * 2); }
+.tavle > .meme { font-size: calc(var(--u) * 12); transform: rotate(-2deg); }
+.tavle ol { margin: 0 auto; padding: calc(var(--u) * 2); list-style: none; width: min(100%, calc(var(--u) * 150)); align-self: start; max-height: 100%; overflow: hidden; display: grid; gap: calc(var(--u) * 1); }
+.tavle ol.to { grid-template-columns: 1fr 1fr; width: 100%; }
+.tavle .rad { font-size: calc(var(--u) * 4); animation: fra-siden .5s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--i) * .12s); }
+.tavle .rad .figur { width: calc(var(--u) * 8); height: calc(var(--u) * 8); }
+.tavle .rad em { font-size: calc(var(--u) * 6); }
+.tavle .rad > b { font: 900 calc(var(--u) * 5)/1 var(--meme); min-width: 1.6em; }
+.tavle .rad:first-child { background: var(--gull); }
+.tavle .rad small { flex: none; background: #111; color: #fff; padding: .25em .7em; font: 700 calc(var(--u) * 3)/1.2 var(--komisk); transform: rotate(-2deg); }
+.tavle .to .rad, .tavle .tett .rad { font-size: calc(var(--u) * 2.8); }
+.tavle .to .rad .figur, .tavle .tett .rad .figur { width: calc(var(--u) * 4.6); height: calc(var(--u) * 4.6); }
+.tavle .to .rad em, .tavle .tett .rad em { font-size: calc(var(--u) * 3.8); }
+.tavle .to .rad > b, .tavle .tett .rad > b { font-size: calc(var(--u) * 3.4); }
+.tavle .to .rad small, .tavle .tett .rad small { font-size: calc(var(--u) * 2); }
+.tavle .sist .kullfigur { flex: none; }
+@keyframes fra-siden { from { transform: translateX(-120vw) rotate(-20deg); } }
+
+.slutt .vinner { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 3); }
+.slutt .vinner .midt { width: calc(var(--u) * 26); height: calc(var(--u) * 26); animation: rist .2s linear infinite; }
+.slutt .vinner .meme { font-size: calc(var(--u) * 11); }
+

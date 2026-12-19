@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamemaster – Julequiz for gutta</title>
+<link rel="stylesheet" href="/felles.css">
+<link rel="stylesheet" href="/gm.css">
+</head>
+<body>
+<header>
+  <h1>Gamemaster</h1>
+  <p>Hold denne skjermen for deg selv. Her står fasiten.</p>
+  <button id="aapnetv" class="knapp liten">Åpne storskjermen</button>
+  <button id="lyd" class="knapp liten" aria-pressed="false">Lyd og musikk på TV: av</button>
+</header>
+
+<main id="gm" hidden>
+  <section id="naa" class="kort" aria-label="Akkurat nå"></section>
+  <section id="folk" class="kort" aria-label="Lag"></section>
+</main>
+
+<form id="kode" class="kort" hidden>
+  <label for="kodefelt">Vertskoden (står i vinduet eller loggen der quizen ble startet, hvis du ikke har valgt den selv):</label>
+  <input id="kodefelt" name="kode" autocapitalize="off" spellcheck="false" autocomplete="off" required>
+  <button class="knapp">Slipp meg inn</button>
+</form>
+
+<footer id="bunn" hidden>
+  <button id="avbryt" class="knapp liten" hidden>Avslutt quizen</button>
+  <span id="melding" role="status"></span>
+  <span id="valgene">
+    <label>Spørsmål <select id="antall"></select></label>
+    <label>Tilfeldige kategorier <select id="kategorier"></select></label>
+  </span>
+  <button id="videre" class="knapp">Start</button>
+</footer>
+<script type="module" src="/gm.js"></script>
+</body>
+</html>
