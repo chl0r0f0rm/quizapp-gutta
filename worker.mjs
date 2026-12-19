@@ -4,6 +4,22 @@ import { DurableObject } from 'cloudflare:workers';
 import alleSporsmal from './sporsmal.json';
 import { Quiz, STROMHODER, raskeRegler, tolk, tolkKode } from './lib/quiz.mjs';
 
+// Koden sjekkes i selve Worker-en, for et Durable Object kan henge igjen med gamle innstillinger.
+// Svaret sendes videre i dette hodet, som alltid skrives over så ingen utenfra kan sette det selv.
+const VERT = 'x-er-vert';
+const FEIL = 'x-kodefeil';
+function sjekkKode(req, env) {
+  const riktig = env.VERTSKODE?.trim() ?? '';
+  if (!riktig) return { feil: 'mangler' };
+  if (riktig.length < 10) return { feil: 'kort' };
+  const kode = tolkKode(req.headers.get('x-vertskode')) ?? new URL(req.url).searchParams.get('kode')?.trim();
+  return { ok: kode === riktig };
+}
+const KODEFEIL = {
+  mangler: 'Quizen finner ingen VERTSKODE. Legg den inn som Secret under Settings → Variables and Secrets i Cloudflare, og trykk Deploy.',
+  kort: 'VERTSKODE i Cloudflare er for kort. Den må ha minst 10 tegn.',
+};
+
 const json = (kode, data) => Response.json(data, { status: kode, headers: { 'cache-control': 'no-store' } });
 
 export class QuizRom extends DurableObject {
@@ -20,15 +36,11 @@ export class QuizRom extends DurableObject {
   async fetch(req) {
     const url = new URL(req.url);
     const sti = url.pathname.slice('/api/'.length);
-    const kode = tolkKode(req.headers.get('x-vertskode')) ?? url.searchParams.get('kode')?.trim();
-    const fasitkode = this.env.VERTSKODE?.trim() ?? '';
-    const erVert = fasitkode.length >= 10 && kode === fasitkode;
-    const kodefeil = !fasitkode ? 'Quizen finner ingen VERTSKODE. Legg den inn under Settings → Variables and Secrets på selve Worker-en i Cloudflare, ikke under Build.'
-      : fasitkode.length < 10 ? 'VERTSKODE i Cloudflare er for kort. Den må ha minst 10 tegn.' : null;
+    const erVert = req.headers.get(VERT) === '1';
     try {
       if (req.method === 'POST') return json(...await this.quiz.trykk(sti, erVert, async () => tolk(req.headers.get('content-type'), await req.text())));
       if (req.method !== 'GET') return json(405, { feil: 'Nei asså.' });
-      if (sti === 'info') return json(200, this.quiz.info(erVert, url.origin, kodefeil));
+      if (sti === 'info') return json(200, this.quiz.info(erVert, url.origin, KODEFEIL[req.headers.get(FEIL)]));
       if (sti === 'strom') {
         const gm = url.searchParams.get('rolle') === 'gm';
         if (gm && !erVert) return json(403, { feil: 'Feil vertskode.' });
@@ -71,6 +83,10 @@ export class QuizRom extends DurableObject {
 export default {
   fetch(req, env) {
     if (!new URL(req.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    return env.QUIZ.get(env.QUIZ.idFromName('gutta')).fetch(req);
+    const { ok, feil } = sjekkKode(req, env);
+    const videre = new Request(req);
+    videre.headers.set(VERT, ok ? '1' : '0');
+    videre.headers.set(FEIL, feil ?? '');
+    return env.QUIZ.get(env.QUIZ.idFromName('gutta')).fetch(videre);
   },
 };
