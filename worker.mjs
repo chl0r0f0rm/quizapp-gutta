@@ -89,6 +89,7 @@ export default {
     const videre = new Request(req);
     videre.headers.set(VERT, ok ? '1' : '0');
     videre.headers.set(FEIL, feil ?? '');
-    return env.QUIZ.get(env.QUIZ.idFromName('gutta')).fetch(videre);
+    // Hver versjon får sitt eget objekt. Det gamle kan leve videre lenge etter en deploy, med gammel kode.
+    return env.QUIZ.get(env.QUIZ.idFromName(env.VERSJON.id)).fetch(videre);
   },
 };
