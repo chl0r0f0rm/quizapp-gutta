@@ -7,7 +7,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { randomBytes, randomInt } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { sjekkSporsmal } from './lib/spill.mjs';
-import { Quiz, STROMHODER, raskeRegler, tolk } from './lib/quiz.mjs';
+import { Quiz, STROMHODER, raskeRegler, tolk, tolkKode } from './lib/quiz.mjs';
 import { genserSvg } from './lib/genser.mjs';
 
 const ROT = path.dirname(fileURLToPath(import.meta.url));
@@ -67,7 +67,7 @@ async function lesKropp(req) {
   return tolk(req.headers['content-type'], s);
 }
 
-const erVert = (req, kode = req.headers['x-vertskode']) => {
+const erVert = (req, kode = tolkKode(req.headers['x-vertskode'])) => {
   if (HOSTET) return kode === VERTSKODE;
   // Bak en mellomtjener ser alle ut som denne maskinen. Da slipper ingen inn som gamemaster uten HOSTET.
   if (req.headers['x-forwarded-for'] || req.headers.forwarded) return false;

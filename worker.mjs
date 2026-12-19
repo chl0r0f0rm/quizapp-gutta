@@ -2,7 +2,7 @@
 // Hele quizen lever i minnet til ett Durable Object, så alle skjermene snakker med den samme.
 import { DurableObject } from 'cloudflare:workers';
 import alleSporsmal from './sporsmal.json';
-import { Quiz, STROMHODER, raskeRegler, tolk } from './lib/quiz.mjs';
+import { Quiz, STROMHODER, raskeRegler, tolk, tolkKode } from './lib/quiz.mjs';
 
 const json = (kode, data) => Response.json(data, { status: kode, headers: { 'cache-control': 'no-store' } });
 
@@ -20,12 +20,15 @@ export class QuizRom extends DurableObject {
   async fetch(req) {
     const url = new URL(req.url);
     const sti = url.pathname.slice('/api/'.length);
-    const kode = req.headers.get('x-vertskode') ?? url.searchParams.get('kode');
-    const erVert = this.env.VERTSKODE?.length >= 10 && kode === this.env.VERTSKODE;
+    const kode = tolkKode(req.headers.get('x-vertskode')) ?? url.searchParams.get('kode')?.trim();
+    const fasitkode = this.env.VERTSKODE?.trim() ?? '';
+    const erVert = fasitkode.length >= 10 && kode === fasitkode;
+    const kodefeil = !fasitkode ? 'Quizen finner ingen VERTSKODE. Legg den inn under Settings → Variables and Secrets på selve Worker-en i Cloudflare, ikke under Build.'
+      : fasitkode.length < 10 ? 'VERTSKODE i Cloudflare er for kort. Den må ha minst 10 tegn.' : null;
     try {
       if (req.method === 'POST') return json(...await this.quiz.trykk(sti, erVert, async () => tolk(req.headers.get('content-type'), await req.text())));
       if (req.method !== 'GET') return json(405, { feil: 'Nei asså.' });
-      if (sti === 'info') return json(200, this.quiz.info(erVert, url.origin));
+      if (sti === 'info') return json(200, this.quiz.info(erVert, url.origin, kodefeil));
       if (sti === 'strom') {
         const gm = url.searchParams.get('rolle') === 'gm';
         if (gm && !erVert) return json(403, { feil: 'Feil vertskode.' });

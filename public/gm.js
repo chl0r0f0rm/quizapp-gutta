@@ -3,9 +3,13 @@ import { LAGLYDER } from '/laglyder.js';
 import { lytt, send, sett, verdtNaa, trygg, poeng, BOKSTAV } from '/strom.js';
 
 const $ = (id) => document.getElementById(id);
-const kode = new URLSearchParams(location.search).get('kode') ?? '';
+// Koden huskes bare i denne fanen, og fjernes fra adressefeltet så den ikke vises til andre.
+const skrevet = new URLSearchParams(location.search).get('kode')?.trim();
+const kode = skrevet ?? sessionStorage.getItem('vertskode') ?? '';
+const kodehode = kode ? { 'x-vertskode': encodeURIComponent(kode) } : {};
+if (skrevet !== undefined) history.replaceState(null, '', location.pathname);
 const melding = (t) => { $('melding').textContent = t; };
-const gm = (hva, data) => send(`vert/${hva}`, data, kode ? { 'x-vertskode': kode } : {})
+const gm = (hva, data) => send(`vert/${hva}`, data, kodehode)
   .then(() => melding(''))
   .catch((e) => melding(e instanceof TypeError ? 'Får ikke kontakt med quizen.' : e.message));
 
@@ -136,10 +140,14 @@ addEventListener('keydown', (e) => {
 // Etter et museklikk skal mellomrom styre quizen, ikke knappen man sist traff.
 addEventListener('click', (e) => { if (e.detail) document.activeElement?.closest('button, summary')?.blur(); });
 
-info = await fetch('/api/info', { headers: kode ? { 'x-vertskode': kode } : {} }).then((r) => r.json());
+info = await fetch('/api/info', { headers: kodehode }).then((r) => r.json());
 if (!info.vert) {
+  sessionStorage.removeItem('vertskode');
+  $('kodefeil').textContent = info.kodefeil ?? (kode ? 'Feil kode. Prøv igjen.' : '');
   $('kode').hidden = false;
+  $('kodefelt').focus();
 } else {
+  if (kode) sessionStorage.setItem('vertskode', kode);
   $('gm').hidden = $('bunn').hidden = false;
   const valgliste = (tall, vanlig) => tall.map((n) => `<option ${n === vanlig ? 'selected' : ''}>${n}</option>`).join('');
   const minst = Math.min(...info.kategorier.map((k) => k.antall));

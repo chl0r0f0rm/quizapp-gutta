@@ -62,7 +62,7 @@ footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap
 #videre { font-size: 1.8rem; min-width: 14rem; }
 
 #kode { place-self: center; display: grid; gap: 1rem; text-align: center; }
-#kode input { font-size: 2rem; width: 6ch; text-align: center; margin: 0 auto; }
+#kode input { font-size: 1.6rem; width: 18ch; max-width: 100%; text-align: center; margin: 0 auto; }
 
 @media (max-width: 800px) {
   main { grid-template-columns: minmax(0, 1fr); }
@@ -79,3 +79,5 @@ footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap
   footer { position: static; padding-block: .4rem; }
   #videre { font-size: 1.5rem; }
 }
+#kodefeil { margin: 0; color: #b00015; font-weight: 700; }
+#kodefeil:empty { display: none; }
