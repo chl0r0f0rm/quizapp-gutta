@@ -1,7 +1,6 @@
 import { FIGUR, REAKSJONSFIGUR, wordart } from '/figurer.js';
 import { lytt, sett, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 import * as lyd from '/lyd.js';
-import { LAGLYDER } from '/laglyder.js';
 
 const $ = (id) => document.getElementById(id);
 const scene = $('scene');
@@ -32,7 +31,7 @@ function gjester() {
   const el = scene.querySelector('.gjester');
   el.classList.toggle('mange', t.tavle.length > 10);
   sett(el, t.tavle.map((s) => `
-    <div class="gjest ${s.paa ? '' : 'borte'} ${hort && !hort.has(`med${s.nr}`) ? 'ny' : ''}">${FIGUR[s.figur]}${trygg(s.navn)}<small>♪ ${LAGLYDER[s.laglyd]}</small></div>`).join('')
+    <div class="gjest ${s.paa ? '' : 'borte'} ${hort && !hort.has(`med${s.nr}`) ? 'ny' : ''}">${FIGUR[s.figur]}${trygg(s.navn)}<small>♪ Lyd ${s.lydnr + 1}</small></div>`).join('')
     || '<div class="tomt">Ingen gjester ennå. Pinlig stille her.</div>');
 }
 

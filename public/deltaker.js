@@ -1,5 +1,4 @@
 import { FIGUR, wordart } from '/figurer.js';
-import { LAGLYDER } from '/laglyder.js';
 import * as lyd from '/lyd.js';
 import { lytt, send, sett, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 
@@ -65,7 +64,7 @@ const bilde = (f) => `<div class="stor">${FIGUR[f]}</div>`;
 function innhold() {
   const { meg, sporsmal: s, fase, reaksjon: r } = t;
   switch (fase) {
-    case 'lobby': return ['Dere er inne', 'Følg med på TV-en', `<div class="lobbylyd">${bilde(meg.figur)}<button class="knapp" data-laglyd>♪ ${LAGLYDER[meg.laglyd]}</button><p>Dette er laglyden deres. Den spilles på TV-en når dere svarer.</p></div>`];
+    case 'lobby': return ['Velg laglyd', 'Den spilles på TV-en når dere svarer', `<div class="lyder">${Array.from({ length: t.antallLyder }, (_, i) => `<button data-lyd="${i}">Lyd ${i + 1}</button>`).join('')}</div>`];
     case 'kategori': return [trygg(t.kategori.navn), `Kategori ${t.kategori.nr} av ${t.kategori.antall}`, bilde(meg.figur)];
     case 'les': return ['Les på TV-en', 'Knappene åpner straks', valgknapper(true)];
     case 'svar': {
@@ -86,6 +85,18 @@ function innhold() {
   }
 }
 
+// Knappene merkes uten å lages på nytt, så listen ikke hopper mens noen blar i den.
+function merkLyder(nyFlate) {
+  const tatt = new Set(t.tavle.map((s) => s.lydnr));
+  for (const k of document.querySelectorAll('[data-lyd]')) {
+    const nr = Number(k.dataset.lyd);
+    const min = nr === t.meg.lydnr;
+    k.setAttribute('aria-pressed', min);
+    k.disabled = !min && tatt.has(nr);
+    if (min && nyFlate) k.scrollIntoView({ block: 'center' });
+  }
+}
+
 function tegn() {
   if (sendt && (t.fase !== 'svar' || sendt.nr !== t.nr)) sendt = null;
   sett($('meg'), `${FIGUR[t.meg.figur]}<span>${trygg(t.meg.navn)}</span>`);
@@ -97,7 +108,8 @@ function tegn() {
     void b.offsetWidth;
     b.classList.add('ny');
   }
-  sett($('flate'), flate);
+  const nyFlate = sett($('flate'), flate);
+  if (t.fase === 'lobby') merkLyder(nyFlate);
 
   const r = t.reaksjon;
   if (r && r.nr !== visteReaksjon) {
@@ -108,9 +120,13 @@ function tegn() {
 }
 
 $('flate').addEventListener('click', (e) => {
-  if (e.target.closest('[data-laglyd]')) {
-    lyd.settLyd(true);
-    lyd.vekk().then(() => lyd.spill('lag', t.meg.laglyd));
+  const lydknapp = e.target.closest('[data-lyd]');
+  if (lydknapp) {
+    lyd.settLyd(true); // må skje i selve trykket, ellers får ikke mobilen lage lyd
+    lyd.stans();
+    Promise.all([send('velg-lyd', { id, nr: Number(lydknapp.dataset.lyd) }), lyd.vekk()])
+      .then(([{ laglyd }]) => lyd.spill('lag', laglyd))
+      .catch(() => {}); // noen andre tok den først: knappen blir grå av seg selv
     return;
   }
   const knapp = e.target.closest('[data-svar]');

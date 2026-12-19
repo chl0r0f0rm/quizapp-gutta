@@ -8,7 +8,7 @@ Trenger bare Node.js (nodejs.org). Ingenting annet skal installeres.
 2. Koble laptopen til TV-en med HDMI, og velg «Utvid» (Windows + P).
 3. Trykk **Åpne storskjermen**, dra vinduet over på TV-en og klikk én gang i det. Da får du fullskjerm og lov til å spille lyd.
 4. Trykk **Lyd og musikk på TV** i gamemaster. Lyden er av til du gjør det.
-5. Lagene skanner QR-koden på TV-en og skriver lagnavn.
+5. Lagene skanner QR-koden på TV-en, skriver lagnavn og velger laglyd på mobilen. Lyden kan byttes helt til quizen starter.
 6. Trykk start. `Mellomrom` går videre, `M` slår lyden av og på.
 
 Hold gamemaster-vinduet for deg selv, for der står fasiten.
@@ -44,7 +44,7 @@ Da når mobilene quizen over internett, og brannmuren på laptopen spiller ingen
 4. Åpne `/gm` på adressen du får, og skriv koden. Storskjermen ligger på `/tv`.
 
 - Hver gang du pusher til git, legges en ny versjon ut. Ikke gjør det midt i quizen, for da forsvinner lagene og poengene.
-- Alle med adressen kan bli med og laste ned sangene.
+- Alle med adressen kan bli med og laste ned sangene og laglydene.
 - Hver sang kan være på høyst 25 MB.
 
 ## Endre innholdet
@@ -52,7 +52,9 @@ Da når mobilene quizen over internett, og brannmuren på laptopen spiller ingen
 - **Musikk:** legg lydfiler (wav, mp3, m4a, ogg, flac) i denne mappen. De spilles i alfabetisk rekkefølge og begynner forfra.
 - **Spørsmål:** `sporsmal.json`. Hvert spørsmål har `riktig`, tre `feil` og en `fakta` som vises etterpå.
 - **Meme-tekster:** `lib/reaksjoner.mjs`
-- **Laglyder:** `public/lyd.js`, med navnene i `public/laglyder.js`
+- **Egne laglyder:** legg lydfiler (wav, mp3, m4a, ogg, flac) i `team_sounds`.
+  De blir Lyd 1, Lyd 2 og så videre, før de innebygde. Bare de fire første sekundene spilles.
+- **Innebygde laglyder:** `public/lyd.js`
 - **Tid og poeng:** `REGLER` øverst i `lib/spill.mjs`
 
-Start quizen på nytt etter at du har endret spørsmål, tekster eller regler. På Cloudflare: push endringen.
+Start quizen på nytt etter at du har endret laglyder, spørsmål, tekster eller regler. På Cloudflare: push endringen.

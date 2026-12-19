@@ -1,5 +1,4 @@
 import { FIGUR } from '/figurer.js';
-import { LAGLYDER } from '/laglyder.js';
 import { lytt, send, sett, verdtNaa, trygg, poeng, BOKSTAV } from '/strom.js';
 
 const $ = (id) => document.getElementById(id);
@@ -72,7 +71,7 @@ function lagrad(s) {
   const rette = alle.filter((h) => h.riktig).length;
   const tidligere = alle.length ? `<details data-lag="${s.nr}" ${aapne.has(s.nr) ? 'open' : ''}><summary>Alle svar: ${rette} ${rette === 1 ? 'riktig' : 'riktige'}, ${alle.length - rette} feil</summary><ol>${alle.toReversed().map((h) => `<li class="${h.riktig ? 'ja' : 'nei'}"><span>Spm. ${h.nr}</span><span>${h.riktig ? '✓' : '✗'} ${svartekst(h)}</span><span>${fortegn(h.poeng)}</span></li>`).join('')}</ol></details>` : '';
   return `<li class="${s.paa ? '' : 'borte'}">
-    <div class="linje">${FIGUR[s.figur]}<span class="navn">${n}<small>♪ ${LAGLYDER[s.laglyd]}</small></span>
+    <div class="linje">${FIGUR[s.figur]}<span class="navn">${n}<small>♪ Lyd ${s.lydnr + 1}</small></span>
       ${t.fase === 'lobby' ? '' : `<button data-poeng="-50" data-nr="${s.nr}" aria-label="Trekk 50 poeng fra ${n}">−50</button><em>${poeng(s.poeng)}</em><button data-poeng="50" data-nr="${s.nr}" aria-label="Gi ${n} 50 poeng">+50</button>`}
       <button class="ut" data-fjern="${s.nr}" aria-label="Kast ut ${n}" title="Kast ut">×</button></div>
     ${naa}${tidligere}</li>`;

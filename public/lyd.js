@@ -1,5 +1,5 @@
-// Syntetiske lyder: ingen opptak, bare regning og dårlig smak. Sangene i bakgrunnen er vertens egne filer.
-// Navnene på laglydene står i laglyder.js.
+// Syntetiske lyder: ingen opptak, bare regning og dårlig smak.
+// Sangene i bakgrunnen og laglydene i team_sounds er vertens egne filer.
 let ctx = null;
 let ut = null;
 export let paa = false;
@@ -215,10 +215,125 @@ const LAGLYD = [
     stemme(h, 0.18, 0.2, { type: 'sine', fra: 160, til: 60, styrke: 1 });
     stemme(h, 0.46, 0.75, { stoy: true, styrke: 0.5, anslag: 0.003, filter: [['highpass', 5500, 6500, 1]] });
   },
+  // Hes hane
+  (h) => [[0, 0.13, 480, 620], [0.15, 0.13, 640, 660], [0.3, 0.22, 700, 980], [0.53, 0.65, 900, 430]].forEach(([s, v, fra, til]) => stemme(h, s, v, { type: 'sawtooth', fra, til, vib: [31, 25, 60], styrke: 1.3, hold: true, filter: [['bandpass', 1300, 1000, 4], ['bandpass', 2600, 2200, 6]] })),
+  // Nervøs kalkun
+  (h) => [0, 0.5].forEach((s) => stemme(h, s, 0.42, { type: 'sawtooth', fra: 640, til: 330, skjelv: [19, 15], vib: [17, 140, 90], styrke: 1.2, hold: true, filter: [['bandpass', 1000, 700, 3]] })),
+  // Dass i fistel
+  (h) => {
+    stemme(h, 0, 1.2, { stoy: true, styrke: 0.9, anslag: 0.12, hold: true, filter: [['bandpass', 1800, 260, 1.5]] });
+    [0.75, 0.9, 1.02, 1.12, 1.2].forEach((s, i) => stemme(h, s, 0.09, { type: 'sine', fra: 170 + i * 25, til: 420 + i * 40, styrke: 0.8 }));
+  },
+  // Knirkete dør
+  (h) => stemme(h, 0, 1.2, { type: 'sawtooth', fra: 46, til: 95, vib: [3, 12, 22], styrke: 2.6, anslag: 0.05, hold: true, filter: [['bandpass', 1100, 2300, 14], ['bandpass', 2100, 3300, 14]] }),
+  // Snorkende onkel
+  (h) => {
+    stemme(h, 0, 0.65, { stoy: true, styrke: 3, skjelv: [24, 30], anslag: 0.2, hold: true, filter: [['bandpass', 300, 520, 3]] });
+    stemme(h, 0, 0.65, { type: 'sawtooth', fra: 62, til: 78, skjelv: [24, 30], styrke: 0.8, anslag: 0.2, hold: true, filter: [['lowpass', 500, 700, 2]] });
+    stemme(h, 0.75, 0.55, { type: 'sine', fra: 1150, til: 700, vib: [6, 25], styrke: 0.4, anslag: 0.1 });
+  },
+  // Kjempenys
+  (h) => {
+    [0, 0.2, 0.4].forEach((s, i) => stemme(h, s, 0.16, { type: 'sawtooth', fra: 260 + i * 60, til: 330 + i * 80, styrke: 1.4, anslag: 0.06, filter: [['bandpass', 800, 1100, 4]] }));
+    stemme(h, 0.64, 0.4, { stoy: true, styrke: 0.95, anslag: 0.004, hold: true, filter: [['bandpass', 3200, 900, 0.8]] });
+    stemme(h, 0.64, 0.3, { type: 'sawtooth', fra: 520, til: 170, styrke: 1, hold: true, filter: [['bandpass', 1000, 600, 3]] });
+  },
+  // Talentløs kazoo
+  (h) => [[0, 0.16, 392], [0.18, 0.16, 370], [0.36, 0.16, 415], [0.54, 0.6, 349]].forEach(([s, v, f]) => stemme(h, s, v, { type: 'sawtooth', fra: f * 0.94, til: f * 1.03, vib: [7, 9], skjelv: [95, 105], styrke: 1, anslag: 0.03, hold: true, filter: [['bandpass', 1500, 1700, 2], ['bandpass', 3100, 3000, 4]] })),
+  // Ødelagt robot
+  (h) => [180, 520, 90, 760, 300, 110, 640, 60].forEach((f, i) => stemme(h, i * 0.12, 0.11, { type: 'square', fra: f, til: i % 3 ? f : f * 2.2, skjelv: [60, 45], styrke: 0.35, hold: true })),
+  // Slapp ballong
+  (h) => stemme(h, 0, 1.25, { type: 'sawtooth', fra: 900, til: 260, vib: [13, 160, 60], skjelv: [44, 22], styrke: 1, hold: true, filter: [['bandpass', 1700, 700, 3]] }),
+  // Sint veps
+  (h) => [[0, 0.5, 205, 260], [0.5, 0.25, 260, 190], [0.75, 0.45, 190, 330]].forEach(([s, v, fra, til]) => [1, 1.03].forEach((x) => stemme(h, s, v, { type: 'sawtooth', fra: fra * x, til: til * x, vib: [11, 12], styrke: 0.7, hold: true, filter: [['bandpass', 1600, 2000, 1]] }))),
+  // Slurpete gløgg
+  (h) => {
+    stemme(h, 0, 0.7, { stoy: true, styrke: 2.8, skjelv: [38, 62], anslag: 0.08, hold: true, filter: [['bandpass', 500, 2400, 5]] });
+    stemme(h, 0.82, 0.5, { type: 'sawtooth', fra: 185, til: 120, vib: [5, 4], styrke: 2, anslag: 0.06, filter: [['bandpass', 750, 650, 4], ['bandpass', 1150, 1000, 6]] });
+  },
+  // Knust julekule
+  (h) => {
+    stemme(h, 0, 0.12, { stoy: true, styrke: 0.9, anslag: 0.002, filter: [['highpass', 2500, 4000, 1]] });
+    [3100, 4200, 2650, 5300, 3700, 4700, 2900, 3900].forEach((f, i) => stemme(h, 0.03 + i * 0.085, 0.3, { type: 'triangle', fra: f, til: f * 0.99, styrke: 0.35, anslag: 0.002 }));
+  },
+  // Damplokomotiv
+  (h) => {
+    [311, 370, 466].forEach((f) => [[0, 0.25], [0.32, 0.5]].forEach(([s, v]) => stemme(h, s, v, { type: 'triangle', fra: f * 0.95, til: f, styrke: 0.4, anslag: 0.04, hold: true })));
+    [0.88, 1.02, 1.16, 1.3].forEach((s) => stemme(h, s, 0.11, { stoy: true, styrke: 0.9, filter: [['bandpass', 900, 500, 1]] }));
+  },
+  // Hikke
+  (h) => [0, 0.42, 0.95].forEach((s, i) => stemme(h, s, 0.13, { type: 'sawtooth', fra: 240 + i * 50, til: 760 + i * 120, styrke: 1.8, anslag: 0.008, hold: true, filter: [['bandpass', 700, 1500, 3]] })),
+  // Klovnehorn
+  (h) => [[0, 0.2, 290], [0.24, 0.32, 215]].forEach(([s, v, f]) => [1, 1.5].forEach((x) => stemme(h, s, v, { type: 'square', fra: f * x, til: f * x * 0.92, vib: [28, 10], styrke: 0.8, hold: true, filter: [['bandpass', 850, 700, 2]] }))),
 ];
+
+// Hver lyd finnes også på helium, og de ligger etter alle de vanlige.
+export const ANTALL_LAGLYDER = LAGLYD.length * 2;
+
+// ---------- vertens egne laglyder ----------
+const EGEN_MAKS = 4; // sekunder, så en lang fil ikke kjører over resten av quizen
+const egne = new Map();
+const spiller = new Set();
+let runde = 0;
+// Stanser egne laglyder, også de som ikke er ferdig hentet, så de ikke spilles oppå hverandre når lagene prøver seg fram.
+export function stans() {
+  runde++;
+  spiller.forEach((k) => k.stop());
+}
+function hentEgen(fil) {
+  if (!egne.has(fil)) {
+    egne.set(fil, fetch(`/team_sounds/${encodeURIComponent(fil)}`)
+      .then((r) => r.arrayBuffer())
+      .then((b) => ctx.decodeAudioData(b))
+      .then((buffer) => ({ buffer, ...maal(buffer) }))
+      .catch((e) => {
+        egne.delete(fil); // prøv igjen neste gang
+        console.warn(`Får ikke spilt ${fil}:`, e);
+      }));
+  }
+  return egne.get(fil);
+}
+
+// Finner hvor lyden begynner, og hvor mye den må skrus opp eller ned for å passe med de andre.
+function maal(buffer) {
+  const d = buffer.getChannelData(0);
+  const bit = Math.round(buffer.sampleRate / 50);
+  const styrker = [];
+  for (let i = 0; i < d.length; i += bit) {
+    let sum = 0;
+    const slutt = Math.min(i + bit, d.length);
+    for (let j = i; j < slutt; j++) sum += d[j] * d[j];
+    styrker.push(sum / bit);
+  }
+  const start = Math.max(0, styrker.findIndex((x) => x > 1e-5));
+  let sterkest = 0;
+  const topp = d.reduce((a, x) => Math.max(a, Math.abs(x)), 0);
+  for (let i = 0; i < styrker.length; i++) sterkest = Math.max(sterkest, styrker.slice(i, i + 20).reduce((a, b) => a + b, 0) / 20);
+  return { start: start / 50, volum: Math.min(8, 0.22 / Math.sqrt(sterkest || 1), 0.8 / (topp || 1)) };
+}
+
+async function spillEgen(fil) {
+  const min = runde;
+  const lyd = await hentEgen(fil);
+  if (!lyd || !paa || min !== runde) return;
+  const varighet = Math.min(EGEN_MAKS, lyd.buffer.duration - lyd.start);
+  const t = ctx.currentTime;
+  const k = ctx.createBufferSource();
+  const g = ctx.createGain();
+  k.buffer = lyd.buffer;
+  g.gain.setValueAtTime(lyd.volum, t);
+  g.gain.setValueAtTime(lyd.volum, t + varighet * 0.9);
+  g.gain.linearRampToValueAtTime(0, t + varighet);
+  k.connect(g).connect(ut);
+  k.start(t, lyd.start, varighet);
+  spiller.add(k);
+  k.onended = () => spiller.delete(k);
+  demp(varighet);
+}
 
 const LYDER = {
   lag(nr) {
+    if (typeof nr === 'string') return void spillEgen(nr);
     const grunn = LAGLYD.length;
     LAGLYD[nr % grunn](nr < grunn ? 1 : 1.6);
   },
@@ -255,6 +370,6 @@ const LYDER = {
 
 export function spill(navn, ...arg) {
   if (!paa || ctx?.state !== 'running') return;
-  if (navn !== 'tikk') demp(navn === 'lag' ? 1 : 1.8);
+  if (navn !== 'tikk') demp(navn === 'lag' ? 1.3 : 1.8);
   LYDER[navn]?.(...arg);
 }

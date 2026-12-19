@@ -2,6 +2,7 @@
 // Hele quizen lever i minnet til ett Durable Object, så alle skjermene snakker med den samme.
 import { DurableObject } from 'cloudflare:workers';
 import alleSporsmal from './sporsmal.json';
+import egneLyder from './dist/team_sounds.json'; // lages av bygg.mjs
 import { Quiz, STROMHODER, raskeRegler, tolk, tolkKode } from './lib/quiz.mjs';
 
 // Koden sjekkes i selve Worker-en, for et Durable Object kan henge igjen med gamle innstillinger.
@@ -27,6 +28,7 @@ export class QuizRom extends DurableObject {
     super(ctx, env);
     this.quiz = new Quiz({
       hentSporsmal: () => alleSporsmal, // sjekket av bygg.mjs
+      egneLyder,
       hostet: true,
       regler: raskeRegler(Number(env.QUIZ_FART)),
       adresser: (vert) => (vert ? [vert] : []),

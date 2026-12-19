@@ -3,12 +3,13 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { randomBytes, randomInt } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { sjekkSporsmal } from './lib/spill.mjs';
 import { Quiz, STROMHODER, raskeRegler, tolk, tolkKode } from './lib/quiz.mjs';
 import { genserSvg } from './lib/genser.mjs';
+import { lydfiler, lydtype } from './lib/lydfiler.mjs';
 
 const ROT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -45,13 +46,14 @@ function adresser(vert) {
   return funn.sort((a, b) => a.vekt - b.vekt).map((f) => f.url);
 }
 
+// Sangene som ligger sammen med server.mjs, går etter hverandre på storskjermen. I team_sounds ligger egne laglyder.
+const LYDMAPPER = { musikk: ROT, team_sounds: path.join(ROT, 'team_sounds') };
+
 // QUIZ_FART under 1 gir kortere klokker, til testing.
-const quiz = new Quiz({ hentSporsmal, adresser, hostet: HOSTET, regler: raskeRegler(Number(process.env.QUIZ_FART)) });
+const quiz = new Quiz({ hentSporsmal, egneLyder: lydfiler(LYDMAPPER.team_sounds), adresser, hostet: HOSTET, regler: raskeRegler(Number(process.env.QUIZ_FART)) });
 
 const TYPER = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 const GENSER = genserSvg();
-// Lydfilene som ligger sammen med server.mjs, går etter hverandre på storskjermen.
-const MUSIKK = { '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.flac': 'audio/flac' };
 
 const json = (res, kode, data) => {
   res.writeHead(kode, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
@@ -99,13 +101,13 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'image/svg+xml', 'cache-control': 'max-age=3600' });
       return res.end(GENSER);
     }
-    if (sti === '/musikk.json' || sti.startsWith('/musikk/')) {
-      const sanger = (await readdir(ROT)).filter((f) => MUSIKK[path.extname(f).toLowerCase()]).sort();
-      if (sti === '/musikk.json') return json(res, 200, sanger);
-      const sang = sanger.find((f) => f === decodeURIComponent(sti.slice('/musikk/'.length)));
-      if (!sang) return json(res, 404, { feil: 'Finnes ikke.' });
-      const innhold = await readFile(path.join(ROT, sang));
-      res.writeHead(200, { 'content-type': MUSIKK[path.extname(sang).toLowerCase()], 'cache-control': HOSTET ? 'private, max-age=86400' : 'no-cache' });
+    if (sti === '/musikk.json') return json(res, 200, lydfiler(ROT));
+    const [, navn, onsket] = /^\/(musikk|team_sounds)\/(.+)$/.exec(sti) ?? [];
+    if (navn) {
+      const lyd = lydfiler(LYDMAPPER[navn]).find((f) => f === decodeURIComponent(onsket));
+      if (!lyd) return json(res, 404, { feil: 'Finnes ikke.' });
+      const innhold = await readFile(path.join(LYDMAPPER[navn], lyd));
+      res.writeHead(200, { 'content-type': lydtype(lyd), 'cache-control': HOSTET ? 'private, max-age=86400' : 'no-cache' });
       return res.end(innhold);
     }
     const fil = { '/': 'deltaker.html', '/tv': 'tv.html', '/gm': 'gm.html' }[sti] ?? sti.slice(1);
