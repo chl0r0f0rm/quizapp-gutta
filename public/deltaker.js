@@ -74,7 +74,7 @@ const kule = (bokstav, i) => {
   return form ? `<svg viewBox="0 0 100 116" aria-hidden="true">${form(`var(--f${i})`)}${bokstavtegn(bokstav)}` : julekule(bokstav, i);
 };
 const julekule = (bokstav, i) => `<svg viewBox="0 0 100 116" aria-hidden="true"><circle cx="50" cy="9" r="6" fill="none" stroke="#ffd500" stroke-width="4"/><path d="M38 14h24v12H38z" fill="#ffd500" stroke="#111" stroke-width="4"/><circle cx="50" cy="68" r="43" fill="${['#ff1030', '#00a13a', '#2f6bff', '#d01fc0'][i]}" stroke="#111" stroke-width="5"/><ellipse cx="32" cy="46" rx="11" ry="6" transform="rotate(-38 32 46)" fill="#fff" opacity=".8"/>${bokstavtegn(bokstav)}`;
-const valgknapper = (laast) => `<div class="valg ${laast ? 'laast' : ''}">${t.sporsmal.alternativer.map((a, i) => `<button data-svar="${i}" ${laast ? 'disabled' : ''}>${kule(BOKSTAV[i], i)}<span>${trygg(a)}</span></button>`).join('')}</div>`;
+const valgknapper = (laast) => `<div class="valg ${laast ? 'laast' : ''}">${t.sporsmal.alternativer.map((a, i) => `<button data-svar="${i}" ${laast || t.sporsmal.feilValg?.includes(i) ? 'disabled' : ''}>${kule(BOKSTAV[i], i)}<span>${trygg(a)}</span></button>`).join('')}</div>`;
 const bilde = (f) => `<div class="stor">${FIGUR[f]}</div>`;
 
 // ---------- slider: lagene gjetter et tall ----------
@@ -127,8 +127,62 @@ setInterval(() => {
   if (t?.fase === 'svar' && t.sporsmal.slider && gjett?.nr === t.nr && gjett.rort && t.frist - performance.now() < 700) lever(gjett.v);
 }, 150);
 
+// ---------- Jeopardy: velg rute, trykk på buzzeren, svar ----------
+let buzzet = null; // spørsmålet vi nettopp trykket på, før serveren har svart
+const rutevalg = () => `<div class="ruter">${t.jeopardy.brett.map((k, i) => `<section><h2>${trygg(k.navn)}</h2><div>${k.ruter.map((v, r) => `<button data-rute="${i}-${r}" ${v ? '' : 'disabled'} aria-label="${trygg(k.navn)} for ${(r + 1) * 100}">${v ?? ''}</button>`).join('')}</div></section>`).join('')}</div>`;
+const buzzer = (aapen) => `<button id="buzzer" ${aapen ? '' : 'disabled'}><span class="meme">${aapen ? 'Buzz!' : 'Vent …'}</span></button>`;
+const skjema = () => `<form id="skriv" data-nr="${t.nr}"><label for="skrevet">Svaret deres</label><input id="skrevet" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" required><button class="knapp">Send svaret</button></form>`;
+
+function jeopardyInnhold() {
+  const { meg, sporsmal: s, fase, jeopardy: j } = t;
+  const deres = `${poeng(meg.fikk)} poeng`;
+  switch (fase) {
+    case 'brett':
+      if (meg.velger) return ['Deres tur!', 'Velg kategori og poeng', rutevalg()];
+      return [j.velger ? `${trygg(j.velger.navn)} velger` : 'Venter på neste rute', 'Gjør buzzerfingeren klar', bilde(meg.figur)];
+    case 'les': return ['Les på TV-en', `${s.verdi} poeng. Buzzeren åpner straks`, buzzer(false)];
+    case 'buzz':
+      if (meg.brukt) return ['Feil svar', `${deres}. Nå får de andre prøve`, bilde(tema.reaksjon.feil.at(-1))];
+      return ['Kan dere den?', `Riktig gir +${s.verdi}, feil gir −${s.verdi}`, buzzer(buzzet !== t.nr)];
+    case 'prov':
+      if (meg.svarer) return j.skriv ? ['Dere var først!', 'Skriv svaret', skjema()] : ['Dere var først!', 'Hva svarer dere?', valgknapper(false)];
+      return [s.svarer ? `${trygg(s.svarer.navn)} svarer` : '', meg.brukt ? 'Dere har brukt forsøket' : 'Svarer de feil, kan dere buzze', bilde(s.svarer?.figur ?? meg.figur)];
+    case 'dom': return [meg.svarer ? 'Levert!' : `${trygg(s.svarer?.navn ?? '')} har svart`, `«${trygg(s.skrevet)}». <br>Quizmaster dømmer`, bilde(s.svarer?.figur ?? meg.figur)];
+    case 'fasit': {
+      const svar = `Riktig svar: ${trygg(s.fasitTekst)}`;
+      if (meg.riktig) return [trygg(meg.mobil), `+${meg.fikk} poeng. Dere velger neste rute`, bilde('gris')];
+      if (meg.brukt) return [trygg(meg.mobil), `${deres}. <br>${svar}`, bilde(tema.reaksjon.feil.at(-1))];
+      return [s.vinner ? `${trygg(s.vinner.navn)} tok den` : 'Ingen tok den', svar, bilde(s.vinner ? meg.figur : 'krekel')];
+    }
+    default: return null; // resultatet er likt i begge spillformene
+  }
+}
+
+function buzz() {
+  if (t?.fase !== 'buzz' || t.meg.brukt || buzzet === t.nr) return;
+  const nr = t.nr;
+  buzzet = nr;
+  if (!ROLIG.matches) navigator.vibrate?.(40);
+  send('buzz', { id, nr }).catch(() => {}).finally(() => setTimeout(() => { if (buzzet === nr) { buzzet = null; tegn(); } }, 400));
+}
+// Trykket teller idet fingeren treffer, ikke når den slippes.
+$('flate').addEventListener('pointerdown', (e) => { if (e.target.closest('#buzzer')) buzz(); });
+
+function sendSkrevet() {
+  const tekst = $('skrevet')?.value.trim();
+  if (!tekst || t.fase !== 'prov' || !t.meg.svarer || sendt) return;
+  const forsok = { nr: t.nr, valg: null };
+  sendt = forsok;
+  send('svar', { id, tekst }).catch(() => { if (sendt === forsok) sendt = null; });
+}
+$('flate').addEventListener('submit', (e) => { e.preventDefault(); sendSkrevet(); });
+// Går tida ut, sendes det som står i feltet.
+setInterval(() => { if (t?.jeopardy?.skriv && t.fase === 'prov' && t.meg.svarer && t.frist - performance.now() < 700) sendSkrevet(); }, 150);
+
 // Returnerer [beskjed, underbeskjed, flate]
 function innhold() {
+  const jeopardy = t.jeopardy && jeopardyInnhold();
+  if (jeopardy) return jeopardy;
   const { meg, sporsmal: s, fase, reaksjon: r } = t;
   switch (fase) {
     case 'lobby': return ['Velg laglyd', 'Den spilles på TV-en når dere svarer', `<div class="lyder">${Array.from({ length: t.antallLyder }, (_, i) => `<button data-lyd="${i}">Lyd ${i + 1}</button>`).join('')}</div>`];
@@ -145,10 +199,10 @@ function innhold() {
       if (s.slider) {
         const { enhet } = s.slider;
         const unna = meg.valg === null ? '' : avstand(meg.valg, s.fasit) ? `. <br>Dere var ${trygg(tallTekst(avstand(meg.valg, s.fasit), enhet))} unna` : '. <br>Dere traff nøyaktig';
-        return [trygg(meg.mobil), `${meg.riktig ? `+${meg.fikk} poeng. ` : ''}Riktig: ${trygg(tallTekst(s.fasit, enhet))}${unna}`, bilde(meg.valg === null ? 'krekel' : meg.riktig ? 'gris' : tema.reaksjon.feil.at(-1))];
+        return [trygg(meg.mobil ?? 'Velkommen'), `${meg.riktig ? `+${meg.fikk} poeng. ` : ''}Riktig: ${trygg(tallTekst(s.fasit, enhet))}${unna}`, bilde(meg.valg === null ? 'krekel' : meg.riktig ? 'gris' : tema.reaksjon.feil.at(-1))];
       }
       if (meg.riktig) return [trygg(meg.mobil), `+${meg.fikk} poeng`, bilde('gris')];
-      return [trygg(meg.mobil), `Riktig svar: ${trygg(s.alternativer[s.fasit])}`, bilde(meg.valg === null ? 'krekel' : tema.reaksjon.feil.at(-1))];
+      return [trygg(meg.mobil ?? 'Velkommen'), `Riktig svar: ${trygg(s.alternativer[s.fasit])}`, bilde(meg.valg === null ? 'krekel' : tema.reaksjon.feil.at(-1))];
     case 'tavle':
     case 'slutt':
       if (meg.sist) return [trygg(t.sistTekst), `Dere er på ${meg.plass}. plass`, bilde(tema.reaksjon.sist)];
@@ -171,7 +225,7 @@ function merkLyder(nyFlate) {
 }
 
 function tegn() {
-  if (sendt && (t.fase !== 'svar' || sendt.nr !== t.nr)) sendt = null;
+  if (sendt && (!['svar', 'prov'].includes(t.fase) || sendt.nr !== t.nr)) sendt = null;
   sett($('meg'), `${FIGUR[t.meg.figur]}<span>${trygg(t.meg.navn)}</span>`);
   $('poeng').textContent = `${poeng(t.meg.poeng)} p`;
   const [tekst, under, flate] = innhold();
@@ -183,12 +237,14 @@ function tegn() {
   }
   const nyFlate = sett($('flate'), flate);
   if (t.fase === 'lobby') merkLyder(nyFlate);
+  if (nyFlate) { snu(); $('skrevet')?.focus(); }
   visGjett();
 
   const r = t.reaksjon;
   if (r && r.nr !== visteReaksjon) {
     visteReaksjon = r.nr;
-    const monster = r.type === 'forst' ? (r.lag === t.meg.nr ? 60 : 0) : t.meg.riktig ? [60, 40, 60, 40, 200] : 400;
+    const ute = t.jeopardy && !t.meg.brukt; // i Jeopardy er det bare de som buzzet, som får en reaksjon
+    const monster = r.type === 'forst' ? (r.lag === t.meg.nr ? 60 : 0) : ute ? 0 : t.meg.riktig ? [60, 40, 60, 40, 200] : 400;
     if (monster && !ROLIG.matches) navigator.vibrate?.(monster);
   }
 }
@@ -206,12 +262,18 @@ $('flate').addEventListener('click', (e) => {
   const hopp = e.target.closest('[data-hopp]');
   if (hopp) return settGjett(gjett.v + Number(hopp.dataset.hopp) * t.sporsmal.slider.steg);
   if (e.target.closest('[data-lever]')) return lever(gjett.v);
+  const rute = e.target.closest('[data-rute]');
+  if (rute) {
+    const [kategori, rad] = rute.dataset.rute.split('-').map(Number);
+    return void send('velg-rute', { id, kategori, rad }).catch(() => {});
+  }
+  if (e.target.closest('#buzzer')) return buzz(); // for tastatur og skjermleser
   const knapp = e.target.closest('[data-svar]');
   if (knapp) lever(Number(knapp.dataset.svar));
 });
 
 function lever(valg) {
-  if (t.fase !== 'svar' || sendt || t.meg.valg !== null) return;
+  if (t.jeopardy ? t.fase !== 'prov' || !t.meg.svarer || sendt : t.fase !== 'svar' || sendt || t.meg.valg !== null) return;
   const forsok = { nr: t.nr, valg };
   sendt = forsok;
   tegn();
@@ -227,8 +289,10 @@ const liggende = matchMedia('(orientation: landscape)');
 let vilSnu = false;
 try { vilSnu = localStorage.getItem('quiz-snu') === '1'; } catch { /* privat modus */ }
 function snu() {
-  document.body.classList.toggle('snudd', vilSnu && !liggende.matches);
-  document.body.classList.toggle('bred', vilSnu || liggende.matches);
+  // Tastaturet følger telefonen, så skjermen ligger ikke på siden mens laget skriver.
+  const snudd = vilSnu && !liggende.matches && !document.getElementById('skriv');
+  document.body.classList.toggle('snudd', snudd);
+  document.body.classList.toggle('bred', snudd || liggende.matches);
   $('snu').hidden = liggende.matches;
   $('snu').setAttribute('aria-pressed', vilSnu);
 }

@@ -61,6 +61,24 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .stor .figur { animation: vift .6s ease-in-out infinite alternate; }
 @keyframes vift { from { transform: rotate(-7deg); } to { transform: rotate(7deg) scale(1.05); } }
 
+/* ---------- Jeopardy ---------- */
+.ruter { width: 100%; height: 100%; max-width: 34rem; overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: safe center; gap: .55rem; }
+.ruter section { background: var(--krem); border: 4px solid var(--gull); padding: .35rem .5rem .5rem; }
+.ruter h2 { margin: 0 0 .3rem; font: 700 1.05rem/1.2 var(--brod); }
+.ruter section > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
+.ruter button { min-height: 2.9rem; padding: 0; color: #fff; background: var(--f2); border: 3px outset rgb(255 255 255 / .7); font: 700 1.2rem/1 var(--brod); touch-action: manipulation; }
+.ruter button:active { border-style: inset; background: var(--f1); }
+.ruter button:disabled { background: #bbb; border: 3px solid #aaa; opacity: .45; }
+#buzzer { width: min(calc(var(--vb) * 78), calc(var(--vh) * 48)); aspect-ratio: 1; border-radius: 50%; border: 10px solid #111; color: #fff; background: radial-gradient(circle at 36% 28%, #ff8a8a, #e2001a 45%, #8e0010); box-shadow: 0 14px 0 #5a000a, 0 14px 0 5px #111; touch-action: none; user-select: none; -webkit-user-select: none; }
+#buzzer .meme { font-size: calc(clamp(2.6rem, calc(var(--vb) * 15), 5rem) * var(--ms)); white-space: nowrap; pointer-events: none; }
+#buzzer:active { transform: translateY(10px); box-shadow: 0 4px 0 #5a000a, 0 4px 0 5px #111; }
+#buzzer:disabled { filter: grayscale(1); opacity: .7; }
+#skriv { align-self: start; width: 100%; max-width: 34rem; display: grid; gap: .7rem; background: var(--krem); border: 5px solid var(--gull); padding: 1rem; }
+#skriv label { font-weight: 700; }
+#skriv input { width: 100%; font-size: 1.4rem; font-weight: 700; color: #111; background: #fff; border: 3px solid #111; padding: .6rem .7rem; }
+#skriv .knapp { font-size: 1.5rem; }
+.valg:not(.laast) button:disabled { opacity: .4; filter: grayscale(1); text-decoration: line-through; }
+
 #brudd { position: fixed; inset: auto 0 0; background: #111; color: var(--neon); padding: .8rem; text-align: center; font-weight: 700; }
 
 /* Låst rotasjon: vi legger skjermen selv. x peker nedover telefonen. */
@@ -81,3 +99,9 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .bred .gjetting { gap: .5rem; padding: .6rem 1rem; }
 .bred #gjettet { font-size: 2.2rem; }
 .bred .finjuster button { min-height: 3rem; }
+.bred .ruter { max-width: 70rem; gap: .3rem; }
+.bred .ruter section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); align-items: center; gap: .6rem; padding: .25rem .5rem; }
+.bred .ruter h2 { margin: 0; }
+.bred .ruter button { min-height: 2.2rem; }
+.bred #buzzer { width: auto; height: min(100%, calc(var(--vh) * 56)); }
+.bred #buzzer .meme { font-size: calc(min(calc(var(--vh) * 13), 5rem) * var(--ms)); }

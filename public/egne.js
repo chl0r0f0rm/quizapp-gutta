@@ -38,7 +38,7 @@ export function egneSporsmal({ info, hode, sett }) {
     e.preventDefault();
     const felles = { kategori: felt('kategori'), sporsmal: felt('sporsmal'), fakta: felt('fakta') };
     const svar = slider() ? { slider: true, riktig: tall('tall'), min: tall('min'), maks: tall('maks'), enhet: felt('enhet') }
-      : { riktig: felt('riktig'), feil: [felt('feil1'), felt('feil2'), felt('feil3')] };
+      : { riktig: felt('riktig'), feil: [felt('feil1'), felt('feil2'), felt('feil3')], niva: Number(felt('niva')) };
     if (slider() && [svar.riktig, svar.min, svar.maks].some(Number.isNaN)) return melding('Riktig tall og begge endene av skalaen må være tall.', true);
     const knapp = skjema.querySelector('button.knapp');
     knapp.disabled = true;

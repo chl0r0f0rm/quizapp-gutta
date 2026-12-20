@@ -32,6 +32,23 @@ Alle skjermene bytter med en gang. Skriver du ikke noe navn, brukes det som hør
 Påskekos trekker påskespørsmål, de andre trekker julespørsmål. De vanlige quizkategoriene er med i alle.
 Nede til høyre velger du hvor mange av kategoriene som skal være **Vanlig quiz**, fra ingen til alle.
 
+## Jeopardy
+
+Velg **Jeopardy** hos gamemaster før start. Da spiller dere på et brett med fem spørsmål i hver kategori, fra 100 til 500 poeng.
+
+1. Laget som har tur, velger rute på mobilen. Første lag trekkes.
+2. Alle får en buzzer. Den åpner etter tre sekunder, og førstemann får svare.
+3. Riktig svar gir poengene på ruta, og laget velger neste. Feil svar trekker like mange, og de andre får prøve.
+
+Før start velger du om lagene skal få **fire alternativer** eller **skrive svaret selv**. Skriver de selv, godkjenner du svaret.
+Sier de svaret høyt, kan du dømme før de har skrevet ferdig. Slider-spørsmål er ikke med.
+Poengene på ruta kommer fra `niva` (1 til 5) i `sporsmal.json`. For egne spørsmål velger du det i skjemaet.
+
+## Se gjennom spørsmålene
+
+Trykk **Alle spørsmål** hos gamemaster. Der ligger alle kategoriene med spørsmål, svar og fasit, og du kan søke.
+Siden åpner seg i en egen fane og krever vertskoden, akkurat som gamemaster. Ikke vis den på TV-en.
+
 ## Egne spørsmål
 
 Trykk **Egne spørsmål** hos gamemaster. Du kan lage spørsmål med fire svar, eller slider der lagene gjetter et tall.
@@ -70,6 +87,7 @@ Da når mobilene quizen over internett, og brannmuren på laptopen spiller ingen
 
 - **Musikk:** legg lydfiler (wav, mp3, m4a, ogg, flac) i denne mappen. De spilles i alfabetisk rekkefølge og begynner forfra.
 - **Spørsmål:** `sporsmal.json`. Hvert spørsmål har `riktig`, tre `feil` og en `fakta` som vises etterpå.
+  `niva` er vanskelighetsgraden i Jeopardy. `kunValg` betyr at spørsmålet ikke gir mening uten alternativene.
   Slider-spørsmål har et tall som `riktig`, og `min`, `maks` og `enhet` i stedet for `feil`.
 - **Meme-tekster:** `lib/reaksjoner.mjs`
 - **Design:** navn, figurer og tekster i `public/temaer.js`, farger og skrifter i `public/temaer.css`

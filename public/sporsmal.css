@@ -1,0 +1,47 @@
+/* Siden med alle spørsmålene. Bygger på gm.css. */
+a.knapp { text-decoration: none; }
+#alle { grid-template-columns: 18rem minmax(0, 1fr); }
+
+#kategorier { display: grid; gap: .3rem; align-content: start; }
+#kategorier h2 { margin: .8rem 0 .2rem; }
+#kategorier button { display: flex; justify-content: space-between; gap: .6rem; width: 100%; text-align: left; background: #fff; color: #111; border: 2px solid #777; padding: .4rem .6rem; }
+#kategorier button:hover { border-color: #111; }
+#kategorier button[aria-pressed=true] { background: var(--blekk); color: #fff; border-color: var(--blekk); font-weight: 700; }
+#kategorier span { min-width: 0; overflow-wrap: anywhere; }
+
+#liste { padding-top: 0; }
+#filter { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 -1.2rem; padding: .8rem 1.2rem; background: var(--krem); border-bottom: 3px solid var(--blekk); }
+#filter label { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+#filter :is(input, select) { min-width: 0; font-weight: 400; color: #111; background: #fff; border: 2px solid #111; padding: .4rem .6rem; }
+#filter .sok { flex: 1 1 16rem; }
+#filter .sok input { flex: 1; }
+#filter .smal { display: none; }
+#treff { margin: 0; flex-basis: 100%; }
+
+#sporsmal h2 { margin: 1.4rem 0 .6rem; }
+#sporsmal ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .7rem; }
+#sporsmal ol > li { background: #fff; border: 2px solid #111; padding: .7rem .9rem; content-visibility: auto; contain-intrinsic-size: auto 9rem; }
+#sporsmal h3 { margin: 0 0 .5rem; font-size: 1.08rem; line-height: 1.35; }
+#sporsmal h3 small { margin-left: .3rem; padding: .1rem .45rem; background: var(--blekk); color: #fff; font-size: .8rem; }
+#sporsmal h3 .poeng { background: none; color: inherit; border: 1px solid currentColor; font-weight: 400; }
+#sporsmal .svarliste { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+#sporsmal .svarliste li { padding: .35rem .6rem; min-width: 0; overflow-wrap: anywhere; }
+#sporsmal .rett::after { flex: none; }
+#sporsmal ol p { margin: .6rem 0 0; line-height: 1.45; }
+
+@media (max-width: 1250px) { #sporsmal .svarliste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { #sporsmal .svarliste { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) {
+  #alle { grid-template-columns: minmax(0, 1fr); }
+  #kategorier { display: none; }
+  #filter { gap: .4rem .8rem; }
+  #filter .sok { flex-basis: 100%; }
+  #filter .smal { display: flex; flex: 1 1 12rem; min-width: 0; }
+  #filter .smal select { flex: 1; width: 0; }
+}
+/* Liggende mobil er for lav til at søket kan bli stående. */
+@media (max-width: 800px) and (max-height: 500px) { #filter { position: static; } }
+@media (min-width: 801px) {
+  body { grid-template-rows: auto minmax(0, 1fr); }
+  #alle > .kort { height: 100%; }
+}

@@ -104,6 +104,22 @@ body {
 .stripe.forst { background: var(--rosa); animation: zoom .4s cubic-bezier(.2, 1.7, .4, 1) both; }
 @keyframes blunk { 50% { background: var(--gronn); } }
 
+/* ---------- Jeopardy ---------- */
+.brett { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: calc(var(--u) * 2); }
+.brett .ramme { min-height: 0; display: grid; grid-template-columns: repeat(var(--kolonner), minmax(0, 1fr)); grid-template-rows: 1.15fr; grid-auto-rows: minmax(0, 1fr); gap: calc(var(--u) * 1); padding: calc(var(--u) * 1.2); }
+.brett .hode { min-width: 0; min-height: 0; overflow: hidden; display: grid; place-items: center; text-align: center; background: var(--blekk); color: #fff; font: 700 1em/1.1 var(--brod); padding: calc(var(--u) * .4); }
+.brett .hode span { max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; }
+.brett .rute { min-height: 0; display: grid; place-items: center; background: var(--f2); color: #fff; border: calc(var(--u) * .5) outset rgb(255 255 255 / .65); font: 900 calc(var(--u) * 7 * var(--ms))/1 var(--meme); text-shadow: 0 calc(var(--u) * .4) 0 rgb(0 0 0 / .45); }
+.brett .rute.tatt { background: #bbb; border: calc(var(--u) * .5) solid #aaa; opacity: .35; }
+.skrevet { min-height: calc(var(--u) * 20); min-width: 0; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 3); padding: calc(var(--u) * 1.4) calc(var(--u) * 3); background: var(--f2); color: #fff; border: calc(var(--u) * .6) outset rgb(255 255 255 / .65); font: 700 calc(var(--u) * 5)/1.15 var(--brod); text-align: center; overflow-wrap: anywhere; }
+.skrevet small { display: block; font: 700 calc(var(--u) * 3)/1.2 var(--komisk); }
+.skrevet .figur { flex: none; width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+.skrevet.rett { flex-direction: column; gap: calc(var(--u) * .8); background: var(--neon); color: #0a1f00; outline: calc(var(--u) * .8) solid var(--gull); }
+.skrevet.tom { background: #111; font-size: calc(var(--u) * 3.4); }
+.skrevet ul { margin: 0; padding: 0; list-style: none; text-align: left; }
+.svarene .bom { background: #4a4a4a; color: #d0d0d0; text-decoration: line-through; }
+#stilling .rad small.bom { background: #b00015; }
+
 /* ---------- stillingen på siden ---------- */
 #stilling { position: relative; width: calc(var(--u) * 43); padding: calc(var(--u) * 1.4); overflow: hidden; display: flex; flex-direction: column; gap: calc(var(--u) * .8); }
 #stilling h2 { margin: 0; text-align: center; font: 900 calc(var(--u) * 4 * var(--ms))/1 var(--meme); color: var(--rod); text-transform: uppercase; }

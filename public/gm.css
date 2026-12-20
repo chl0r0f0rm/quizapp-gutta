@@ -1,9 +1,9 @@
 /* Gamemasterens arbeidsflate: genser rundt kanten, ro i midten. */
 body { min-height: 100dvh; height: auto; display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; padding: 1rem; background-size: 320px; font-size: 1rem; }
 
-header { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--blekk); color: #fff; border: 4px ridge var(--gull); padding: .6rem 1rem; }
+header { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; background: var(--blekk); color: #fff; border: 4px ridge var(--gull); padding: .6rem 1rem; }
 header h1 { margin: 0; font: 900 1.9rem/1 var(--meme); text-transform: uppercase; color: var(--gull); }
-header p { margin: 0; flex: 1; min-width: 9rem; font-family: var(--komisk); }
+header p { margin: 0; flex: 1; min-width: 7rem; font-family: var(--komisk); }
 .liten { font-size: 1.05rem; padding-inline: .8rem; }
 
 main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr); gap: 1rem; align-items: start; }
@@ -19,6 +19,24 @@ main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr
 #temaer span { align-self: end; background: var(--krem); color: var(--blekk); font: 700 .98rem/1.2 var(--meme); padding: .25rem .2rem; }
 #temaer button[aria-pressed=true] { outline: 5px solid #00a3ff; outline-offset: 1px; }
 #temaer button[aria-pressed=true] span::before { content: '✓ '; }
+#spillform { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#spillform button { border: 3px solid #111; background: #fff; color: #111; padding: .3rem .8rem; font-weight: 700; }
+#spillform button[aria-pressed=true] { background: var(--blekk); color: #fff; }
+#spillform label { display: flex; align-items: center; gap: .4rem; font-weight: 700; margin-left: auto; }
+#spillform select { min-width: 0; font-weight: 400; color: #111; background: #fff; padding: .3rem; }
+.gmbrett { display: grid; grid-template-columns: repeat(var(--kolonner), minmax(0, 1fr)); gap: .35rem; margin: .8rem 0; }
+.gmbrett span { align-self: end; font-size: .85rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.gmbrett button { border: 2px solid #111; background: #fff; color: #111; padding: .35rem 0; font-weight: 700; }
+.gmbrett button:disabled { border-color: #bbb; background: #ddd; cursor: default; }
+.dom { margin: 0 0 1rem; padding: .8rem .9rem; background: #fff; border: 4px solid var(--blekk); }
+.dom p { margin: 0 0 .7rem; font-size: 1.3rem; font-weight: 700; overflow-wrap: anywhere; }
+.dom p small { display: block; font-size: .95rem; font-weight: 400; }
+.knapper { display: flex; flex-wrap: wrap; gap: .6rem; }
+.knapper button { border: 3px solid #111; padding: .5rem 1.2rem; font-weight: 700; background: #fff; color: #111; }
+.knapper .ja { background: #0a5c00; color: #fff; }
+.knapper .nei { background: #b00015; color: #fff; }
+#egetskjema select { width: 100%; font-weight: 400; color: #111; background: #fff; border: 2px solid #111; padding: .45rem .6rem; }
+#egetskjema label.alene { grid-template-columns: 1fr; }
 #egne { width: min(66rem, 94vw); max-height: 92dvh; color: var(--blekk); font-family: var(--brod); }
 #egne::backdrop { background: rgb(0 0 0 / .7); }
 .dialoghode { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
@@ -97,6 +115,10 @@ footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap
 
 #kode { place-self: center; display: grid; gap: 1rem; text-align: center; }
 #kode input { font-size: 1.6rem; width: 18ch; max-width: 100%; text-align: center; margin: 0 auto; }
+
+/* Knappene holder sammen på egen linje når det ikke er plass til alt. */
+@media (max-width: 1250px) { header:has(#aapnealle) p { flex-basis: calc(100% - 17rem); } }
+@media (max-width: 1340px) { [data-tema=show] header:has(#aapnealle) p { flex-basis: calc(100% - 17rem); } }
 
 @media (max-width: 800px) {
   main { grid-template-columns: minmax(0, 1fr); }

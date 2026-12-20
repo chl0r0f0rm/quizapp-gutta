@@ -12,6 +12,7 @@
 <header>
   <h1>Gamemaster</h1>
   <p>Her står fasiten. Ikke vis den til noen.</p>
+  <button id="aapnealle" class="knapp liten">Alle spørsmål</button>
   <button id="aapneegne" class="knapp liten" hidden>Egne spørsmål</button>
   <button id="aapnetv" class="knapp liten">Åpne storskjermen</button>
   <button id="lyd" class="knapp liten" aria-pressed="false">Lyd på TV: av</button>
@@ -22,6 +23,11 @@
     <section id="utseende" class="kort" aria-label="Navn og design">
       <label class="navnefelt"><span>Navn på quizen</span><input id="quiznavn" maxlength="30" autocomplete="off" enterkeyhint="done"></label>
       <div id="temaer" role="group" aria-label="Design"></div>
+      <div id="spillform" role="group" aria-label="Spillform">
+        <button type="button" data-form="klassisk" aria-pressed="true">Klassisk quiz</button>
+        <button type="button" data-form="jeopardy" aria-pressed="false">Jeopardy</button>
+        <label id="svarform" hidden>Svar <select id="skriv"><option value="">Fire alternativer</option><option value="1">Lagene skriver, du dømmer</option></select></label>
+      </div>
     </section>
     <section id="naa" class="kort" aria-label="Akkurat nå"></section>
   </div>
@@ -39,7 +45,7 @@
   <button id="avbryt" class="knapp liten" hidden>Avslutt quizen</button>
   <span id="melding" role="status"></span>
   <span id="valgene">
-    <label>Spørsmål <select id="antall"></select></label>
+    <label id="antallvalg">Spørsmål <select id="antall"></select></label>
     <label>Kategorier <select id="kategorier"></select></label>
     <label>Vanlig quiz <select id="vanlige"></select></label>
   </span>
@@ -68,6 +74,7 @@
         <label>Skalaen går fra <input name="min" inputmode="decimal"></label>
         <label>til <input name="maks" inputmode="decimal"></label>
       </div>
+      <label data-for="valg" class="alene">Poeng i Jeopardy <select name="niva"><option value="1">100, lett</option><option value="2">200</option><option value="3" selected>300, middels</option><option value="4">400</option><option value="5">500, vanskelig</option></select></label>
       <label>Vises etterpå (valgfritt) <input name="fakta" maxlength="160"></label>
       <p id="egetsvar" role="status"></p>
       <button class="knapp">Lagre spørsmålet</button>

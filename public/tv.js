@@ -1,7 +1,7 @@
 import { FIGUR, wordart } from '/figurer.js';
 import { tema, brukTema, tittel } from '/tema.js';
 import { tallTekst } from '/poengregel.js';
-import { lytt, sett, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
+import { delbar, lytt, sett, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 import * as lyd from '/lyd.js';
 
 const $ = (id) => document.getElementById(id);
@@ -45,8 +45,40 @@ function kategori() {
   return `<div class="kategori"><div class="lapp gul">Kategori ${nr} av ${antall}</div>${wordart(navn)}<div class="par">${fig(0)}${fig(2)}${fig(5)}</div></div>`;
 }
 
+// ---------- Jeopardy ----------
+// Lange ord får mindre skrift, så kategorien holder seg innenfor kolonnen sin.
+function brett() {
+  const { brett: kolonner, velger } = t.jeopardy;
+  const bredde = 112 / kolonner.length; // omtrent, i samme mål som --u
+  const storrelse = (navn) => Math.max(1.5, Math.min(3.4, bredde / (Math.max(...delbar(navn).split(/[ \u00AD]/).map((o) => o.length)) * 0.72)));
+  const hoder = kolonner.map((k) => `<div class="hode"><span style="font-size:calc(var(--u) * ${storrelse(k.navn).toFixed(2)})">${trygg(delbar(k.navn))}</span></div>`).join('');
+  const ruter = kolonner[0].ruter.map((_, r) => kolonner.map((k) => `<div class="rute ${k.ruter[r] ? '' : 'tatt'}">${k.ruter[r] ?? ''}</div>`).join('')).join('');
+  return `<div class="brett"><div class="ramme" style="--kolonner:${kolonner.length}">${hoder}${ruter}</div>
+    <div class="stripe meme">${velger ? `${trygg(velger.navn)} velger på mobilen` : 'Hvem velger?'}</div></div>`;
+}
+
+function jeopardyStripe(s) {
+  const siste = s.bommet.at(-1);
+  switch (t.fase) {
+    case 'les': return '<div class="stripe meme">Les først. Buzzeren åpner straks.</div>';
+    case 'buzz': return `<div class="stripe klar meme">${siste ? `Feil av ${trygg(siste.navn)}. Hvem tar den?` : 'Trykk på buzzeren!'}</div>`;
+    case 'prov': return `<div class="stripe meme">${trygg(s.svarer?.navn ?? '')} svarer</div>`;
+    case 'dom': return '<div class="stripe meme">Quizmaster dømmer …</div>';
+    default: return `<div class="stripe meme">${s.vinner ? `${trygg(s.vinner.navn)} +${s.vinner.poeng}` : s.bommet.length ? 'Ingen klarte den' : 'Ingen turte'}</div>`;
+  }
+}
+
+// Når lagene skriver selv, står det her hvem som svarer, hva de skrev, og til slutt fasiten.
+function skrevet(s) {
+  if (t.fase === 'fasit') return `<div class="skrevet rett"><small>Riktig svar</small>${trygg(s.fasitTekst)}</div>`;
+  if (s.svarer) return `<div class="skrevet">${FIGUR[s.svarer.figur]}<span><small>${trygg(s.svarer.navn)} ${t.fase === 'dom' ? 'svarte' : 'skriver'}</small>${t.fase === 'dom' ? `«${trygg(s.skrevet)}»` : '…'}</span></div>`;
+  const feil = s.bommet.map((b) => `<li>${trygg(b.navn)}: ${b.svar ? `«${trygg(b.svar)}»` : 'ikke noe svar'}</li>`).slice(-3).join('');
+  return `<div class="skrevet tom">${feil ? `<ul>${feil}</ul>` : 'Ingen alternativer. Her må dere kunne det.'}</div>`;
+}
+
 function stripe() {
   const s = t.sporsmal;
+  if (t.jeopardy) return jeopardyStripe(s);
   if (t.fase === 'les') return '<div class="stripe meme">Les først. Ja, dere også.</div>';
   if (t.fase === 'svar') return `<div class="stripe klar meme">${s.slider ? 'Dra i slideren!' : 'Svar på mobilen!'} ${s.antallSvart} av ${t.tavle.length} har svart</div>`;
   if (!s.vinner) return `<div class="stripe meme">${!s.antallSvart ? 'Ingen svarte' : s.slider ? 'Ingen var i nærheten' : 'Ingen svarte riktig'}</div>`;
@@ -83,18 +115,18 @@ function runde() {
   const s = t.sporsmal;
   const fasit = t.fase === 'fasit';
   const svar = s.alternativer.map((a, i) =>
-    `<li class="farge${i} ${fasit && s.fasit === i ? 'rett' : ''}"><b>${BOKSTAV[i]}</b><span class="ord">${trygg(a)}${fasit && s.valgt[i].length ? hvem(s.valgt[i]) : ''}</span></li>`).join('');
+    `<li class="farge${i} ${fasit && s.fasit === i ? 'rett' : ''} ${!fasit && s.feilValg?.includes(i) ? 'bom' : ''}"><b>${BOKSTAV[i]}</b><span class="ord">${trygg(a)}${fasit && s.valgt[i].length ? hvem(s.valgt[i]) : ''}</span></li>`).join('');
   return `<div class="runde ${fasit ? 'fasit' : ''}">
     <div class="topp">
-      <div class="lapp gul">Spørsmål ${t.nr} av ${t.antall}</div>
+      <div class="lapp gul">${s.verdi ? `${s.verdi} poeng` : `Spørsmål ${t.nr} av ${t.antall}`}</div>
       <div class="lapp">${trygg(s.tema)}</div>
-      ${fasit ? '' : `<div class="lapp verdt">${s.slider ? 'Inntil' : 'Verdt'} <b></b></div>`}
+      ${fasit || s.verdi ? '' : `<div class="lapp verdt">${s.slider ? 'Inntil' : 'Verdt'} <b></b></div>`}
       <div class="tid" ${t.frist ? '' : 'style="visibility:hidden"'}><i></i><b class="meme"></b></div>
     </div>
     <div class="sporsmal ramme ${s.tekst.length > 75 ? 'lang' : ''}"><div>
       <h1>${trygg(s.tekst)}</h1>${fasit ? `<p class="fakta">${trygg(s.fakta)}</p>` : ''}
     </div></div>
-    ${s.slider ? skala(s) : `<ul class="svarene">${svar}</ul>`}
+    ${s.slider ? skala(s) : t.jeopardy?.skriv ? skrevet(s) : `<ul class="svarene">${svar}</ul>`}
     <div id="stripe"></div>
   </div>`;
 }
@@ -116,8 +148,13 @@ function tavle() {
 
 function sidetavle() {
   const fasit = t.fase === 'fasit';
+  const merke = (x) => {
+    if (fasit) return x.fikk ? `${x.fikk > 0 ? '+' : ''}${poeng(x.fikk)}` : '';
+    if (!t.jeopardy) return x.svart ? 'Levert' : '';
+    return x.svarer ? 'Svarer' : x.svart ? 'Feil' : t.fase === 'brett' && x.velger ? 'Velger' : '';
+  };
   const vis = t.tavle.slice(0, t.tavle.length > 9 ? 8 : 9);
-  const rader = vis.map((x) => `<div class="rad ${x.svart ? 'svart' : ''} ${x.paa ? '' : 'borte'}">${FIGUR[x.figur]}<span>${trygg(x.navn)}</span>${fasit && x.fikk ? `<small>+${x.fikk}</small>` : ''}${!fasit && x.svart ? '<small>Levert</small>' : ''}${tall(x.poeng)}</div>`).join('');
+  const rader = vis.map((x) => `<div class="rad ${x.svarer || (t.jeopardy ? t.fase === 'brett' && x.velger : x.svart) ? 'svart' : ''} ${x.paa ? '' : 'borte'}">${FIGUR[x.figur]}<span>${trygg(x.navn)}</span>${merke(x) ? `<small class="${t.jeopardy && (fasit ? x.fikk < 0 : x.svart) ? 'bom' : ''}">${merke(x)}</small>` : ''}${tall(x.poeng)}</div>`).join('');
   const rest = t.tavle.length - vis.length;
   return `<h2>Poeng</h2>${rader}${rest > 0 ? `<p class="flere">… og ${rest} til</p>` : ''}`;
 }
@@ -135,7 +172,7 @@ function visForst(r) {
 }
 function tegnStripe() {
   const el = $('stripe');
-  if (el && t.sporsmal) sett(el, t.fase === 'svar' && performance.now() < forstTil ? forstHtml : stripe());
+  if (el && t.sporsmal) sett(el, ['svar', 'prov'].includes(t.fase) && performance.now() < forstTil ? forstHtml : stripe());
 }
 
 function visReaksjon(r) {
@@ -168,11 +205,13 @@ function tegn() {
   if (t.fase === 'lobby') { sett(scene, lobby()); gjester(); }
   else if (t.kategori) sett(scene, kategori());
   else if (iRunde) sett(scene, runde());
+  else if (t.fase === 'brett') sett(scene, brett());
   else sett(scene, tavle());
 
-  stilling.hidden = !iRunde;
+  const medPoeng = iRunde || t.fase === 'brett';
+  stilling.hidden = !medPoeng;
   stilling.className = 'ramme';
-  if (iRunde) sett(stilling, sidetavle());
+  if (medPoeng) sett(stilling, sidetavle());
 
   if (t.fase !== forrigeFase || t.igjenMs > maksMs) maksMs = t.igjenMs ?? 1;
   if (!t.reaksjon) reaksjon.hidden = true;
@@ -180,7 +219,8 @@ function tegn() {
   tegnStripe();
   lydForSvar();
   if (t.fase !== forrigeFase && forrigeFase) {
-    if (t.fase === 'tavle' || t.fase === 'kategori') lyd.spill('bjeller');
+    if (['tavle', 'kategori', 'brett'].includes(t.fase)) lyd.spill('bjeller');
+    if (t.fase === 'buzz' && forrigeFase !== 'les') lyd.spill('feil'); // noen bommet, og de andre får prøve
     if (t.fase === 'slutt') { lyd.spill('riktig'); konfetti(320); }
   }
   forrigeFase = t.fase;
@@ -189,7 +229,7 @@ function tegn() {
 // Laget sin egen lyd spilles når det blir med, og hver gang det leverer et svar.
 let hort = null;
 function lydForSvar() {
-  const naa = new Set(t.tavle.flatMap((s) => [`med${s.nr}`, ...(s.svart && t.sporsmal ? [`${t.nr}-${s.nr}`] : [])]));
+  const naa = new Set(t.tavle.flatMap((s) => [`med${s.nr}`, ...((s.svart || s.svarer) && t.sporsmal ? [`${t.nr}-${s.nr}`] : [])]));
   let nye = 0;
   if (hort) {
     for (const s of t.tavle) {
@@ -210,7 +250,7 @@ setInterval(() => {
   const sek = Math.ceil(igjen / 1000);
   el.querySelector('i').style.transform = `scaleX(${Math.min(1, igjen / maksMs)})`;
   el.querySelector('b').textContent = sek;
-  const snart = sek <= 5 && t.fase === 'svar';
+  const snart = sek <= 5 && ['svar', 'buzz', 'prov'].includes(t.fase);
   el.classList.toggle('snart', snart);
   if (snart && sek !== sisteSekund && igjen > 0) lyd.spill('tikk');
   sisteSekund = sek;

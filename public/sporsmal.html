@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alle spørsmål – Julequiz for gutta</title>
+<link rel="stylesheet" href="/felles.css">
+<link rel="stylesheet" href="/gm.css">
+<link rel="stylesheet" href="/sporsmal.css">
+<link rel="stylesheet" href="/temaer.css">
+</head>
+<body>
+<header>
+  <h1>Alle spørsmål</h1>
+  <p>Her står fasiten på alt. Ikke vis den til noen.</p>
+  <a href="/gm" class="knapp liten">Til gamemaster</a>
+</header>
+
+<main id="alle" hidden>
+  <nav id="kategorier" class="kort" aria-label="Kategorier"></nav>
+  <section id="liste" class="kort" aria-label="Spørsmål">
+    <div id="filter">
+      <label class="sok">Søk <input id="sok" type="search" autocomplete="off" placeholder="Spørsmål, svar eller fakta"></label>
+      <label class="smal">Kategori <select id="velgkategori"></select></label>
+      <label>Type <select id="type">
+        <option value="">Alle</option>
+        <option value="valg">Fire svar</option>
+        <option value="slider">Slider</option>
+        <option value="egen">Egne</option>
+      </select></label>
+      <p id="treff" role="status"></p>
+    </div>
+    <div id="sporsmal"></div>
+  </section>
+</main>
+
+<form id="kode" class="kort" hidden>
+  <label for="kodefelt">Skriv vertskoden:</label>
+  <input id="kodefelt" name="kode" autocapitalize="off" spellcheck="false" autocomplete="off" required>
+  <p id="kodefeil" role="alert"></p>
+  <button class="knapp">Slipp meg inn</button>
+</form>
+<script type="module" src="/sporsmal.js"></script>
+</body>
+</html>

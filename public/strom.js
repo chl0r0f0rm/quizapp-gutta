@@ -51,5 +51,7 @@ export function verdtNaa(t) {
 }
 
 export const trygg = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// Viser nettleseren hvor de lange ordene i kategorinavnene kan deles når kolonnen er smal.
+export const delbar = (navn) => navn.replace(/\b(jule|allmenn|vinter)(tradisjoner|kunnskap|natur|idrett)\b/gi, '$1\u00AD$2');
 export const BOKSTAV = ['A', 'B', 'C', 'D'];
 export const poeng = (n) => String(n).replace('-', '−');
