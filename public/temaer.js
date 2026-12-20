@@ -61,6 +61,9 @@ export const TEMAER = {
 // Kategorier merket "vanlig" passer alltid. Resten hører til en sesong: jul når ikke noe annet står.
 export const passer = (kategori, tema) => !!kategori.vanlig || (kategori.sesong ?? 'jul') === (TEMAER[tema].sesong ?? 'jul');
 
+// Så mange av kategoriene i en runde er vanlig quiz når gamemaster ikke har valgt noe annet.
+export const vanligeAv = (antall) => Math.ceil(antall / 3);
+
 export const FORSTE_TEMA = 'gutta';
 
 // Deler navnet på to linjer som er omtrent like lange.

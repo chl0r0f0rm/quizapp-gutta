@@ -30,6 +30,7 @@ Har noen låst rotasjonen på telefonen, trykker de **Snu**.
 Gamemaster velger mellom Jul med gutta, Hyttekos, Nyttårsfest, Quizshow og Påskekos før quizen starter.
 Alle skjermene bytter med en gang. Skriver du ikke noe navn, brukes det som hører til designet.
 Påskekos trekker påskespørsmål, de andre trekker julespørsmål. De vanlige quizkategoriene er med i alle.
+Nede til høyre velger du hvor mange av kategoriene som skal være **Vanlig quiz**, fra ingen til alle.
 
 ## Egne spørsmål
 

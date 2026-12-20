@@ -1,7 +1,7 @@
 import { FIGUR } from '/figurer.js';
 import { brukTema, tema } from '/tema.js';
 import { egneSporsmal } from '/egne.js';
-import { TEMAER, passer } from '/temaer.js';
+import { TEMAER, passer, vanligeAv } from '/temaer.js';
 import { tallTekst } from '/poengregel.js';
 import { lytt, send, sett, verdtNaa, trygg, poeng, BOKSTAV } from '/strom.js';
 
@@ -43,7 +43,7 @@ function naa() {
         <div><dt>1. Storskjermen</dt><dd><small>Åpne den, dra vinduet over på TV-en og klikk i det.${a ? ` Egen nettleser på TV-en: <strong>${kort(a.url)}/tv</strong>` : ''}</small></dd></div>
         <div><dt>2. Lagene</dt><dd>${a ? `<strong>${kort(a.url)}</strong>` : 'Fant ikke noe nettverk. Koble til wifi og start quizen på nytt.'}<small>Ett lag per mobil. De skanner koden på TV-en.${a?.hostet ? '' : ' Mobilene må være på samme nett som denne maskinen.'}</small></dd></div>
         ${info.adresser.length > 1 ? `<div><dt><label for="adr">Virker ikke koden? Prøv en annen adresse</label></dt><dd><select id="adr">${valg}</select></dd></div>` : ''}
-        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>Kategoriene trekkes blant de ${aktuelle().length} som passer til designet.</small></dd></div>
+        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>Kategoriene trekkes blant ${delt()[0].length} vanlige og ${delt()[1].length} med ${sesong()}. Du velger hvor mange som skal være vanlig quiz.</small></dd></div>
       </dl></div>`;
   }
   const runde = `<p class="hvor">Kategoriene i runden: ${t.kategorier.map(trygg).join(', ')}</p>`;
@@ -114,6 +114,9 @@ function tegnUtseende() {
 
 // ---------- antall kategorier og spørsmål ----------
 const aktuelle = () => info.kategorier.filter((k) => passer(k, t?.quiz.tema ?? 'gutta'));
+const delt = () => [aktuelle().filter((k) => k.vanlig), aktuelle().filter((k) => !k.vanlig)];
+const sesong = () => (TEMAER[t?.quiz.tema ?? 'gutta'].sesong === 'paske' ? 'påske' : 'jul');
+let andelVanlig = null; // null til gamemaster har valgt. Huskes som andel, så «alle» forblir alle når antallet endres.
 const valgliste = (el, tall, vanlig) => {
   const naa = Number(el.value) || vanlig;
   const valgt = tall.includes(naa) ? naa : tall.at(-1);
@@ -121,11 +124,20 @@ const valgliste = (el, tall, vanlig) => {
 };
 function fyllValg() {
   valgliste($('kategorier'), [2, 3, 4, 5, 6, 8, 10].filter((n) => n <= aktuelle().length), 4);
+  const n = Number($('kategorier').value);
+  const [vanlige, andre] = delt();
+  // Påske har bare to kategorier, så der må resten være vanlige.
+  const fra = Math.max(0, n - andre.length);
+  const til = Math.min(n, vanlige.length);
+  const valgt = Math.min(til, Math.max(fra, andelVanlig === null ? vanligeAv(n) : Math.round(andelVanlig * n)));
+  const navn = (v) => (v === 0 ? `Ingen, bare ${sesong()}` : v === n ? `Alle, ingen ${sesong()}` : `${v} av ${n}`);
+  $('vanlige').innerHTML = Array.from({ length: til - fra + 1 }, (_, i) => fra + i).map((v) => `<option value="${v}" ${v === valgt ? 'selected' : ''}>${navn(v)}</option>`).join('');
   // Bare antall som det finnes nok spørsmål til, også om de minste kategoriene blir trukket.
-  const minste = aktuelle().map((k) => k.antall).sort((a, b) => a - b).slice(0, Number($('kategorier').value));
-  valgliste($('antall'), [10, 20, 30, 40, 50].filter((n) => n <= minste.reduce((a, b) => a + b, 0)), 20);
+  const minst = (liste, antall) => liste.map((k) => k.antall).sort((a, b) => a - b).slice(0, antall).reduce((a, b) => a + b, 0);
+  valgliste($('antall'), [10, 20, 30, 40, 50].filter((x) => x <= minst(vanlige, valgt) + minst(andre, n - valgt)), 20);
 }
 $('kategorier').addEventListener('change', fyllValg);
+$('vanlige').addEventListener('change', () => { andelVanlig = Number($('vanlige').value) / Number($('kategorier').value); fyllValg(); });
 
 const KNAPP = { lobby: 'Start quizen', svar: 'Vis fasit nå', fasit: 'Neste spørsmål', tavle: 'Neste kategori', slutt: 'Ny runde' };
 
@@ -156,7 +168,7 @@ setInterval(tikk, 200);
 
 function gaaVidere() {
   if (!t || $('videre').disabled) return;
-  if (t.fase === 'lobby') gm('start', { antall: Number($('antall').value), kategorier: Number($('kategorier').value) });
+  if (t.fase === 'lobby') gm('start', { antall: Number($('antall').value), kategorier: Number($('kategorier').value), vanlige: Number($('vanlige').value) });
   else gm('videre', { fase: t.fase, nr: t.nr });
 }
 $('videre').addEventListener('click', gaaVidere);
