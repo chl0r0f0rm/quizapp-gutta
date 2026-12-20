@@ -1,4 +1,4 @@
-import { FIGUR } from '/figurer.js';
+import { FIGUR, flamme } from '/figurer.js';
 import { brukTema, tema } from '/tema.js';
 import { egneSporsmal } from '/egne.js';
 import { TEMAER, passer, vanligeAv } from '/temaer.js';
@@ -43,7 +43,7 @@ function naa() {
         <div><dt>1. Storskjermen</dt><dd><small>Åpne den, dra vinduet over på TV-en og klikk i det.${a ? ` Egen nettleser på TV-en: <strong>${kort(a.url)}/tv</strong>` : ''}</small></dd></div>
         <div><dt>2. Lagene</dt><dd>${a ? `<strong>${kort(a.url)}</strong>` : 'Fant ikke noe nettverk. Koble til wifi og start quizen på nytt.'}<small>Ett lag per mobil. De skanner koden på TV-en.${a?.hostet ? '' : ' Mobilene må være på samme nett som denne maskinen.'}</small></dd></div>
         ${info.adresser.length > 1 ? `<div><dt><label for="adr">Virker ikke koden? Prøv en annen adresse</label></dt><dd><select id="adr">${valg}</select></dd></div>` : ''}
-        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>${form === 'jeopardy' ? `Det blir fem spørsmål i hver kategori, ${5 * Number($('kategorier').value)} til sammen. Riktig svar gir poengene på ruta, feil svar trekker like mange. ` : ''}Kategoriene trekkes blant ${delt()[0].length} vanlige og ${delt()[1].length} med ${sesong()}. Du velger hvor mange som skal være vanlig quiz.</small></dd></div>
+        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>${form === 'jeopardy' ? `Det blir fem spørsmål i hver kategori, ${5 * Number($('kategorier').value)} til sammen. Riktig svar gir poengene på ruta, feil svar trekker like mange. ` : `Etter ${t.rekkeregel.fra} riktige på rad gir hvert nye riktige svar ${t.rekkeregel.bonus} ekstra poeng. `}Kategoriene trekkes blant ${delt()[0].length} vanlige og ${delt()[1].length} med ${sesong()}. Du velger hvor mange som skal være vanlig quiz.</small></dd></div>
       </dl></div>`;
   }
   if (t.fase === 'brett') return status + brett();
@@ -89,14 +89,14 @@ function lagrad(s) {
   const her = t.svarNaa?.[s.nr] ?? alle.find((h) => h.nr === t.nr);
   let naa = '';
   if (!['lobby', 'kategori', 'brett'].includes(t.fase) && t.nr && !(t.jeopardy && t.fase === 'slutt')) {
-    if (her && (her.jeopardy || her.valg !== null)) naa = `<div class="svar ${her.riktig ? 'ja' : 'nei'}"><b>${her.slider ? (her.riktig ? '✓ Nær nok' : '✗ For langt unna') : her.riktig ? '✓ Riktig' : '✗ Feil'}</b> ${svartekst(her)} <small>${sek(her.sek)}, ${fortegn(her.poeng)} p</small></div>`;
+    if (her && (her.jeopardy || her.valg !== null)) naa = `<div class="svar ${her.riktig ? 'ja' : 'nei'}"><b>${her.slider ? (her.riktig ? '✓ Nær nok' : '✗ For langt unna') : her.riktig ? '✓ Riktig' : '✗ Feil'}</b> ${svartekst(her)} <small>${sek(her.sek)}, ${fortegn(her.poeng)} p${her.bonus ? `, ${her.rekke} på rad (${fortegn(her.bonus)})` : ''}</small></div>`;
     else naa = `<div class="svar tom">${!s.paa ? 'Frakoblet' : s.svarer ? 'Svarer nå' : t.jeopardy ? (t.fase === 'fasit' ? 'Buzzet ikke' : 'Har ikke buzzet') : t.fase === 'les' || t.fase === 'svar' ? 'Har ikke svart ennå' : 'Svarte ikke'}</div>`;
   } else if (!s.paa) naa = '<div class="svar tom">Frakoblet</div>';
   const rette = alle.filter((h) => h.riktig).length;
   const tidligere = alle.length ? `<details data-lag="${s.nr}" ${aapne.has(s.nr) ? 'open' : ''}><summary>Alle svar: ${rette} ${rette === 1 ? 'riktig' : 'riktige'}, ${alle.length - rette} feil</summary><ol>${alle.toReversed().map((h) => `<li class="${h.riktig ? 'ja' : 'nei'}"><span>Spm. ${h.nr}</span><span>${h.riktig ? '✓' : '✗'} ${svartekst(h)}</span><span>${fortegn(h.poeng)}</span></li>`).join('')}</ol></details>` : '';
   return `<li class="${s.paa ? '' : 'borte'}">
     <div class="linje">${FIGUR[s.figur]}<span class="navn">${n}<small>♪ Lyd ${s.lydnr + 1}</small></span>
-      ${t.fase === 'lobby' ? '' : `<button data-poeng="-50" data-nr="${s.nr}" aria-label="Trekk 50 poeng fra ${n}">−50</button><em>${poeng(s.poeng)}</em><button data-poeng="50" data-nr="${s.nr}" aria-label="Gi ${n} 50 poeng">+50</button>`}
+      ${s.rekke >= t.rekkeregel.fra ? flamme(s.rekke, t.rekkeregel.fra) : ''}${t.fase === 'lobby' ? '' : `<button data-poeng="-50" data-nr="${s.nr}" aria-label="Trekk 50 poeng fra ${n}">−50</button><em>${poeng(s.poeng)}</em><button data-poeng="50" data-nr="${s.nr}" aria-label="Gi ${n} 50 poeng">+50</button>`}
       <button class="ut" data-fjern="${s.nr}" aria-label="Kast ut ${n}" title="Kast ut">×</button></div>
     ${naa}${tidligere}</li>`;
 }

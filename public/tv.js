@@ -1,4 +1,4 @@
-import { FIGUR, wordart } from '/figurer.js';
+import { FIGUR, FLAMME, flamme, wordart } from '/figurer.js';
 import { tema, brukTema, tittel } from '/tema.js';
 import { tallTekst } from '/poengregel.js';
 import { delbar, lytt, sett, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
@@ -154,7 +154,7 @@ function sidetavle() {
     return x.svarer ? 'Svarer' : x.svart ? 'Feil' : t.fase === 'brett' && x.velger ? 'Velger' : '';
   };
   const vis = t.tavle.slice(0, t.tavle.length > 9 ? 8 : 9);
-  const rader = vis.map((x) => `<div class="rad ${x.svarer || (t.jeopardy ? t.fase === 'brett' && x.velger : x.svart) ? 'svart' : ''} ${x.paa ? '' : 'borte'}">${FIGUR[x.figur]}<span>${trygg(x.navn)}</span>${merke(x) ? `<small class="${t.jeopardy && (fasit ? x.fikk < 0 : x.svart) ? 'bom' : ''}">${merke(x)}</small>` : ''}${tall(x.poeng)}</div>`).join('');
+  const rader = vis.map((x) => `<div class="rad ${x.svarer || (t.jeopardy ? t.fase === 'brett' && x.velger : x.svart) ? 'svart' : ''} ${x.paa ? '' : 'borte'}">${FIGUR[x.figur]}<span>${trygg(x.navn)}</span>${x.rekke >= t.rekkeregel.fra ? flamme(x.rekke, t.rekkeregel.fra) : ''}${merke(x) ? `<small class="${t.jeopardy && (fasit ? x.fikk < 0 : x.svart) ? 'bom' : ''}">${merke(x)}</small>` : ''}${tall(x.poeng)}</div>`).join('');
   const rest = t.tavle.length - vis.length;
   return `<h2>Poeng</h2>${rader}${rest > 0 ? `<p class="flere">… og ${rest} til</p>` : ''}`;
 }
@@ -194,6 +194,34 @@ function visReaksjon(r) {
   if (r.type === 'riktig') konfetti(160);
 }
 
+// ---------- streak ----------
+// Etter reaksjonen på fasiten: lag som kom på fyr, som brenner videre, eller som mistet rekka.
+let fyrTimer = 0;
+function visFyr(nr) {
+  const el = $('fyr');
+  if (t.fase !== 'fasit' || t.nr !== nr || t.jeopardy) return;
+  const fra = t.rekkeregel.fra;
+  const nye = t.tavle.filter((x) => x.rekke === fra && x.fikk > 0);
+  const brenner = t.tavle.filter((x) => x.bonus);
+  const slukket = t.tavle.filter((x) => x.brutt);
+  if (!nye.length && !brenner.length && !slukket.length) return;
+  const linjer = [
+    ...nye.map((x) => `${trygg(x.navn)} har ${fra} riktige på rad`),
+    ...brenner.map((x) => `${trygg(x.navn)}: ${x.rekke} på rad, +${x.bonus}`),
+    ...slukket.map((x) => `${trygg(x.navn)} mistet rekka på ${x.brutt}`),
+  ];
+  const vis = linjer.slice(0, 4);
+  if (linjer.length > 4) vis[3] = `… og ${linjer.length - 3} til`;
+  const bare = !nye.length && !brenner.length;
+  el.className = bare ? 'slukket' : '';
+  el.innerHTML = `${FLAMME}<div><strong class="meme">${nye.length ? 'På fyr!' : brenner.length ? 'Det brenner!' : 'Slukket!'}</strong>${vis.map((l) => `<span>${l}</span>`).join('')}</div>`;
+  el.hidden = false;
+  if (!bare) lyd.spill('bjeller');
+  if (nye.length) konfetti(80);
+  clearTimeout(fyrTimer);
+  fyrTimer = setTimeout(() => { el.hidden = true; }, 4500);
+}
+
 // ---------- tegning ----------
 function tegn() {
   if (brukTema(t.quiz, '', ' – storskjerm')) tegnSno(performance.now());
@@ -215,6 +243,7 @@ function tegn() {
 
   if (t.fase !== forrigeFase || t.igjenMs > maksMs) maksMs = t.igjenMs ?? 1;
   if (!t.reaksjon) reaksjon.hidden = true;
+  if (t.fase !== 'fasit') $('fyr').hidden = true;
   visReaksjon(t.reaksjon);
   tegnStripe();
   lydForSvar();
@@ -222,6 +251,7 @@ function tegn() {
     if (['tavle', 'kategori', 'brett'].includes(t.fase)) lyd.spill('bjeller');
     if (t.fase === 'buzz' && forrigeFase !== 'les') lyd.spill('feil'); // noen bommet, og de andre får prøve
     if (t.fase === 'slutt') { lyd.spill('riktig'); konfetti(320); }
+    if (t.fase === 'fasit') setTimeout(visFyr, VARER.riktig + 300, t.nr);
   }
   forrigeFase = t.fase;
 }

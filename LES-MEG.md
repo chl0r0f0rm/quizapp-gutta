@@ -59,6 +59,8 @@ De to stedene deler ikke spørsmål, så legg dem inn der du skal spille.
 ## Poeng
 
 Riktig svar gir 150 poeng med en gang og synker til 50 når de 20 sekundene er ute. Feil svar gir 0.
+
+Streak: Etter tre riktige på rad gir hvert nye riktige svar 25 ekstra poeng, helt til laget svarer feil eller ikke svarer. Gjelder ikke Jeopardy.
 På slider-spørsmål får de nærmeste mest, og den som er mer enn en femdel av skalaen unna, får 0.
 Poengene vises først når fasiten kommer. Gamemaster kan gi eller ta 50 poeng.
 

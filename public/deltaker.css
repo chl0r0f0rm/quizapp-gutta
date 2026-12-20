@@ -23,6 +23,9 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 #meg { display: flex; align-items: center; gap: .5rem; font: 700 1.2rem/1.1 var(--komisk); min-width: 0; overflow-wrap: anywhere; }
 #meg .figur { width: 2.6rem; height: 2.6rem; flex: none; background: #fff; border-radius: 50%; }
 #poeng { font: 900 1.9rem/1 var(--meme); color: var(--gull); white-space: nowrap; }
+#status { display: flex; align-items: center; gap: .5rem; }
+#rekke:empty { display: none; }
+#rekke .rekke { font-size: 1.5rem; width: calc(1.7em + var(--n) * .15em); height: calc(1.7em + var(--n) * .15em); }
 #snu { flex: none; margin-left: auto; color: #fff; background: none; border: 2px solid currentColor; border-radius: .4em; font: 700 .95rem/1 var(--brod); padding: .5rem .6rem; }
 #beskjed { font-size: calc(clamp(1.6rem, 8vw, 2.6rem) * var(--ms)); padding: .6rem .8rem; display: grid; place-content: center; }
 #beskjed small { display: block; font-size: .56em; margin-top: .3em; -webkit-text-stroke-width: .2em; }

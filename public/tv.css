@@ -118,6 +118,16 @@ body {
 .skrevet.tom { background: #111; font-size: calc(var(--u) * 3.4); }
 .skrevet ul { margin: 0; padding: 0; list-style: none; text-align: left; }
 .svarene .bom { background: #4a4a4a; color: #d0d0d0; text-decoration: line-through; }
+/* Flammen sitter på hjørnet av figuren, så navnet beholder plassen. */
+#stilling .rad { position: relative; }
+#stilling .rad .rekke { position: absolute; z-index: 1; left: calc(var(--u) * 3.6); bottom: calc(var(--u) * -.5); width: calc(var(--u) * (3.4 + var(--n) * .5)); height: calc(var(--u) * (3.4 + var(--n) * .5)); font-size: calc(var(--u) * 2.4); }
+#fyr { position: absolute; z-index: 40; left: 50%; bottom: calc(var(--u) * 13); translate: -50% 0; max-width: 78%; display: flex; align-items: center; gap: calc(var(--u) * 2); padding: calc(var(--u) * 1.5) calc(var(--u) * 4) calc(var(--u) * 1.5) calc(var(--u) * 2); background: #1a0a00; color: #fff; border: calc(var(--u) * .5) solid #ffb000; border-radius: calc(var(--u) * 2); box-shadow: 0 0 calc(var(--u) * 4) #ff5a00, 0 calc(var(--u) * .8) 0 #111; animation: fyr-inn .55s cubic-bezier(.2, 1.6, .4, 1) both; }
+#fyr > .figur { flex: none; width: calc(var(--u) * 15); height: calc(var(--u) * 15); animation: puls .35s ease-in-out infinite alternate; }
+#fyr strong { display: block; font-size: calc(var(--u) * 6.5); line-height: 1.05; color: #ffb000; }
+#fyr span { display: block; font: 700 calc(var(--u) * 2.8)/1.3 var(--komisk); overflow-wrap: anywhere; }
+#fyr.slukket { border-color: #999; box-shadow: 0 calc(var(--u) * .8) 0 #111; }
+#fyr.slukket strong { color: #ccc; }
+@keyframes fyr-inn { from { transform: scale(0) rotate(-14deg); } }
 #stilling .rad small.bom { background: #b00015; }
 
 /* ---------- stillingen på siden ---------- */

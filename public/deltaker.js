@@ -1,4 +1,4 @@
-import { FIGUR, FIGURNAVN } from '/figurer.js';
+import { FIGUR, FIGURNAVN, FLAMME, flamme } from '/figurer.js';
 import { tema, brukTema, tittel } from '/tema.js';
 import * as lyd from '/lyd.js';
 import { avstand, paaSkalaen, tallTekst } from '/poengregel.js';
@@ -76,6 +76,7 @@ const kule = (bokstav, i) => {
 const julekule = (bokstav, i) => `<svg viewBox="0 0 100 116" aria-hidden="true"><circle cx="50" cy="9" r="6" fill="none" stroke="#ffd500" stroke-width="4"/><path d="M38 14h24v12H38z" fill="#ffd500" stroke="#111" stroke-width="4"/><circle cx="50" cy="68" r="43" fill="${['#ff1030', '#00a13a', '#2f6bff', '#d01fc0'][i]}" stroke="#111" stroke-width="5"/><ellipse cx="32" cy="46" rx="11" ry="6" transform="rotate(-38 32 46)" fill="#fff" opacity=".8"/>${bokstavtegn(bokstav)}`;
 const valgknapper = (laast) => `<div class="valg ${laast ? 'laast' : ''}">${t.sporsmal.alternativer.map((a, i) => `<button data-svar="${i}" ${laast || t.sporsmal.feilValg?.includes(i) ? 'disabled' : ''}>${kule(BOKSTAV[i], i)}<span>${trygg(a)}</span></button>`).join('')}</div>`;
 const bilde = (f) => `<div class="stor">${FIGUR[f]}</div>`;
+const flammebilde = (slukket) => `<div class="stor${slukket ? ' slukket' : ''}">${FLAMME}</div>`;
 
 // ---------- slider: lagene gjetter et tall ----------
 let gjett = null; // { nr, v, rort }
@@ -195,14 +196,20 @@ function innhold() {
       const forst = r?.type === 'forst' && r.lag === meg.nr;
       return [forst ? trygg(r.mobil) : 'Levert!', s.slider ? `Dere gjettet ${trygg(tallTekst(valg, s.slider.enhet))}` : `Dere svarte ${BOKSTAV[valg]}: ${trygg(s.alternativer[valg])}`, bilde(meg.figur)];
     }
-    case 'fasit':
+    case 'fasit': {
+      // Streak: tre riktige på rad, så bonus for hvert riktige svar til laget bommer.
+      const rr = t.rekkeregel;
+      const rekke = meg.bonus ? `. <br>${meg.rekke} på rad: +${meg.bonus} i bonus` : meg.riktig && meg.rekke === rr.fra ? `. <br>${rr.fra} på rad! Neste riktige gir bonus` : '';
+      const brutt = meg.brutt ? `. <br>Rekka på ${meg.brutt} er brutt` : '';
+      const paaFyr = meg.riktig && meg.rekke >= rr.fra;
       if (s.slider) {
         const { enhet } = s.slider;
         const unna = meg.valg === null ? '' : avstand(meg.valg, s.fasit) ? `. <br>Dere var ${trygg(tallTekst(avstand(meg.valg, s.fasit), enhet))} unna` : '. <br>Dere traff nøyaktig';
-        return [trygg(meg.mobil ?? 'Velkommen'), `${meg.riktig ? `+${meg.fikk} poeng. ` : ''}Riktig: ${trygg(tallTekst(s.fasit, enhet))}${unna}`, bilde(meg.valg === null ? 'krekel' : meg.riktig ? 'gris' : tema.reaksjon.feil.at(-1))];
+        return [trygg(meg.mobil ?? 'Velkommen'), `${meg.riktig ? `+${meg.fikk} poeng${rekke}. ` : ''}Riktig: ${trygg(tallTekst(s.fasit, enhet))}${unna}${brutt}`, paaFyr ? flammebilde() : meg.brutt ? flammebilde(true) : bilde(meg.valg === null ? 'krekel' : meg.riktig ? 'gris' : tema.reaksjon.feil.at(-1))];
       }
-      if (meg.riktig) return [trygg(meg.mobil), `+${meg.fikk} poeng`, bilde('gris')];
-      return [trygg(meg.mobil ?? 'Velkommen'), `Riktig svar: ${trygg(s.alternativer[s.fasit])}`, bilde(meg.valg === null ? 'krekel' : tema.reaksjon.feil.at(-1))];
+      if (meg.riktig) return [trygg(meg.mobil), `+${meg.fikk} poeng${rekke}`, paaFyr ? flammebilde() : bilde('gris')];
+      return [trygg(meg.mobil ?? 'Velkommen'), `Riktig svar: ${trygg(s.alternativer[s.fasit])}${brutt}`, meg.brutt ? flammebilde(true) : bilde(meg.valg === null ? 'krekel' : tema.reaksjon.feil.at(-1))];
+    }
     case 'tavle':
     case 'slutt':
       if (meg.sist) return [trygg(t.sistTekst), `Dere er på ${meg.plass}. plass`, bilde(tema.reaksjon.sist)];
@@ -228,6 +235,7 @@ function tegn() {
   if (sendt && (!['svar', 'prov'].includes(t.fase) || sendt.nr !== t.nr)) sendt = null;
   sett($('meg'), `${FIGUR[t.meg.figur]}<span>${trygg(t.meg.navn)}</span>`);
   $('poeng').textContent = `${poeng(t.meg.poeng)} p`;
+  sett($('rekke'), !t.jeopardy && t.meg.rekke >= t.rekkeregel.fra ? flamme(t.meg.rekke, t.rekkeregel.fra) : '');
   const [tekst, under, flate] = innhold();
   const b = $('beskjed');
   if (sett(b, `<span>${tekst}${under ? `<small>${under}</small>` : ''}</span>`)) {

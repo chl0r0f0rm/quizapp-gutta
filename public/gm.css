@@ -93,6 +93,8 @@ main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr
 .linje .navn small { display: block; font-weight: 400; color: #555; }
 .linje em { font: 900 1.5rem/1 var(--meme); min-width: 3ch; text-align: right; }
 .linje button { min-width: 2.2rem; height: 2.2rem; border: 2px outset #bbb; background: #eee; font-weight: 700; padding: 0 .4rem; }
+.linje { position: relative; }
+.linje .rekke { position: absolute; z-index: 1; left: 1.1rem; top: .9rem; width: 1.7rem; height: 1.7rem; font-size: 1rem; }
 .linje button.ut { background: var(--rod); color: #fff; }
 .svar { margin-top: .3rem; padding: .3rem .6rem; background: #fff; border-left: 6px solid #777; }
 .svar.ja { background: #c9ffbd; border-color: #0a7a00; }

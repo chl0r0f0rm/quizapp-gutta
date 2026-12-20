@@ -224,6 +224,18 @@ export const FIGUR = {
     ${oye(84, 78, 12, 3, 3)}${oye(114, 75, 15, -4, 3)}<path d="M84 98c8 8 22 8 30-2"/>`),
 };
 
+// Streak-flammen. Tungene blafrer i hver sin takt (se felles.css), og den vokser med rekka.
+export const FLAMME = svg('flamme', `
+    <g class="tunge"><path fill="#ff3d1f" d="M100 190c-44 0-70-30-66-70 3-30 22-44 24-74 14 14 18 30 16 44 8-22 22-46 20-80 26 22 46 52 44 86 8-8 12-20 10-32 22 22 32 48 28 72-6 34-32 54-76 54z"/></g>
+    <g class="tunge indre"><path fill="#ff9d00" d="M100 178c-28 0-46-20-42-46 2-18 14-28 16-44 10 12 12 24 10 34 10-14 18-30 16-50 18 18 30 38 28 62 6-6 8-14 8-22 12 16 16 32 12 46-6 14-22 20-48 20z"/>
+      <path fill="#ffe14d" d="M100 170c-18 0-28-12-25-28 2-12 11-19 13-31 12 10 19 22 17 35 5-4 8-11 8-17 10 10 13 23 9 31-4 7-12 10-22 10z"/></g>
+    ${oye(83, 138, 11, 2, 3)}${oye(117, 135, 13, -2, 3)}
+    <path fill="#5c000d" d="M86 157c10 12 26 11 32-3-8 5-24 6-32 3z"/>`);
+
+// Flammen med antall på rad. Varm glød fra fem på rad.
+export const flamme = (rekke, fra) =>
+  `<span class="rekke${rekke >= fra + 2 ? ' het' : ''}" style="--n:${Math.min(rekke - fra, 4)}" title="${rekke} riktige på rad">${FLAMME}<b>${rekke}</b></span>`;
+
 export const FIGURNAVN = {
   nisse: 'Nisse', rein: 'Reinsdyr', juletre: 'Juletre', lutefisk: 'Lutefisk', pinnekjott: 'Pinnekjøtt', akevitt: 'Akevitt',
   elg: 'Elg', rev: 'Rev', kakao: 'Kakao', vaffel: 'Vaffel', vedkubbe: 'Vedkubbe', sokk: 'Våt sokk',
