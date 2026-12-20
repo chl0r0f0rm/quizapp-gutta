@@ -1,0 +1,148 @@
+/* Designene. «gutta» er utgangspunktet i felles.css, de andre bytter farger, skrifter, rammer og bakgrunn.
+   Blokkene virker også på enkeltelementer, så gamemaster kan vise en smakebit av hvert design. */
+html:not([data-tema]) body { visibility: hidden; }
+
+[data-tema] { background: var(--rod) var(--bakgrunn) center top; }
+html[data-tema] { background: none; }
+
+/* ---------- hyttekos: laftevegg, rutete duk og brente skilt ---------- */
+[data-tema=hytta] {
+  --rod: #9c2f1f;
+  --morkrod: #5a1a10;
+  --gronn: #3f5d33;
+  --neon: #cfe58f;
+  --gull: #e3a72f;
+  --rosa: #a8431f;
+  --krem: #fdf6e3;
+  --blekk: #2e1a0d;
+  --meme: Rockwell, 'Rockwell Nova', 'Roboto Slab', 'Bookman Old Style', Georgia, serif;
+  --komisk: 'Segoe Print', Noteworthy, 'Chalkboard SE', 'Comic Sans MS', casual, Georgia, serif;
+  --brod: Georgia, 'Noto Serif', serif;
+  --ms: .78;
+  --meme-kant: #2e1a0d;
+  --bakgrunn: url(/tema-hytta.svg);
+  --wa0: #fff3cf; --wa1: #f2c063; --wa2: #d98a2b; --wa3: #c26a1d; --wa4: #8f3f17;
+  --wa-skygge: #4a2a14; --wa-dyp: #24130a; --wa-glo: #fdf6e3;
+  --f0: #a3271b; --f1: #3f6b2f; --f2: #245a86; --f3: #6d3a6b;
+  --knapp: linear-gradient(#e9b674, #cf8f46 45%, #b97732);
+  --knappkant: #8a5426;
+  --duk: repeating-linear-gradient(0deg, rgb(156 47 31 / .6) 0 .35em, transparent 0 .7em) border-box, repeating-linear-gradient(90deg, rgb(156 47 31 / .6) 0 .35em, transparent 0 .7em) border-box, #fff border-box;
+}
+html[data-tema=hytta] body { font-variant-numeric: lining-nums; }
+html[data-tema=hytta] .ramme { border: .7em solid transparent; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--duk); box-shadow: 0 0 0 .15em var(--morkrod), .3em .5em .6em rgb(0 0 0 / .5); }
+html[data-tema=hytta] .kort { border: 11px solid transparent; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--duk); }
+html[data-tema=hytta] .meme { text-transform: none; line-height: 1.1; }
+html[data-tema=hytta] :is(header, footer, #klikk, .stripe, #scene .tid) { border-style: solid; border-color: #8a5426; }
+html[data-tema=hytta] .lapp { border-style: solid; border-color: #f0dcae; border-radius: .25em; }
+html[data-tema=hytta] .knapp { text-shadow: 0 1px 0 rgb(255 255 255 / .45); }
+html[data-tema=hytta] #reaksjon.riktig { --a: #e3a72f; --b: #f0c25c; }
+html[data-tema=hytta] #reaksjon.feil { --a: #5a1a10; --b: #7c2a1a; }
+html[data-tema=hytta] #reaksjon.ingen { --a: #22384a; --b: #2c4a5e; }
+html[data-tema=hytta] :is(#reaksjon .midt .figur, .kategori .par .figur, .slutt .vinner .midt) { animation: vugg 1.3s ease-in-out infinite alternate; }
+html[data-tema=hytta] #reaksjon .straaler { animation-duration: 40s; }
+@keyframes vugg { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+
+/* ---------- nyttårsfest: gullvifter på nattblått ---------- */
+[data-tema=nyttar] {
+  --rod: #8c1d40;
+  --morkrod: #14193f;
+  --gronn: #22337a;
+  --neon: #8ff2d0;
+  --gull: #f2c14e;
+  --rosa: #c2255c;
+  --krem: #fffaf0;
+  --blekk: #0b1030;
+  --meme: Broadway, 'Bodoni MT Black', 'Bodoni 72', Didot, 'Playfair Display', Georgia, serif;
+  --komisk: 'Gill Sans MT', 'Gill Sans', 'Trebuchet MS', 'Noto Sans', sans-serif;
+  --brod: 'Century Gothic', Futura, 'Avenir Next', 'Trebuchet MS', sans-serif;
+  --ms: .68;
+  --meme-kant: #0b1030;
+  --bakgrunn: url(/tema-nyttar.svg);
+  --wa0: #fffbe6; --wa1: #ffe596; --wa2: #f2c14e; --wa3: #c98a1e; --wa4: #fff1c4;
+  --wa-skygge: #5a3c0a; --wa-dyp: #0b1030; --wa-glo: #0b1030;
+  --f0: #b0123b; --f1: #0b6b57; --f2: #2446b8; --f3: #7a2a8f;
+  --knapp: linear-gradient(#fff1c4, #f2c14e 50%, #d39a2a);
+  --knappkant: #a87417;
+}
+html[data-tema=nyttar] .ramme { border: .5em double #b8831f; box-shadow: 0 0 0 .25em var(--blekk), 0 0 0 .4em var(--gull), 0 .5em 1.2em rgb(0 0 0 / .6); }
+html[data-tema=nyttar] .kort { border: 6px double #b8831f; }
+html[data-tema=nyttar] :is(header, footer, #klikk, .stripe, #scene .tid) { border-style: double; }
+html[data-tema=nyttar] .lapp { border-style: solid; border-color: var(--gull); }
+html[data-tema=nyttar] #reaksjon.riktig { --a: #1a2360; --b: #c98a1e; }
+html[data-tema=nyttar] #reaksjon.feil { --a: #0b1030; --b: #8c1d40; }
+html[data-tema=nyttar] #reaksjon.ingen { --a: #0b1030; --b: #1a2360; }
+
+/* ---------- quizshow: brune buer og lyspærer fra 1974 ---------- */
+[data-tema=show] {
+  --rod: #b8380c;
+  --morkrod: #4a2412;
+  --gronn: #0b6b6b;
+  --neon: #ffe08a;
+  --gull: #f7c548;
+  --rosa: #c0390f;
+  --krem: #fff6e0;
+  --blekk: #33190c;
+  --meme: 'Cooper Black', 'Arial Rounded MT Bold', 'Arial Black', sans-serif-black, sans-serif;
+  --komisk: 'Arial Rounded MT Bold', 'Trebuchet MS', 'Noto Sans', sans-serif;
+  --brod: 'Trebuchet MS', 'Noto Sans', sans-serif;
+  --ms: .74;
+  --meme-kant: #33190c;
+  --bakgrunn: url(/tema-show.svg);
+  --wa0: #fff3d6; --wa1: #f7c548; --wa2: #f4772e; --wa3: #c0390f; --wa4: #8a260a;
+  --wa-skygge: #1d9a94; --wa-dyp: #33190c; --wa-glo: #fff3d6;
+  --f0: #b8380c; --f1: #0b6b6b; --f2: #2c3e9e; --f3: #8a1f66;
+  --knapp: linear-gradient(#f9d26c, #f7b23b);
+  --knappkant: #c0390f;
+}
+html[data-tema=show] .ramme { border: .55em dotted #fff0b8; border-radius: 1.4em; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--rod) border-box; box-shadow: 0 0 0 .25em var(--blekk), 0 .5em 0 .25em rgb(0 0 0 / .4); }
+html[data-tema=show] .kort { border: 8px dotted #fff0b8; border-radius: 18px; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--rod) border-box; box-shadow: 0 0 0 3px var(--blekk); }
+html[data-tema=show] .meme { text-transform: none; }
+html[data-tema=show] :is(header, footer, #klikk, .stripe, #scene .tid) { border-style: solid; }
+html[data-tema=show] .lapp { border-style: solid; border-color: #fff3d6; border-radius: 1em; }
+html[data-tema=show] .svarene li { border-radius: .7em; border-style: solid; }
+html[data-tema=show] .knapp { border-style: solid; border-radius: 2em; }
+html[data-tema=show] #reaksjon.riktig { --a: #f4772e; --b: #f7c548; }
+html[data-tema=show] #reaksjon.feil { --a: #4a2412; --b: #b8380c; }
+html[data-tema=show] #reaksjon.ingen { --a: #0b4a4a; --b: #0b6b6b; }
+
+/* ---------- påskekos: malte egg, påskekylling og bokstaver på sukkersjokk ---------- */
+[data-tema=paske] {
+  --rod: #6b2fa0;
+  --morkrod: #35175c;
+  --gronn: #1f6f5f;
+  --neon: #ffe95c;
+  --gull: #ffd21f;
+  --rosa: #a3286a;
+  --krem: #fffbe0;
+  --blekk: #2d1650;
+  --meme: Jokerman, 'Kristen ITC', 'Marker Felt', 'Comic Sans MS', fantasy;
+  --komisk: 'Kristen ITC', 'Comic Sans MS', 'Chalkboard SE', casual, sans-serif;
+  --brod: 'Trebuchet MS', 'Noto Sans', sans-serif;
+  --ms: .7;
+  --meme-kant: #2d1650;
+  --bakgrunn: url(/tema-paske.svg);
+  --wa0: #ffffff; --wa1: #fff38a; --wa2: #ffd21f; --wa3: #ff9a1f; --wa4: #ffe14d;
+  --wa-skygge: #1f8f78; --wa-dyp: #2d1650; --wa-glo: #fffbe0;
+  --f0: #a3286a; --f1: #1b6b5a; --f2: #3a4fb5; --f3: #7a35b0;
+  --knapp: linear-gradient(#fff38a, #ffd21f 55%, #f5b400);
+  --knappkant: #a3286a;
+  --stripet: repeating-linear-gradient(115deg, #ffd21f 0 .7em, #a3286a 0 1.4em, #7fe0c3 0 2.1em, #6b2fa0 0 2.8em);
+}
+html[data-tema=paske] .ramme { border: .6em solid transparent; border-radius: 2.2em 2.2em 1.4em 1.4em; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--stripet) border-box; box-shadow: 0 0 0 .25em var(--blekk), 0 .5em 0 .25em rgb(0 0 0 / .4); }
+html[data-tema=paske] .kort { border: 9px solid transparent; border-radius: 22px; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--stripet) border-box; box-shadow: 0 0 0 3px var(--blekk); }
+html[data-tema=paske] .meme { text-transform: none; }
+html[data-tema=paske] #beskjed small { font: 700 max(1rem, .62em)/1.2 var(--brod); }
+html[data-tema=paske] :is(header, footer, #klikk, .stripe, #scene .tid) { border-style: solid; }
+html[data-tema=paske] .lapp { border-style: solid; border-color: #fffbe0; border-radius: 1em; }
+html[data-tema=paske] .svarene li { border-radius: 1.6em; border-style: solid; }
+html[data-tema=paske] .knapp { border-style: solid; border-radius: 1.4em; }
+html[data-tema=paske] #reaksjon.riktig { --a: #ffd21f; --b: #ffec80; }
+html[data-tema=paske] #reaksjon.feil { --a: #35175c; --b: #6b2fa0; }
+html[data-tema=paske] #reaksjon.ingen { --a: #14493f; --b: #1f6f5f; }
+html[data-tema=paske] :is(#reaksjon .midt .figur, .kategori .par .figur, .slutt .vinner .midt) { animation: sprett .7s cubic-bezier(.3, 0, .4, 1) infinite alternate; }
+@keyframes sprett { from { transform: translateY(6%) scale(1.06, .94); } to { transform: translateY(-9%) scale(.97, 1.04); } }
+
+/* Mobilen: disse rammene er faste, ikke skrå Word-effekter */
+html:is([data-tema=hytta], [data-tema=nyttar], [data-tema=show], [data-tema=paske]) :is(.valg button, .lyder button) { border-style: solid; border-color: var(--knappkant); }
+html:is([data-tema=hytta], [data-tema=show], [data-tema=paske]) :is(.valg button, .lyder button) { border-radius: .6em; }
+html[data-tema] .lyder [aria-pressed=true] { border-color: var(--rod); }

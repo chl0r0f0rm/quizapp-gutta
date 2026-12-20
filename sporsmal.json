@@ -71,7 +71,8 @@
       { "sporsmal": "Innbydelsen sier «smoking». Hvilken farge skal sløyfa ha?", "riktig": "Svart", "feil": ["Hvit", "Rød med blinkende lys", "Samme som ribba"], "fakta": "På engelsk heter det rett og slett «black tie». Hvit sløyfe hører til kjole og hvitt." },
       { "sporsmal": "Hva er «englenes andel» når brennevin lagres på fat?", "riktig": "Det som fordamper", "feil": ["Det kirken fikk", "Det sjefen drikker", "Bunnfallet"], "fakta": "Litt forsvinner gjennom treverket hvert år. Englene har det fint." },
       { "sporsmal": "Polonesen, dansen som ender i garderoben, er oppkalt etter et land. Hvilket?", "riktig": "Polen", "feil": ["Polynesia", "Portugal", "Bolivia"], "fakta": "Det var en høytidelig dans i skritt-tempo. Så kom norske firmafester." },
-      { "sporsmal": "«Karaoke» er japansk. Hva betyr det omtrent?", "riktig": "Tomt orkester", "feil": ["Sur katt", "Modig mann", "Beklager, naboer"], "fakta": "Kara betyr tom, og oke er kortform for orkester. Problemet er sjelden orkesteret." }
+      { "sporsmal": "«Karaoke» er japansk. Hva betyr det omtrent?", "riktig": "Tomt orkester", "feil": ["Sur katt", "Modig mann", "Beklager, naboer"], "fakta": "Kara betyr tom, og oke er kortform for orkester. Problemet er sjelden orkesteret." },
+      { "sporsmal": "Hvor mange liter er det i en champagneflaske av typen Nebukadnesar?", "riktig": 15, "min": 1, "maks": 40, "enhet": "liter", "fakta": "Det er tjue vanlige flasker i én. Ingen har klart å skjenke pent av den." }
     ]
   },
   {
@@ -96,7 +97,8 @@
       { "sporsmal": "Hva slags dyr er den engstelige Ludvig i «Flåklypa Grand Prix»?", "riktig": "Pinnsvin", "feil": ["Grevling", "Muldvarp", "Bever"], "fakta": "Ludvig er redd for det meste. Kompisen Solan er skjære og redd for ingenting." },
       { "sporsmal": "Hvem skrev fortellingen om Snekker Andersen og julenissen?", "riktig": "Alf Prøysen", "feil": ["Thorbjørn Egner", "Anne-Cath. Vestly", "Henrik Ibsen"], "fakta": "Snekkeren og nissen bytter plass på julaften. Historien ble til film i 2016." },
       { "sporsmal": "Hva slags TV gjorde «Nissene på låven» narr av?", "riktig": "Reality-TV", "feil": ["Værmeldinga", "Kokkeprogrammer", "Skirenn"], "fakta": "Serien gikk på TVNorge i 2001, samme år som «Big Brother» kom til Norge." },
-      { "sporsmal": "Hvilken dag holder Kongen den årlige talen sin på TV?", "riktig": "Nyttårsaften", "feil": ["Julaften", "Første juledag", "Når han har tid"], "fakta": "Det er nyttårstalen. Statsministeren får snakke på første nyttårsdag, når alle har vondt i hodet." }
+      { "sporsmal": "Hvilken dag holder Kongen den årlige talen sin på TV?", "riktig": "Nyttårsaften", "feil": ["Julaften", "Første juledag", "Når han har tid"], "fakta": "Det er nyttårstalen. Statsministeren får snakke på første nyttårsdag, når alle har vondt i hodet." },
+      { "sporsmal": "Hvilket år gikk «Jul i Blåfjell» på NRK for første gang?", "riktig": 1999, "min": 1970, "maks": 2010, "enhet": "", "fakta": "Blånissene og rødnissene kranglet seg gjennom hele desember." }
     ]
   },
   {
@@ -121,7 +123,8 @@
       { "sporsmal": "Hvor mange juleånder besøker Scrooge, når vi ikke teller med Marley?", "riktig": "Tre", "feil": ["To", "Fire", "Sju slag"], "fakta": "Én for fortid, én for nåtid og én for framtid. Charles Dickens ga ut fortellingen i 1843." },
       { "sporsmal": "Hvem spiller Scrooge i «The Muppet Christmas Carol»?", "riktig": "Michael Caine", "feil": ["Anthony Hopkins", "Sean Connery", "En grønn frosk"], "fakta": "Han bestemte seg for å spille helt alvorlig, som om dukkene var skuespillere på et nasjonalteater." },
       { "sporsmal": "Byen i animasjonsfilmen «Klaus» har lånt navn fra en ekte hvalfangststasjon. Hvor lå den?", "riktig": "På Svalbard", "feil": ["På Grønland", "I Finnmark", "På Island"], "fakta": "Byen heter Smeerensburg, etter nederlandske Smeerenburg. Det betyr omtrent «spekkbyen»." },
-      { "sporsmal": "Hva gjør Karl Bertil Jonsson med pakkene han stjeler i den svenske juleklassikeren?", "riktig": "Gir dem til fattige", "feil": ["Selger dem", "Brenner dem", "Åpner dem på do"], "fakta": "Han er 14 år, sorterer post i jula og har Robin Hood som forbilde." }
+      { "sporsmal": "Hva gjør Karl Bertil Jonsson med pakkene han stjeler i den svenske juleklassikeren?", "riktig": "Gir dem til fattige", "feil": ["Selger dem", "Brenner dem", "Åpner dem på do"], "fakta": "Han er 14 år, sorterer post i jula og har Robin Hood som forbilde." },
+      { "sporsmal": "Hvilket år kom den første «Die Hard»-filmen?", "riktig": 1988, "min": 1975, "maks": 2020, "enhet": "", "fakta": "Om det er en julefilm, får dere krangle om selv. Det kom ikke til å gå bra uansett." }
     ]
   },
   {
@@ -146,7 +149,8 @@
       { "sporsmal": "Hva slags fyrverkeri ble forbudt for folk flest i Norge i 2008?", "riktig": "Raketter med pinne", "feil": ["Stjerneskudd", "Batterier", "Bordbomber"], "fakta": "Pinnerakettene var lette å velte og sto bak mange øyeskader. Bruk briller." },
       { "sporsmal": "Hvilken av disse dagene er IKKE en offisiell helligdag i Norge?", "riktig": "Julaften", "feil": ["Første juledag", "Andre juledag", "Første nyttårsdag"], "fakta": "Julaften er formelt en vanlig arbeidsdag, selv om mange har fri eller går tidlig. Prøv å få tak i noen, da." },
       { "sporsmal": "Hvilket plagg ble forbudt under okkupasjonen i 1942?", "riktig": "Røde luer", "feil": ["Strikkegensere", "Votter", "Ullundertøy"], "fakta": "Rød topplue var blitt et tegn på motstand. Nissen var plutselig en del av hjemmefronten." },
-      { "sporsmal": "Hvilken helgen er andre juledag oppkalt etter?", "riktig": "Stefan", "feil": ["Peter", "Nikolas", "Svein"], "fakta": "26. desember er Stefansdagen. Før var det vanlig med kappritt med hester den dagen." }
+      { "sporsmal": "Hvilken helgen er andre juledag oppkalt etter?", "riktig": "Stefan", "feil": ["Peter", "Nikolas", "Svein"], "fakta": "26. desember er Stefansdagen. Før var det vanlig med kappritt med hester den dagen." },
+      { "sporsmal": "Hvor mange dager er det fra 1. desember til tjuendedag jul 13. januar?", "riktig": 43, "min": 10, "maks": 90, "enhet": "dager", "fakta": "Altså seks uker med unnskyldning for å spise kake til frokost." }
     ]
   },
   {
@@ -171,7 +175,8 @@
       { "sporsmal": "Hva gjør mange finner tradisjonelt på julaften?", "riktig": "Går i badstua", "feil": ["Kaster støvler", "Bader i glögi", "Tier til nyttår"], "fakta": "Julebadstua er en gammel skikk. Man skal være stille og oppføre seg, så den passer finner godt." },
       { "sporsmal": "Hvor mange retter er det tradisjon for på julaften i Polen?", "riktig": "12", "feil": ["3", "7", "24"], "fakta": "Tolv retter uten kjøtt, ofte med karpe. Og en ekstra tallerken til en uventet gjest." },
       { "sporsmal": "Hvilken dato feirer den russisk-ortodokse kirken første juledag?", "riktig": "7. januar", "feil": ["24. desember", "1. januar", "29. februar"], "fakta": "Kirken følger den julianske kalenderen. Den er 13 dager etter, omtrent som posten." },
-      { "sporsmal": "Hvilken dato er Boxing Day i Storbritannia?", "riktig": "26. desember", "feil": ["24. desember", "27. desember", "2. januar"], "fakta": "Navnet kommer trolig av gavebokser til tjenestefolk og fattige, og ikke av familiekrangler." }
+      { "sporsmal": "Hvilken dato er Boxing Day i Storbritannia?", "riktig": "26. desember", "feil": ["24. desember", "27. desember", "2. januar"], "fakta": "Navnet kommer trolig av gavebokser til tjenestefolk og fattige, og ikke av familiekrangler." },
+      { "sporsmal": "Omtrent hvor langt er det i luftlinje fra Oslo til Nordpolen?", "riktig": 3350, "min": 500, "maks": 8000, "steg": 50, "enhet": "kilometer", "fakta": "Det er kortere enn fra Oslo til New York, men det er dårligere bussforbindelse." }
     ]
   },
   {
@@ -196,7 +201,8 @@
       { "sporsmal": "Hva skjedde flere steder på Vestfronten i jula 1914?", "riktig": "Soldatene tok våpenhvile", "feil": ["Krigen sluttet", "Det kom juletre fra Oslo", "Alle fikk ribbe"], "fakta": "Britiske og tyske soldater møttes mellom skyttergravene, sang og byttet gaver." },
       { "sporsmal": "Hvem får æren for den første levende julekrybben, i 1223?", "riktig": "Frans av Assisi", "feil": ["Martin Luther", "Leonardo da Vinci", "Marco Polo"], "fakta": "Det skjedde i den italienske landsbyen Greccio, med ekte okse og esel. Sikkert ekte lukt også." },
       { "sporsmal": "I hvilket land ble julefeiring forbudt av parlamentet i 1640-årene?", "riktig": "England", "feil": ["Spania", "Italia", "Polen"], "fakta": "Puritanerne mente jula var for mye fest og for lite Bibel. Det ble opptøyer." },
-      { "sporsmal": "Hva sto det i verdens første SMS, sendt i desember 1992?", "riktig": "Merry Christmas", "feil": ["Hello World", "Hvor er du?", "Ring mamma"], "fakta": "Den ble sendt 3. desember 1992. Mottakeren var på julefest, og telefonen kunne ikke sende svar." }
+      { "sporsmal": "Hva sto det i verdens første SMS, sendt i desember 1992?", "riktig": "Merry Christmas", "feil": ["Hello World", "Hvor er du?", "Ring mamma"], "fakta": "Den ble sendt 3. desember 1992. Mottakeren var på julefest, og telefonen kunne ikke sende svar." },
+      { "sporsmal": "Hvilket år ga Charles Dickens ut fortellingen om Scrooge?", "riktig": 1843, "min": 1700, "maks": 1900, "enhet": "", "fakta": "Han skrev den på noen få uker. Første opplag var utsolgt på julaften." }
     ]
   },
   {
@@ -221,7 +227,8 @@
       { "sporsmal": "Hvilket av disse dyrene lever IKKE i Arktis?", "riktig": "Pingvin", "feil": ["Isbjørn", "Hvalross", "Narhval"], "fakta": "Pingviner lever på den sørlige halvkule. Julekortene dine lyver." },
       { "sporsmal": "Hva består Nordpolen av?", "riktig": "Havis", "feil": ["Et fjell", "En øy", "Nissens garasje"], "fakta": "Under isen er det over fire kilometer hav. Adressen er altså litt ustabil." },
       { "sporsmal": "Hvilken farge har huden til en isbjørn, under pelsen?", "riktig": "Svart", "feil": ["Hvit", "Rosa", "Lyseblå"], "fakta": "Pelshårene er egentlig gjennomsiktige og ser hvite ut. Alt er juks." },
-      { "sporsmal": "Hvilken fugl blir hvit om vinteren?", "riktig": "Fjellrype", "feil": ["Dompap", "Skjære", "Kråke"], "fakta": "Den bytter til hvit vinterdrakt for å gjemme seg i snøen. Virker dårlig når det er grønn jul." }
+      { "sporsmal": "Hvilken fugl blir hvit om vinteren?", "riktig": "Fjellrype", "feil": ["Dompap", "Skjære", "Kråke"], "fakta": "Den bytter til hvit vinterdrakt for å gjemme seg i snøen. Virker dårlig når det er grønn jul." },
+      { "sporsmal": "Hva er den laveste temperaturen som er målt i Norge?", "riktig": -51.4, "min": -65, "maks": -20, "enhet": "grader", "fakta": "Det var i Karasjok 1. januar 1886. Da hjalp det nok ikke med ullundertøy." }
     ]
   },
   {
@@ -246,7 +253,8 @@
       { "sporsmal": "Hvem skrev den norske «Musevisa»?", "riktig": "Alf Prøysen", "feil": ["Thorbjørn Egner", "Erik Bye", "Musene selv"], "fakta": "Den kom i 1946. Egentlig handler den mest om HMS og musefeller." },
       { "sporsmal": "Hvilket kor gjorde «En stjerne skinner i natt» kjent?", "riktig": "Oslo Gospel Choir", "feil": ["Sølvguttene", "Det Norske Jentekor", "Skarnsundkoret"], "fakta": "Eyvind Skeie skrev teksten, og korets leder Tore W. Aas laget melodien." },
       { "sporsmal": "Hvem skrev «Nordnorsk julesalme»?", "riktig": "Trygve Hoff", "feil": ["Halvdan Sivertsen", "Ola Bremnes", "Jahn Teigen"], "fakta": "Sangen er fra 1980-årene og er blitt en fast del av jula langt utenfor Nord-Norge." },
-      { "sporsmal": "Fra hvilket land kommer melodien til «Carol of the Bells»?", "riktig": "Ukraina", "feil": ["USA", "Irland", "Italia"], "fakta": "Mykola Leontovytsj laget den av en gammel nyttårssang. Originalen handler om en svale." }
+      { "sporsmal": "Fra hvilket land kommer melodien til «Carol of the Bells»?", "riktig": "Ukraina", "feil": ["USA", "Irland", "Italia"], "fakta": "Mykola Leontovytsj laget den av en gammel nyttårssang. Originalen handler om en svale." },
+      { "sporsmal": "Hvilket år ga Chris Rea ut «Driving Home for Christmas» første gang?", "riktig": 1986, "min": 1950, "maks": 2000, "enhet": "", "fakta": "Den lå gjemt på en B-side. Utgaven vi hører på kjøpesenteret, er fra 1988." }
     ]
   },
   {
@@ -272,7 +280,9 @@
       { "sporsmal": "Hvem spilte gangsteren som flyttet til Norge i «Lilyhammer»?", "riktig": "Steven Van Zandt", "feil": ["James Gandolfini", "Robert De Niro", "Joe Pesci"], "fakta": "Til vanlig er han gitarist i bandet til Bruce Springsteen." },
       { "sporsmal": "Hvem spilte Max Manus i filmen fra 2008?", "riktig": "Aksel Hennie", "feil": ["Kristoffer Joner", "Nicolai Cleve Broch", "Pål Sverre Hagen"], "fakta": "Nicolai Cleve Broch var også med, men da som Gregers Gram." },
       { "sporsmal": "Hva slags zombier møter hyttegjengen i «Død snø»?", "riktig": "Nazister", "feil": ["Vikinger", "Skiturister", "Svensker"], "fakta": "Tommy Wirkola regisserte. Påskeferien ble ikke helt som planlagt." },
-      { "sporsmal": "Hva slags fisk er Nemo i «Oppdrag Nemo»?", "riktig": "Klovnefisk", "feil": ["Gullfisk", "Kirurgfisk", "Torsk med solbrenthet"], "fakta": "Dory er kirurgfisken. Filmen kom i 2003, og tannleger har slitt siden." }
+      { "sporsmal": "Hva slags fisk er Nemo i «Oppdrag Nemo»?", "riktig": "Klovnefisk", "feil": ["Gullfisk", "Kirurgfisk", "Torsk med solbrenthet"], "fakta": "Dory er kirurgfisken. Filmen kom i 2003, og tannleger har slitt siden." },
+      { "sporsmal": "Hvilket år kom den aller første «Star Wars»-filmen på kino?", "riktig": 1977, "min": 1965, "maks": 2010, "enhet": "", "fakta": "Den heter episode fire, for å gjøre det enkelt for alle." },
+      { "sporsmal": "Omtrent hvor mange minutter varer «Titanic»?", "riktig": 195, "min": 60, "maks": 250, "enhet": "minutter", "fakta": "Over tre timer. Selve skipet brukte kortere tid på å synke." }
     ]
   },
   {
@@ -298,7 +308,9 @@
       { "sporsmal": "Hvilket land kommer «Gangnam Style» fra?", "riktig": "Sør-Korea", "feil": ["Japan", "Kina", "Thailand"], "fakta": "I 2012 ble den første video med en milliard visninger på YouTube." },
       { "sporsmal": "Hvilket instrument spiller Slash i Guns N' Roses?", "riktig": "Gitar", "feil": ["Trommer", "Bass", "Blokkfløyte"], "fakta": "Flosshatten spiller han på egen risiko." },
       { "sporsmal": "Hvem ga ut «Smells Like Teen Spirit»?", "riktig": "Nirvana", "feil": ["Pearl Jam", "Metallica", "Soundgarden"], "fakta": "Låta er fra albumet «Nevermind», som kom i 1991. Teen Spirit var en deodorant." },
-      { "sporsmal": "Hvilken norsk artist heter egentlig Kyrre Gørvell-Dahll?", "riktig": "Kygo", "feil": ["Alan Walker", "Matoma", "Staysman"], "fakta": "Artistnavnet er de to første bokstavene i Kyrre og Gørvell." }
+      { "sporsmal": "Hvilken norsk artist heter egentlig Kyrre Gørvell-Dahll?", "riktig": "Kygo", "feil": ["Alan Walker", "Matoma", "Staysman"], "fakta": "Artistnavnet er de to første bokstavene i Kyrre og Gørvell." },
+      { "sporsmal": "Hvilket år begynte Apple å selge iPhone?", "riktig": 2007, "min": 1985, "maks": 2015, "enhet": "", "fakta": "Før det måtte folk kjede seg på do." },
+      { "sporsmal": "Hvilket år ble Elvis Presley født?", "riktig": 1935, "min": 1920, "maks": 1980, "enhet": "", "fakta": "Han ble født i Mississippi i januar og hadde en tvillingbror som døde ved fødselen." }
     ]
   },
   {
@@ -324,7 +336,9 @@
       { "sporsmal": "Hva heter hjemmebanen til Barcelona?", "riktig": "Camp Nou", "feil": ["Bernabéu", "San Siro", "Mestalla"], "fakta": "Det betyr «den nye banen» på katalansk. Den åpnet i 1957." },
       { "sporsmal": "Hvem hadde målrekorden på herrelandslaget før Haaland?", "riktig": "Jørgen Juve", "feil": ["John Carew", "Tore André Flo", "Einar Gundersen"], "fakta": "Juve scoret 33 mål. Rekorden sto i 90 år før Haaland tok den i 2024." },
       { "sporsmal": "Hvilket land arrangerte VM i 2010?", "riktig": "Sør-Afrika", "feil": ["Tyskland", "Brasil", "Qatar"], "fakta": "Folk husker mest vuvuzelaen. Spania vant, men ingen hørte det." },
-      { "sporsmal": "Hvem ble utvist for å skalle ned Materazzi i VM-finalen i 2006?", "riktig": "Zinedine Zidane", "feil": ["Thierry Henry", "Patrick Vieira", "Franck Ribéry"], "fakta": "Det var den siste kampen i karrieren hans. Italia vant på straffer." }
+      { "sporsmal": "Hvem ble utvist for å skalle ned Materazzi i VM-finalen i 2006?", "riktig": "Zinedine Zidane", "feil": ["Thierry Henry", "Patrick Vieira", "Franck Ribéry"], "fakta": "Det var den siste kampen i karrieren hans. Italia vant på straffer." },
+      { "sporsmal": "Hvor bredt er et fotballmål mellom stolpene?", "riktig": 7.32, "min": 5, "maks": 12, "enhet": "meter", "fakta": "Det er åtte yards. Likevel går det an å skyte over." },
+      { "sporsmal": "Hvor mange mål scoret franske Just Fontaine i VM i 1958?", "riktig": 13, "min": 3, "maks": 30, "enhet": "mål", "fakta": "Han gjorde det på seks kamper. Ingen har scoret flere i ett og samme VM." }
     ]
   },
   {
@@ -350,7 +364,9 @@
       { "sporsmal": "Hvilken idrett drev Eddie «the Eagle» Edwards med?", "riktig": "Skihopp", "feil": ["Utfor", "Bob", "Kunstløp"], "fakta": "Han ble sist i begge rennene i OL i 1988, og ble mer kjent enn de fleste som vant." },
       { "sporsmal": "Hvilket varmt land stilte med boblag i OL i 1988?", "riktig": "Jamaica", "feil": ["Kenya", "Cuba", "Fiji"], "fakta": "Det ble til filmen «Cool Runnings». Det meste i filmen er funnet på." },
       { "sporsmal": "Hvor mange spillere har et ishockeylag på isen til vanlig?", "riktig": "Seks", "feil": ["Fem", "Sju", "Elleve"], "fakta": "Fem utespillere og en målvakt. Tennene er ikke talt med." },
-      { "sporsmal": "Hva er en ishockeypuck laget av?", "riktig": "Gummi", "feil": ["Plast", "Tre", "Lakris"], "fakta": "Den fryses før kamp, så den glir bedre og spretter mindre." }
+      { "sporsmal": "Hva er en ishockeypuck laget av?", "riktig": "Gummi", "feil": ["Plast", "Tre", "Lakris"], "fakta": "Den fryses før kamp, så den glir bedre og spretter mindre." },
+      { "sporsmal": "Hvor fort kjørte Johan Clarey i utforrennet i Wengen i 2013?", "riktig": 161.9, "min": 60, "maks": 200, "enhet": "km/t", "fakta": "Det var fartsrekord i verdenscupen. Han ble likevel bare nummer fem." },
+      { "sporsmal": "Hvor mange medaljer tok Norge i vinter-OL i 2018?", "riktig": 39, "min": 5, "maks": 60, "enhet": "medaljer", "fakta": "Fjorten av dem var gull. Svenskene tok også noen, ifølge dem selv." }
     ]
   },
   {
@@ -376,7 +392,62 @@
       { "sporsmal": "Hva er pi med to desimaler?", "riktig": "3,14", "feil": ["3,41", "3,16", "3,93 med mva."], "fakta": "Desimalene tar aldri slutt. Det gjør heller ikke folk som kan mange av dem." },
       { "sporsmal": "Hvilket år sank Titanic?", "riktig": "1912", "feil": ["1905", "1918", "1923"], "fakta": "Skipet traff et isfjell i april, på sin aller første tur." },
       { "sporsmal": "Hva heter valutaen i Japan?", "riktig": "Yen", "feil": ["Won", "Yuan", "Baht"], "fakta": "Won brukes i Korea, yuan i Kina og baht i Thailand." },
-      { "sporsmal": "Hvilket metall er flytende ved romtemperatur?", "riktig": "Kvikksølv", "feil": ["Bly", "Tinn", "Aluminium"], "fakta": "Det fryser først ved rundt 39 kuldegrader, så det trives i Karasjok." }
+      { "sporsmal": "Hvilket metall er flytende ved romtemperatur?", "riktig": "Kvikksølv", "feil": ["Bly", "Tinn", "Aluminium"], "fakta": "Det fryser først ved rundt 39 kuldegrader, så det trives i Karasjok." },
+      { "sporsmal": "Hvor mange knokler har et voksent menneske?", "riktig": 206, "min": 50, "maks": 500, "enhet": "knokler", "fakta": "En nyfødt har langt flere. Noen av dem vokser sammen underveis." },
+      { "sporsmal": "Omtrent hvor langt er det til månen?", "riktig": 384400, "min": 50000, "maks": 900000, "enhet": "kilometer", "fakta": "Kjører du i 80, bruker du over et halvt år. Husk matpakke." },
+      { "sporsmal": "Hvor høyt er Eiffeltårnet?", "riktig": 330, "min": 100, "maks": 700, "enhet": "meter", "fakta": "Det vokste seks meter i 2022, da det fikk ny antenne på toppen." }
+    ]
+  },
+  {
+    "kategori": "Norsk påske",
+    "sesong": "paske",
+    "sporsmal": [
+      { "sporsmal": "Hvilken farge hører påska til i Norge?", "riktig": "Gul", "feil": ["Rød", "Blå", "Brun"], "fakta": "Kyllinger, påskeliljer og servietter. Nesetippen blir rød helt av seg selv." },
+      { "sporsmal": "Hva slags bøker er det tradisjon å lese på hytta i påska?", "riktig": "Krim", "feil": ["Kokebøker", "Dikt", "Bruksanvisninger"], "fakta": "I hele Norge sitter folk i solveggen og leser om mord. Ingen synes det er rart." },
+      { "sporsmal": "Hva het krimboka som satte i gang påskekrimmen i 1923?", "riktig": "Bergenstoget plyndret i natt", "feil": ["Mordet på Finse", "Påskeharens siste hopp", "Den tomme skiboksen"], "fakta": "Forlaget annonserte på avisenes forsider. Mange trodde toget var ranet på ordentlig." },
+      { "sporsmal": "Hvilke regler har lenge stått på innpakningen til Kvikk Lunsj?", "riktig": "Fjellvettreglene", "feil": ["Trafikkreglene", "Husreglene på DNT-hytter", "Offsidereglene"], "fakta": "Det er den eneste sjokoladen som prøver å redde livet ditt." },
+      { "sporsmal": "Hvor mange fjellvettregler er det?", "riktig": "Ni", "feil": ["Fem", "Tolv", "Tjue"], "fakta": "De kom i 1952 og ble pusset opp i 2016. Ingen av dem handler om pølser." },
+      { "sporsmal": "Hva er det ingen skam å gjøre, ifølge fjellvettreglene?", "riktig": "Å snu", "feil": ["Å gå på beina", "Å ta skiheisen", "Å spise opp nista først"], "fakta": "Regelen gjelder også for dem som nettopp har lagt ut bilde fra parkeringsplassen." },
+      { "sporsmal": "Hva er målet når du kaster terningene for yatzy?", "riktig": "Fem like", "feil": ["Tre seksere", "Sum på 21", "Full rekke uten enere"], "fakta": "Fem like gir 50 poeng. Den som taper, sier alltid at terningen lå skjevt." },
+      { "sporsmal": "Hvilken frukt forbinder nordmenn mest med påsketuren?", "riktig": "Appelsin", "feil": ["Banan", "Pære", "Vannmelon"], "fakta": "Skallet skal være med hjem igjen. Det gror ikke appelsintrær på Hardangervidda." },
+      { "sporsmal": "Hva heter torsdagen i påskeuka?", "riktig": "Skjærtorsdag", "feil": ["Palmetorsdag", "Langtorsdag", "Askeonsdag"], "fakta": "«Skjær» betyr ren. Det siste alternativet var for øvrig ikke en torsdag." },
+      { "sporsmal": "Hva avgjør hvilken dato påska faller på?", "riktig": "Fullmånen", "feil": ["Snødybden på Finse", "Stortinget", "Kongens kalender"], "fakta": "Første søndag etter første fullmåne etter vårjevndøgn. Enkelt og greit." },
+      { "sporsmal": "Hvor mange dager etter første påskedag kommer første pinsedag?", "riktig": 49, "min": 10, "maks": 70, "enhet": "dager", "fakta": "Det er sju uker på dagen. Akkurat nok til å bli ferdig med påskegodtet." },
+      { "sporsmal": "Hvem skapte detektiven Hercule Poirot?", "riktig": "Agatha Christie", "feil": ["Arthur Conan Doyle", "Stieg Larsson", "Astrid Lindgren"], "fakta": "Poirot er belgier, har velpleid bart og blir tatt for å være fransk hele tida." },
+      { "sporsmal": "Hvem skriver bøkene om politimannen Harry Hole?", "riktig": "Jo Nesbø", "feil": ["Jørn Lier Horst", "Anne Holt", "Unni Lindell"], "fakta": "Harry Hole bor i Oslo og har hatt usedvanlig mange dårlige mandager." },
+      { "sporsmal": "I hvilken by jobber privatdetektiven Varg Veum?", "riktig": "Bergen", "feil": ["Trondheim", "Stavanger", "Tromsø"], "fakta": "Gunnar Staalesen skriver om ham. Sporene blir ofte vasket bort av regnet." },
+      { "sporsmal": "Hvilken gate bor Sherlock Holmes i?", "riktig": "Baker Street", "feil": ["Abbey Road", "Downing Street", "Oxford Street"], "fakta": "Nummeret er 221B. Folk sender fortsatt brev dit." },
+      { "sporsmal": "Hvor kan man lese tegnet krim ved frokostbordet i påska?", "riktig": "På melkekartongen", "feil": ["På eggeglasset", "På brødskiva", "På smørkniven"], "fakta": "Det er derfor noen i familien alltid har snudd kartongen." },
+      { "sporsmal": "Hvor høyt over havet ligger Finse stasjon?", "riktig": 1222, "min": 200, "maks": 1700, "enhet": "meter", "fakta": "Det er den høyeste stasjonen på Bergensbanen. Dit kommer du ikke med bil." },
+      { "sporsmal": "Hvorfor blir folk så lett solbrent på påskefjellet?", "riktig": "Snøen kaster sola tilbake", "feil": ["Sola er større i april", "Kakaoen trekker til seg varme", "Skismurning virker som matolje"], "fakta": "Derfor kan du bli brent under haka. Se deg rundt, så ser du hvem som har glemt det." },
+      { "sporsmal": "Hva er det vanligst å servere til påskemiddag i Norge?", "riktig": "Lam", "feil": ["Kalkun", "Lutefisk", "Torsk"], "fakta": "Lammet er et gammelt påskesymbol. Haren har foreløpig sluppet unna." },
+      { "sporsmal": "Hvilken av disse dagene er ikke en helligdag i Norge?", "riktig": "Påskeaften", "feil": ["Skjærtorsdag", "Langfredag", "Andre påskedag"], "fakta": "Butikkene er åpne, men ikke lenge. Det finner man alltid ut fem minutter for sent." }
+    ]
+  },
+  {
+    "kategori": "Påske i verden",
+    "sesong": "paske",
+    "sporsmal": [
+      { "sporsmal": "Hva kler svenske barn seg ut som i påska?", "riktig": "Hekser", "feil": ["Kyllinger", "Poteter", "Detektiver"], "fakta": "De kalles påskkärringar og går fra dør til dør etter godteri." },
+      { "sporsmal": "Hvilket dyr har noen australiere gitt jobben til påskeharen?", "riktig": "Bilbyen", "feil": ["Kenguruen", "Krokodillen", "Koalaen"], "fakta": "Det er et pungdyr med lange ører. Kaninen er et skadedyr der nede." },
+      { "sporsmal": "Hvem kommer med påskeeggene i Frankrike?", "riktig": "Kirkeklokkene", "feil": ["Presten", "En hane", "Eiffeltårnet"], "fakta": "De flyr til Roma og kommer hjem med sjokolade. Ingen har sett det skje." },
+      { "sporsmal": "Hva ruller barn på plenen ved Det hvite hus andre påskedag?", "riktig": "Egg", "feil": ["Oster", "Bildekk", "Presidenten"], "fakta": "De dytter eggene bortover med skje. Skikken er fra 1800-tallet." },
+      { "sporsmal": "Hva er det tradisjon å gjøre med hverandre i Polen andre påskedag?", "riktig": "Kaste vann", "feil": ["Kaste egg", "Bytte sko", "Barbere seg"], "fakta": "Dagen kalles våt mandag. Regntøy er lov, men det hjelper ikke." },
+      { "sporsmal": "Hva er Påskeøya mest kjent for?", "riktig": "Store steinhoder", "feil": ["Verdens største egg", "Ville kaniner", "Skiløyper hele året"], "fakta": "Figurene kalles moai. De har også kropp, men den er ofte gravd ned." },
+      { "sporsmal": "Hvilket år kom den nederlandske sjøfareren Roggeveen til Påskeøya?", "riktig": 1722, "min": 1500, "maks": 1800, "enhet": "", "fakta": "Det var første påskedag. Derfor heter den ikke Pinseøya." },
+      { "sporsmal": "Hvilket land hører Påskeøya til?", "riktig": "Chile", "feil": ["Australia", "Nederland", "Japan"], "fakta": "Det er over 3500 kilometer til fastlandet, så ta med deg det du trenger." },
+      { "sporsmal": "Hvem laget juvelbesatte påskeegg til den russiske tsarfamilien?", "riktig": "Fabergé", "feil": ["Cartier", "Rolex", "Gucci"], "fakta": "Det første kom i 1885. Det var ikke smågodt i det." },
+      { "sporsmal": "Omtrent hvor mange påskeegg fikk tsarfamilien fra Fabergé?", "riktig": 50, "min": 5, "maks": 150, "enhet": "egg", "fakta": "Noen av dem er fortsatt borte. Sjekk loftet." },
+      { "sporsmal": "Hvor mange dager varer fasten før påske når søndagene ikke telles?", "riktig": "40", "feil": ["7", "24", "100"], "fakta": "Den begynner på askeonsdag, like etter fastelavnsbollene. Smart rekkefølge." },
+      { "sporsmal": "Hva heter de krydrede britiske påskebollene med kors på?", "riktig": "Hot cross buns", "feil": ["Scones", "Crumpets", "Yorkshire puddings"], "fakta": "De skal helst spises på langfredag, med altfor mye smør." },
+      { "sporsmal": "På hvilket språk betyr «Joyeuses Pâques» god påske?", "riktig": "Fransk", "feil": ["Spansk", "Italiensk", "Rumensk"], "fakta": "På spansk heter det «Felices Pascuas». På trøndersk heter det «mm»." },
+      { "sporsmal": "Hva markerer jødene i pesach, den jødiske påska?", "riktig": "Utvandringen fra Egypt", "feil": ["At vinteren er over", "Byggingen av Jerusalem", "Det nye året"], "fakta": "De spiser usyret brød, som kalles matza." },
+      { "sporsmal": "Hvem forrådte Jesus for tretti sølvpenger?", "riktig": "Judas", "feil": ["Peter", "Pilatus", "Barabbas"], "fakta": "Navnet hans har ikke vært populært til dåp siden." },
+      { "sporsmal": "Hvem malte «Nattverden» på en vegg i Milano?", "riktig": "Leonardo da Vinci", "feil": ["Michelangelo", "Rafael", "Caravaggio"], "fakta": "Tretten til bords, og alle sitter på samme side. Sånn blir det når noen skal ta bilde." },
+      { "sporsmal": "Fra hvilket land stammer skikken med påskeharen?", "riktig": "Tyskland", "feil": ["Norge", "Egypt", "Kina"], "fakta": "Den er kjent fra 1600-tallet. Ingen har turt å spørre hvor den får eggene fra." },
+      { "sporsmal": "Hvor mange dager tar det før et hønseegg klekkes?", "riktig": 21, "min": 4, "maks": 60, "enhet": "dager", "fakta": "Høna snur egget flere ganger om dagen. Det skal ikke være lett." },
+      { "sporsmal": "Hvilken farge har påskeeggene tradisjonelt i Hellas?", "riktig": "Røde", "feil": ["Blå", "Svarte", "Gule"], "fakta": "Folk slår eggene mot hverandre, og den med helt egg til slutt får lykke i året som kommer." },
+      { "sporsmal": "Hvilken dag red Jesus inn i Jerusalem på et esel?", "riktig": "Palmesøndag", "feil": ["Langfredag", "Skjærtorsdag", "Pinsedag"], "fakta": "Folk la palmegreiner på veien. Det var datidens røde løper." }
     ]
   }
 ]

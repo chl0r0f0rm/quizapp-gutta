@@ -3,11 +3,45 @@ body { min-height: 100dvh; height: auto; display: grid; grid-template-rows: auto
 
 header { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--blekk); color: #fff; border: 4px ridge var(--gull); padding: .6rem 1rem; }
 header h1 { margin: 0; font: 900 1.9rem/1 var(--meme); text-transform: uppercase; color: var(--gull); }
-header p { margin: 0; flex: 1; min-width: 12rem; font-family: var(--komisk); }
-.liten { font-size: 1.05rem; }
+header p { margin: 0; flex: 1; min-width: 9rem; font-family: var(--komisk); }
+.liten { font-size: 1.05rem; padding-inline: .8rem; }
 
 main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr); gap: 1rem; align-items: start; }
 .kort { background: var(--krem); border: 5px ridge var(--gull); box-shadow: 0 0 0 3px var(--morkrod); padding: 1rem 1.2rem; }
+#venstre { display: grid; gap: 1rem; min-width: 0; }
+#utseende { display: grid; gap: .6rem; padding: .7rem 1rem; }
+.navnefelt { display: flex; align-items: center; gap: .8rem; font-weight: 700; }
+.navnefelt input { flex: 1; min-width: 0; font-size: 1.2rem; font-weight: 700; color: #111; background: #fff; border: 2px solid #111; padding: .3rem .6rem; }
+.navnefelt input::placeholder { color: #666; font-weight: 400; }
+#temaer { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+#temaer button { display: grid; grid-template-rows: 3.1rem auto; padding: 0; border: 3px solid #111; background-size: 130px; overflow: hidden; }
+#temaer .figur { height: 2.8rem; margin: .15rem 0; }
+#temaer span { align-self: end; background: var(--krem); color: var(--blekk); font: 700 .98rem/1.2 var(--meme); padding: .25rem .2rem; }
+#temaer button[aria-pressed=true] { outline: 5px solid #00a3ff; outline-offset: 1px; }
+#temaer button[aria-pressed=true] span::before { content: '✓ '; }
+#egne { width: min(66rem, 94vw); max-height: 92dvh; color: var(--blekk); font-family: var(--brod); }
+#egne::backdrop { background: rgb(0 0 0 / .7); }
+.dialoghode { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.egnedeler { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem; }
+#egetskjema { display: grid; gap: .7rem; align-content: start; }
+#egetskjema label { display: grid; gap: .2rem; font-weight: 700; }
+#egetskjema input:not([type=radio]) { width: 100%; font-weight: 400; color: #111; background: #fff; border: 2px solid #111; padding: .45rem .6rem; }
+#egetskjema ::placeholder { color: #666; }
+#egetskjema [data-for] { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.typevalg { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+.typevalg legend { float: left; font-weight: 700; padding: 0; }
+#egetskjema .typevalg label { display: flex; align-items: center; gap: .4rem; font-weight: 400; }
+.typevalg input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--rod); }
+#egetsvar { margin: 0; min-height: 1.3em; font-weight: 700; color: #0a5c00; }
+#egetsvar.feil { color: #b00015; }
+#egneantall { margin: 0 0 .6rem; line-height: 1.4; }
+#egneliste { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+#egneliste li { display: flex; align-items: center; gap: .6rem; background: #fff; border: 2px solid #111; padding: .4rem .6rem; }
+#egneliste li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#egneliste small, #egneliste b { display: block; }
+#egneliste small { color: #555; }
+#egneliste b { font-size: .92rem; }
+#egneliste button { flex: none; width: 2.2rem; height: 2.2rem; border: 2px solid #111; background: var(--rod); color: #fff; font-weight: 700; }
 .kort h2 { margin: 0 0 .6rem; font: 900 1.4rem/1.1 var(--meme); text-transform: uppercase; color: var(--rod); }
 
 .status { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--gronn); color: #fff; padding: .6rem .9rem; font-weight: 700; font-size: 1.15rem; }
@@ -24,13 +58,13 @@ main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr
 .fakta { margin: 1rem 0 0; padding: .7rem .9rem; background: #fff; border-left: 6px solid var(--rosa); line-height: 1.45; }
 .fakta strong { display: block; }
 
-.lenker { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.lenker { margin-top: .8rem; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 .lenker .qr svg { display: block; width: 100%; border: 3px solid #111; }
-.lenker dl { margin: 0; display: grid; gap: .7rem; }
+.lenker dl { margin: 0; display: grid; gap: .5rem; }
 .lenker dt { font-weight: 700; }
 .lenker dd { margin: .15rem 0 0; font-size: 1.15rem; overflow-wrap: anywhere; }
 .lenker select { padding: .3rem; max-width: 100%; }
-.lenker small { display: block; margin-top: .2rem; line-height: 1.4; }
+.lenker small { display: block; margin-top: .1rem; line-height: 1.35; }
 
 .spillere { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; max-height: calc(100dvh - 16rem); overflow: auto; }
 .spillere li { background: #fff; border: 2px solid #111; padding: .35rem .5rem; }
@@ -68,6 +102,10 @@ footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap
   main { grid-template-columns: minmax(0, 1fr); }
   .svarliste, .lenker { grid-template-columns: minmax(0, 1fr); }
   .lenker .qr { max-width: 11rem; }
+  #temaer { grid-template-columns: 1fr 1fr; }
+  .egnedeler { grid-template-columns: minmax(0, 1fr); }
+  .navnefelt { flex-wrap: wrap; }
+  .navnefelt input { flex-basis: 14rem; }
 }
 
 /* På laptop får hele flaten plass uten at siden ruller. Bare lagene ruller. */
@@ -75,6 +113,10 @@ footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap
   body { height: 100dvh; grid-template-rows: auto minmax(0, 1fr) auto; }
   main { min-height: 0; grid-template-rows: minmax(0, 1fr); }
   .kort { max-height: 100%; overflow: auto; }
+  #egne { max-height: 92dvh; }
+  #venstre { height: 100%; min-height: 0; grid-template-rows: auto minmax(0, 1fr); align-items: start; }
+  #venstre:has(#utseende[hidden]) { grid-template-rows: minmax(0, 1fr); }
+  #utseende { overflow: visible; }
   .spillere { max-height: none; overflow: visible; }
   footer { position: static; padding-block: .4rem; }
   #videre { font-size: 1.5rem; }

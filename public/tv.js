@@ -1,4 +1,6 @@
-import { FIGUR, REAKSJONSFIGUR, wordart } from '/figurer.js';
+import { FIGUR, wordart } from '/figurer.js';
+import { tema, brukTema, tittel } from '/tema.js';
+import { tallTekst } from '/poengregel.js';
 import { lytt, sett, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 import * as lyd from '/lyd.js';
 
@@ -16,7 +18,7 @@ let maksMs = 1;
 function lobby() {
   const a = t.bli;
   return `<div class="lobby">
-    <div class="tittel">${wordart('JULEQUIZ', 'FOR GUTTA')}</div>
+    <div class="tittel">${tittel(t.quiz.navn)}</div>
     <section class="bli ramme">
       <h2>Bli med på moroa</h2>
       ${a ? `<div class="qr">${a.qr}</div><div class="adr">${trygg(a.url.replace(/^https?:\/\//, ''))}</div>` : '<p>Fant ikke noe nettverk. Koble maskinen til wifi og start quizen på nytt.</p>'}
@@ -35,20 +37,21 @@ function gjester() {
     || '<div class="tomt">Ingen gjester ennå. Pinlig stille her.</div>');
 }
 
-const KATEGORIFIGUR = ['lutefisk', 'akevitt', 'nisse', 'rein', 'juletre', 'pinnekjott', 'gris'];
 function kategori() {
   const { navn, nr, antall } = t.kategori;
   const start = [...navn].reduce((n, c) => n + c.codePointAt(0), 0);
-  const fig = (i) => FIGUR[KATEGORIFIGUR[(start + i) % KATEGORIFIGUR.length]];
-  return `<div class="kategori"><div class="lapp gul">Kategori ${nr} av ${antall}</div>${wordart(trygg(navn))}<div class="par">${fig(0)}${fig(2)}${fig(5)}</div></div>`;
+  const figurer = [...tema.figurer, 'gris'];
+  const fig = (i) => FIGUR[figurer[(start + i) % figurer.length]];
+  return `<div class="kategori"><div class="lapp gul">Kategori ${nr} av ${antall}</div>${wordart(navn)}<div class="par">${fig(0)}${fig(2)}${fig(5)}</div></div>`;
 }
 
 function stripe() {
   const s = t.sporsmal;
   if (t.fase === 'les') return '<div class="stripe meme">Les først. Ja, dere også.</div>';
-  if (t.fase === 'svar') return `<div class="stripe klar meme">Svar på mobilen! ${s.antallSvart} av ${t.tavle.length} har svart</div>`;
+  if (t.fase === 'svar') return `<div class="stripe klar meme">${s.slider ? 'Dra i slideren!' : 'Svar på mobilen!'} ${s.antallSvart} av ${t.tavle.length} har svart</div>`;
+  if (!s.vinner) return `<div class="stripe meme">${!s.antallSvart ? 'Ingen svarte' : s.slider ? 'Ingen var i nærheten' : 'Ingen svarte riktig'}</div>`;
+  if (s.slider) return `<div class="stripe meme">Nærmest: ${trygg(s.vinner.navn)} +${s.vinner.poeng}</div>`;
   const rette = s.valgt[s.fasit].length;
-  if (!s.vinner) return `<div class="stripe meme">${s.antallSvart ? 'Ingen svarte riktig' : 'Ingen svarte'}</div>`;
   return `<div class="stripe meme">${rette > 1 ? `${rette} riktige, raskest: ` : ''}${trygg(s.vinner.navn)} +${s.vinner.poeng}</div>`;
 }
 
@@ -56,6 +59,24 @@ function hvem(lag) {
   const vis = lag.slice(0, 2);
   const rest = lag.length - vis.length;
   return `<span class="hvem">${vis.map((l) => `<i>${FIGUR[l.figur]}${trygg(l.navn)}</i>`).join('')}${rest ? `<i>+${rest}</i>` : ''}</span>`;
+}
+
+// Skalaen på slider-spørsmål. Etterpå vises riktig tall over streken og lagene under, de nærmeste først.
+function skala(s) {
+  const { min, maks, enhet } = s.slider;
+  const x = (v) => (v - min) / (maks - min);
+  const BREDDE = 0.24; // en lapp med navn tar omtrent så mye av skalaen
+  const rader = [[], [], []];
+  const lapper = (s.gjettet ?? []).map((g) => {
+    const fra = x(g.valg) * (1 - BREDDE);
+    const rad = rader.findIndex((r) => r.every((f) => Math.abs(f - fra) >= BREDDE));
+    const strek = `<i class="merke" style="left:${x(g.valg) * 100}%"></i>`;
+    if (rad < 0) return strek; // ikke plass til navnet
+    rader[rad].push(fra);
+    return `${strek}<span class="gjett" style="left:${fra * 100}%;--rad:${rad}">${FIGUR[g.figur]}<span>${trygg(g.navn)}<b>${tallTekst(g.valg)}</b></span></span>`;
+  }).join('');
+  const fasit = s.gjettet ? `<i class="merke rett" style="left:${x(s.fasit) * 100}%"></i><strong class="tallfasit" style="left:${x(s.fasit) * 100}%;transform:translateX(-${x(s.fasit) * 100}%)">${trygg(tallTekst(s.fasit, enhet))}</strong>` : '<b class="knott"></b>';
+  return `<div class="skala ramme"><div class="bane">${fasit}${lapper}</div><div class="ender"><span>${trygg(tallTekst(min, enhet))}</span><span>${trygg(tallTekst(maks, enhet))}</span></div></div>`;
 }
 
 function runde() {
@@ -67,13 +88,13 @@ function runde() {
     <div class="topp">
       <div class="lapp gul">Spørsmål ${t.nr} av ${t.antall}</div>
       <div class="lapp">${trygg(s.tema)}</div>
-      ${fasit ? '' : '<div class="lapp verdt">Verdt <b></b></div>'}
+      ${fasit ? '' : `<div class="lapp verdt">${s.slider ? 'Inntil' : 'Verdt'} <b></b></div>`}
       <div class="tid" ${t.frist ? '' : 'style="visibility:hidden"'}><i></i><b class="meme"></b></div>
     </div>
     <div class="sporsmal ramme ${s.tekst.length > 75 ? 'lang' : ''}"><div>
       <h1>${trygg(s.tekst)}</h1>${fasit ? `<p class="fakta">${trygg(s.fakta)}</p>` : ''}
     </div></div>
-    <ul class="svarene">${svar}</ul>
+    ${s.slider ? skala(s) : `<ul class="svarene">${svar}</ul>`}
     <div id="stripe"></div>
   </div>`;
 }
@@ -86,10 +107,10 @@ function tavle() {
   const n = t.tavle.length;
   const rader = t.tavle.map((s, i) => `
     <li class="rad ${s.sist ? 'sist' : ''}" style="--i:${i}"><b>${s.plass}.</b>${FIGUR[s.figur]}<span>${trygg(s.navn)}</span>
-      ${s.sist ? `<small>${trygg(t.sistTekst)}</small>${FIGUR.kull}` : ''}${tall(s.poeng)}</li>`).join('');
+      ${s.sist ? `<small>${trygg(t.sistTekst)}</small><span class="sistfigur">${FIGUR[tema.reaksjon.sist]}</span>` : ''}${tall(s.poeng)}</li>`).join('');
   const hode = slutt && vinnere.length
-    ? `<div class="vinner"><div class="midt">${FIGUR.gris}</div><div class="meme">Julens ${vinnere.length > 1 ? 'genier' : 'geni'}:<br>${vinnere.map((v) => trygg(v.navn)).join(' og ')}</div></div>`
-    : '<div class="meme">Skammens tavle</div>';
+    ? `<div class="vinner"><div class="midt">${FIGUR.gris}</div><div class="meme">${tema.vinner[vinnere.length > 1 ? 1 : 0]}:<br>${vinnere.map((v) => trygg(v.navn)).join(' og ')}</div></div>`
+    : `<div class="meme">${tema.tavle}</div>`;
   return `<div class="tavle ${slutt ? 'slutt' : ''}">${hode}<ol class="ramme ${n > 10 ? 'to' : n > (slutt ? 4 : 6) ? 'tett' : ''}">${rader}</ol></div>`;
 }
 
@@ -123,7 +144,7 @@ function visReaksjon(r) {
   visteReaksjon = r.nr;
   if (forste) return; // siden er nettopp lastet på nytt, ikke spill av gamle vitser
   if (r.type === 'forst') return visForst(r);
-  const valg = REAKSJONSFIGUR[r.type];
+  const valg = tema.reaksjon[r.type];
   reaksjon.className = r.type;
   reaksjon.innerHTML = `<div class="straaler"></div>
     <div class="meme ${r.topp.length > 18 ? 'lang' : ''}">${trygg(r.topp)}</div>
@@ -138,6 +159,7 @@ function visReaksjon(r) {
 
 // ---------- tegning ----------
 function tegn() {
+  if (brukTema(t.quiz, '', ' – storskjerm')) tegnSno(performance.now());
   if (t.lyd !== lyd.paa) {
     lyd.settLyd(t.lyd);
     if (t.lyd) lyd.musikk();
@@ -208,7 +230,8 @@ const fnugg = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.rand
 function tegnSno(ms) {
   if (sno.width !== 192) { sno.width = 192; sno.height = 108; }
   sc.clearRect(0, 0, 192, 108);
-  sc.fillStyle = '#fff';
+  if (!tema.sno) return;
+  sc.fillStyle = tema.sno;
   for (const f of fnugg) {
     const y = (f.y + (ms / 1000) * f.v) % 1;
     sc.fillRect(Math.round(f.x * 192 + Math.sin(ms / 900 + f.f) * 3), Math.round(y * 110 - 2), f.s, f.s);
@@ -219,7 +242,6 @@ function tegnSno(ms) {
 const kc = $('konfetti');
 const k = kc.getContext('2d');
 let biter = [];
-const GLITTER = ['#ffd500', '#39ff14', '#ff00a8', '#ffffff', '#e2001a', '#00e5ff'];
 function konfetti(antall) {
   if (ROLIG.matches) return;
   kc.width = innerWidth;
@@ -228,10 +250,10 @@ function konfetti(antall) {
   for (let i = 0; i < antall; i++) {
     const venstre = i % 2 === 0;
     biter.push({
-      kjott: i % 7 === 0,
+      kjott: i % 7 === 0 && tema.figurer.includes('pinnekjott'),
       x: venstre ? 0 : kc.width, y: kc.height * 0.9,
       vx: (venstre ? 1 : -1) * (40 + Math.random() * 110) * e, vy: -(90 + Math.random() * 110) * e,
-      r: Math.random() * 6, vr: (Math.random() - 0.5) * 14, s: e * (0.8 + Math.random() * 1.2), farge: GLITTER[i % GLITTER.length],
+      r: Math.random() * 6, vr: (Math.random() - 0.5) * 14, s: e * (0.8 + Math.random() * 1.2), farge: tema.glitter[i % tema.glitter.length],
     });
   }
 }

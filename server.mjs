@@ -3,7 +3,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
 import { randomBytes, randomInt } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { sjekkSporsmal } from './lib/spill.mjs';
@@ -49,8 +49,27 @@ function adresser(vert) {
 // Sangene som ligger sammen med server.mjs, går etter hverandre på storskjermen. I team_sounds ligger egne laglyder.
 const LYDMAPPER = { musikk: ROT, team_sounds: path.join(ROT, 'team_sounds') };
 
+// Spørsmålene gamemaster legger til selv, ligger i en egen fil ved siden av.
+const EGNE = process.env.EGNE_SPORSMAL || path.join(ROT, 'egne-sporsmal.json');
+let skriver = Promise.resolve(); // én endring om gangen
+const lager = {
+  async les() {
+    try { return JSON.parse(await readFile(EGNE, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
+  },
+  endre(f) {
+    const ferdig = skriver.then(async () => {
+      await writeFile(`${EGNE}.ny`, JSON.stringify(f(await this.les()), null, 2));
+      await rename(`${EGNE}.ny`, EGNE); // slik at et strømbrudd ikke etterlater en halv fil
+    });
+    skriver = ferdig.catch(() => {});
+    return ferdig;
+  },
+  leggTil(s) { return this.endre((alle) => [...alle, s]); },
+  slett(id) { return this.endre((alle) => alle.filter((s) => s.id !== id)); },
+};
+
 // QUIZ_FART under 1 gir kortere klokker, til testing.
-const quiz = new Quiz({ hentSporsmal, egneLyder: lydfiler(LYDMAPPER.team_sounds), adresser, hostet: HOSTET, regler: raskeRegler(Number(process.env.QUIZ_FART)) });
+const quiz = new Quiz({ hentSporsmal, lager, egneLyder: lydfiler(LYDMAPPER.team_sounds), adresser, hostet: HOSTET, regler: raskeRegler(Number(process.env.QUIZ_FART)) });
 
 const TYPER = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 const GENSER = genserSvg();
@@ -96,7 +115,7 @@ const server = http.createServer(async (req, res) => {
       res.on('close', quiz.koble({ skriv: (s) => res.write(s), id, gm, vert: req.headers.host }));
       return;
     }
-    if (sti === '/api/info') return json(res, 200, quiz.info(erVert(req), req.headers.host));
+    if (sti === '/api/info') return json(res, 200, await quiz.info(erVert(req), req.headers.host));
     if (sti === '/genser.svg') {
       res.writeHead(200, { 'content-type': 'image/svg+xml', 'cache-control': 'max-age=3600' });
       return res.end(GENSER);

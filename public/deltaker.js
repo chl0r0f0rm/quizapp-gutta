@@ -1,10 +1,11 @@
-import { FIGUR, wordart } from '/figurer.js';
+import { FIGUR, FIGURNAVN } from '/figurer.js';
+import { tema, brukTema, tittel } from '/tema.js';
 import * as lyd from '/lyd.js';
+import { avstand, paaSkalaen, tallTekst } from '/poengregel.js';
 import { lytt, send, sett, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 
 const $ = (id) => document.getElementById(id);
 const NOKKEL = 'julequiz-for-gutta';
-const VELG = { nisse: 'Nisse', rein: 'Reinsdyr', juletre: 'Juletre', lutefisk: 'Lutefisk', pinnekjott: 'Pinnekjøtt', akevitt: 'Akevitt' };
 
 let id = null;
 try { id = localStorage.getItem(NOKKEL); } catch { /* privat modus: da må man logge inn på nytt ved omlasting */ }
@@ -15,14 +16,18 @@ let stopp = null;
 let sendt = null; // { nr, valg }: vises med en gang, før serveren har svart
 let visteReaksjon = 0;
 
-$('logo').innerHTML = wordart('JULEQUIZ', 'FOR GUTTA');
 const start = Math.floor(Math.random() * 6);
-$('figurer').innerHTML = Object.entries(VELG).map(([k, navn], i) =>
-  `<label><input type="radio" name="figur" value="${k}" aria-label="${navn}" ${i === start ? 'checked' : ''}>${FIGUR[k]}</label>`).join('');
+function tegnInngang(quiz) {
+  brukTema(quiz);
+  sett($('logo'), tittel(quiz.navn));
+  sett($('figurer'), tema.figurer.map((k, i) =>
+    `<label><input type="radio" name="figur" value="${k}" aria-label="${FIGURNAVN[k]}" ${i === start ? 'checked' : ''}>${FIGUR[k]}</label>`).join(''));
+}
 
+// Lytter også før laget er med, så navnet og designet følger gamemaster.
 function visInngang() {
   stopp?.();
-  stopp = null;
+  stopp = lytt('/api/strom', { vedTilstand: (ny) => tegnInngang(ny.quiz), vedBrudd: () => {} });
   husk(null);
   $('spill').hidden = true;
   $('inngang').hidden = false;
@@ -47,6 +52,7 @@ function koble() {
     vedTilstand: (ny) => {
       if (!ny.meg) return visInngang(); // fjernet av verten, eller serveren er startet på nytt
       t = ny;
+      brukTema(t.quiz);
       $('inngang').hidden = true;
       $('spill').hidden = false;
       tegn();
@@ -55,10 +61,71 @@ function koble() {
   });
 }
 
-// Svarknappene er julekuler med bokstaven på.
-const kule = (bokstav, i) => `<svg viewBox="0 0 100 116" aria-hidden="true"><circle cx="50" cy="9" r="6" fill="none" stroke="#ffd500" stroke-width="4"/><path d="M38 14h24v12H38z" fill="#ffd500" stroke="#111" stroke-width="4"/><circle cx="50" cy="68" r="43" fill="${['#ff1030', '#00a13a', '#2f6bff', '#d01fc0'][i]}" stroke="#111" stroke-width="5"/><ellipse cx="32" cy="46" rx="11" ry="6" transform="rotate(-38 32 46)" fill="#fff" opacity=".8"/><text x="50" y="86" text-anchor="middle" font-size="50" fill="#fff" stroke="#111" stroke-width="7" paint-order="stroke">${bokstav}</text></svg>`;
+// Svarknappene har bokstaven på en julekule, en treskive, en ballong, en studiolampe eller et påskeegg.
+const bokstavtegn = (bokstav) => `<text x="50" y="86" text-anchor="middle" font-size="50" fill="#fff" stroke="#111" stroke-width="7" paint-order="stroke">${bokstav}</text></svg>`;
+const FORM = {
+  hytta: (farge) => `<circle cx="50" cy="68" r="46" fill="#7a4a22" stroke="#2e1a0d" stroke-width="4"/><circle cx="50" cy="68" r="39" fill="#e8bf83"/><circle cx="50" cy="68" r="32" fill="${farge}" stroke="#b07a3e" stroke-width="3"/>`,
+  nyttar: (farge) => `<path d="M50 104c-8 4 6 6 0 12" fill="none" stroke="#111" stroke-width="3"/><path d="M50 98l-8 10h16z" fill="${farge}" stroke="#111" stroke-width="4"/><path d="M8 56C8 28 26 14 50 14s42 14 42 42c0 24-22 42-42 44C30 98 8 80 8 56z" fill="${farge}" stroke="#111" stroke-width="4"/><path d="M22 46c2-10 8-16 16-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+  show: (farge) => `<rect x="5" y="23" width="90" height="90" rx="22" fill="#fff0b8" stroke="#33190c" stroke-width="4"/><rect x="15" y="33" width="70" height="70" rx="14" fill="${farge}" stroke="#33190c" stroke-width="4"/>`,
+  paske: (farge) => `<path d="M50 6c24 0 44 36 44 64 0 27-19 43-44 43S6 97 6 70C6 42 26 6 50 6z" fill="${farge}" stroke="#2d1650" stroke-width="5"/><path d="M22 34l9 7 9-7 10 7 10-7 9 7 9-7M14 99q9-8 18 0t18 0 18 0 18 0" fill="none" stroke="#ffe14d" stroke-width="5" stroke-linejoin="round"/>`,
+};
+const kule = (bokstav, i) => {
+  const form = FORM[t.quiz.tema];
+  return form ? `<svg viewBox="0 0 100 116" aria-hidden="true">${form(`var(--f${i})`)}${bokstavtegn(bokstav)}` : julekule(bokstav, i);
+};
+const julekule = (bokstav, i) => `<svg viewBox="0 0 100 116" aria-hidden="true"><circle cx="50" cy="9" r="6" fill="none" stroke="#ffd500" stroke-width="4"/><path d="M38 14h24v12H38z" fill="#ffd500" stroke="#111" stroke-width="4"/><circle cx="50" cy="68" r="43" fill="${['#ff1030', '#00a13a', '#2f6bff', '#d01fc0'][i]}" stroke="#111" stroke-width="5"/><ellipse cx="32" cy="46" rx="11" ry="6" transform="rotate(-38 32 46)" fill="#fff" opacity=".8"/>${bokstavtegn(bokstav)}`;
 const valgknapper = (laast) => `<div class="valg ${laast ? 'laast' : ''}">${t.sporsmal.alternativer.map((a, i) => `<button data-svar="${i}" ${laast ? 'disabled' : ''}>${kule(BOKSTAV[i], i)}<span>${trygg(a)}</span></button>`).join('')}</div>`;
 const bilde = (f) => `<div class="stor">${FIGUR[f]}</div>`;
+
+// ---------- slider: lagene gjetter et tall ----------
+let gjett = null; // { nr, v, rort }
+const skyver = (laast) => {
+  const { min, maks, enhet } = t.sporsmal.slider;
+  return `<div class="gjetting ${laast ? 'laast' : ''}" data-nr="${t.nr}"><output id="gjettet"></output>
+    <div id="skyver" role="slider" tabindex="${laast ? -1 : 0}" aria-label="Deres gjetning" aria-valuemin="${min}" aria-valuemax="${maks}"><div class="bane"><i></i><b></b></div></div>
+    <div class="ender"><span>${trygg(tallTekst(min, enhet))}</span><span>${trygg(tallTekst(maks, enhet))}</span></div>
+    <div class="finjuster"><button data-hopp="-1" aria-label="Litt mindre" ${laast ? 'disabled' : ''}>−</button><button class="knapp" data-lever ${laast ? 'disabled' : ''}>Lever svaret</button><button data-hopp="1" aria-label="Litt mer" ${laast ? 'disabled' : ''}>+</button></div></div>`;
+};
+function visGjett() {
+  const el = $('skyver');
+  if (!el || !t.sporsmal?.slider) return;
+  const s = t.sporsmal.slider;
+  if (gjett?.nr !== t.nr) gjett = { nr: t.nr, v: paaSkalaen(s, (s.min + s.maks) / 2), rort: false };
+  const andel = `${((gjett.v - s.min) / (s.maks - s.min)) * 100}%`;
+  el.querySelector('i').style.width = el.querySelector('b').style.left = andel;
+  $('gjettet').textContent = tallTekst(gjett.v, s.enhet);
+  el.setAttribute('aria-valuenow', gjett.v);
+  el.setAttribute('aria-valuetext', tallTekst(gjett.v, s.enhet));
+}
+function settGjett(v) {
+  if (t.fase !== 'svar') return;
+  gjett.v = paaSkalaen(t.sporsmal.slider, v);
+  gjett.rort = true;
+  visGjett();
+}
+function dra(e) {
+  const r = document.querySelector('#skyver .bane').getBoundingClientRect();
+  const s = t.sporsmal.slider;
+  const andel = document.body.classList.contains('snudd') ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+  settGjett(s.min + andel * (s.maks - s.min));
+}
+$('flate').addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('#skyver');
+  if (!el || t.fase !== 'svar') return;
+  el.setPointerCapture(e.pointerId);
+  dra(e);
+});
+$('flate').addEventListener('pointermove', (e) => { if (e.target.closest('#skyver')?.hasPointerCapture(e.pointerId)) dra(e); });
+$('flate').addEventListener('keydown', (e) => {
+  const retning = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+  if (!retning || !e.target.closest('#skyver')) return;
+  e.preventDefault();
+  settGjett(gjett.v + retning * t.sporsmal.slider.steg);
+});
+// Går tida ut mens noen fortsatt drar, leveres tallet de står på.
+setInterval(() => {
+  if (t?.fase === 'svar' && t.sporsmal.slider && gjett?.nr === t.nr && gjett.rort && t.frist - performance.now() < 700) lever(gjett.v);
+}, 150);
 
 // Returnerer [beskjed, underbeskjed, flate]
 function innhold() {
@@ -66,20 +133,26 @@ function innhold() {
   switch (fase) {
     case 'lobby': return ['Velg laglyd', 'Den spilles på TV-en når dere svarer', `<div class="lyder">${Array.from({ length: t.antallLyder }, (_, i) => `<button data-lyd="${i}">Lyd ${i + 1}</button>`).join('')}</div>`];
     case 'kategori': return [trygg(t.kategori.navn), `Kategori ${t.kategori.nr} av ${t.kategori.antall}`, bilde(meg.figur)];
-    case 'les': return ['Les på TV-en', 'Knappene åpner straks', valgknapper(true)];
+    case 'les': return ['Les på TV-en', 'Knappene åpner straks', s.slider ? skyver(true) : valgknapper(true)];
     case 'svar': {
       const valg = meg.valg ?? (sendt?.nr === t.nr ? sendt.valg : null);
+      if (valg === null && s.slider) return ['Dra i slideren', 'Nærmest og raskest gir mest', skyver(false)];
       if (valg === null) return ['Hva svarer dere?', 'Raskt svar gir flere poeng', valgknapper(false)];
       const forst = r?.type === 'forst' && r.lag === meg.nr;
-      return [forst ? trygg(r.mobil) : 'Levert!', `Dere svarte ${BOKSTAV[valg]}: ${trygg(s.alternativer[valg])}`, bilde(meg.figur)];
+      return [forst ? trygg(r.mobil) : 'Levert!', s.slider ? `Dere gjettet ${trygg(tallTekst(valg, s.slider.enhet))}` : `Dere svarte ${BOKSTAV[valg]}: ${trygg(s.alternativer[valg])}`, bilde(meg.figur)];
     }
     case 'fasit':
+      if (s.slider) {
+        const { enhet } = s.slider;
+        const unna = meg.valg === null ? '' : avstand(meg.valg, s.fasit) ? `. <br>Dere var ${trygg(tallTekst(avstand(meg.valg, s.fasit), enhet))} unna` : '. <br>Dere traff nøyaktig';
+        return [trygg(meg.mobil), `${meg.riktig ? `+${meg.fikk} poeng. ` : ''}Riktig: ${trygg(tallTekst(s.fasit, enhet))}${unna}`, bilde(meg.valg === null ? 'krekel' : meg.riktig ? 'gris' : tema.reaksjon.feil.at(-1))];
+      }
       if (meg.riktig) return [trygg(meg.mobil), `+${meg.fikk} poeng`, bilde('gris')];
-      return [trygg(meg.mobil), `Riktig svar: ${trygg(s.alternativer[s.fasit])}`, bilde(meg.valg === null ? 'krekel' : 'lutefisk')];
+      return [trygg(meg.mobil), `Riktig svar: ${trygg(s.alternativer[s.fasit])}`, bilde(meg.valg === null ? 'krekel' : tema.reaksjon.feil.at(-1))];
     case 'tavle':
     case 'slutt':
-      if (meg.sist) return [trygg(t.sistTekst), `Dere er på ${meg.plass}. plass`, bilde('kull')];
-      if (meg.plass === 1 && fase === 'slutt') return ['Julens genier', 'Dere vant!', bilde('gris')];
+      if (meg.sist) return [trygg(t.sistTekst), `Dere er på ${meg.plass}. plass`, bilde(tema.reaksjon.sist)];
+      if (meg.plass === 1 && fase === 'slutt') return [tema.vinner[1], 'Dere vant!', bilde('gris')];
       return [`Dere er på ${meg.plass}. plass`, fase === 'slutt' ? 'Takk for i kveld' : 'Det er ikke over ennå', bilde(meg.figur)];
     default: return ['', '', ''];
   }
@@ -110,6 +183,7 @@ function tegn() {
   }
   const nyFlate = sett($('flate'), flate);
   if (t.fase === 'lobby') merkLyder(nyFlate);
+  visGjett();
 
   const r = t.reaksjon;
   if (r && r.nr !== visteReaksjon) {
@@ -129,16 +203,43 @@ $('flate').addEventListener('click', (e) => {
       .catch(() => {}); // noen andre tok den først: knappen blir grå av seg selv
     return;
   }
+  const hopp = e.target.closest('[data-hopp]');
+  if (hopp) return settGjett(gjett.v + Number(hopp.dataset.hopp) * t.sporsmal.slider.steg);
+  if (e.target.closest('[data-lever]')) return lever(gjett.v);
   const knapp = e.target.closest('[data-svar]');
-  if (!knapp || t.fase !== 'svar' || sendt || t.meg.valg !== null) return;
-  const forsok = { nr: t.nr, valg: Number(knapp.dataset.svar) };
+  if (knapp) lever(Number(knapp.dataset.svar));
+});
+
+function lever(valg) {
+  if (t.fase !== 'svar' || sendt || t.meg.valg !== null) return;
+  const forsok = { nr: t.nr, valg };
   sendt = forsok;
   tegn();
   send('svar', { id, valg: forsok.valg }).catch(() => {
     // Svaret kom ikke fram, så knappene må tilbake.
     if (sendt === forsok) { sendt = null; tegn(); }
   });
+}
+
+// ---------- liggende skjerm ----------
+// Ligger mobilen, får svarene to kolonner som på storskjermen. «Snu» gjør det samme for dem som har låst rotasjonen.
+const liggende = matchMedia('(orientation: landscape)');
+let vilSnu = false;
+try { vilSnu = localStorage.getItem('quiz-snu') === '1'; } catch { /* privat modus */ }
+function snu() {
+  document.body.classList.toggle('snudd', vilSnu && !liggende.matches);
+  document.body.classList.toggle('bred', vilSnu || liggende.matches);
+  $('snu').hidden = liggende.matches;
+  $('snu').setAttribute('aria-pressed', vilSnu);
+}
+$('snu').addEventListener('click', () => {
+  vilSnu = !vilSnu;
+  try { localStorage.setItem('quiz-snu', vilSnu ? '1' : ''); } catch { /* samme */ }
+  snu();
 });
+liggende.addEventListener('change', snu);
+addEventListener('resize', snu);
+snu();
 $('flate').addEventListener('contextmenu', (e) => e.preventDefault());
 
 if (id) koble();

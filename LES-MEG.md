@@ -7,9 +7,10 @@ Trenger bare Node.js (nodejs.org). Ingenting annet skal installeres.
 1. Dobbeltklikk `start.cmd`. Gamemaster-siden åpner seg. La det svarte vinduet stå åpent hele kvelden.
 2. Koble laptopen til TV-en med HDMI, og velg «Utvid» (Windows + P).
 3. Trykk **Åpne storskjermen**, dra vinduet over på TV-en og klikk én gang i det. Da får du fullskjerm og lov til å spille lyd.
-4. Trykk **Lyd og musikk på TV** i gamemaster. Lyden er av til du gjør det.
+4. Trykk **Lyd på TV** i gamemaster. Lyden og musikken er av til du gjør det.
 5. Lagene skanner QR-koden på TV-en, skriver lagnavn og velger laglyd på mobilen. Lyden kan byttes helt til quizen starter.
-6. Trykk start. `Mellomrom` går videre, `M` slår lyden av og på.
+6. Skriv navnet på quizen og velg design.
+7. Trykk start. `Mellomrom` går videre, `M` slår lyden av og på.
 
 Hold gamemaster-vinduet for deg selv, for der står fasiten.
 
@@ -21,9 +22,26 @@ Hold gamemaster-vinduet for deg selv, for der står fasiten.
 | Storskjerm på TV-en | `http://localhost:3000/tv` |
 | Deltakere på mobilen | QR-koden på TV-en |
 
+Mobilen kan holdes stående eller liggende. Liggende får svarene to kolonner, som på TV-en.
+Har noen låst rotasjonen på telefonen, trykker de **Snu**.
+
+## Navn og design
+
+Gamemaster velger mellom Jul med gutta, Hyttekos, Nyttårsfest, Quizshow og Påskekos før quizen starter.
+Alle skjermene bytter med en gang. Skriver du ikke noe navn, brukes det som hører til designet.
+Påskekos trekker påskespørsmål, de andre trekker julespørsmål. De vanlige quizkategoriene er med i alle.
+
+## Egne spørsmål
+
+Trykk **Egne spørsmål** hos gamemaster. Du kan lage spørsmål med fire svar, eller slider der lagene gjetter et tall.
+Nye spørsmål kommer med først i neste runde, så lenge kategorien passer til designet.
+På Cloudflare ligger de trygt også når du legger ut en ny versjon. På laptopen ligger de i `egne-sporsmal.json`.
+De to stedene deler ikke spørsmål, så legg dem inn der du skal spille.
+
 ## Poeng
 
 Riktig svar gir 150 poeng med en gang og synker til 50 når de 20 sekundene er ute. Feil svar gir 0.
+På slider-spørsmål får de nærmeste mest, og den som er mer enn en femdel av skalaen unna, får 0.
 Poengene vises først når fasiten kommer. Gamemaster kan gi eller ta 50 poeng.
 
 ## Hvis mobilene ikke kommer inn
@@ -51,7 +69,9 @@ Da når mobilene quizen over internett, og brannmuren på laptopen spiller ingen
 
 - **Musikk:** legg lydfiler (wav, mp3, m4a, ogg, flac) i denne mappen. De spilles i alfabetisk rekkefølge og begynner forfra.
 - **Spørsmål:** `sporsmal.json`. Hvert spørsmål har `riktig`, tre `feil` og en `fakta` som vises etterpå.
+  Slider-spørsmål har et tall som `riktig`, og `min`, `maks` og `enhet` i stedet for `feil`.
 - **Meme-tekster:** `lib/reaksjoner.mjs`
+- **Design:** navn, figurer og tekster i `public/temaer.js`, farger og skrifter i `public/temaer.css`
 - **Egne laglyder:** legg lydfiler (wav, mp3, m4a, ogg, flac) i `team_sounds`.
   De blir Lyd 1, Lyd 2 og så videre, før de innebygde. Bare de fire første sekundene spilles.
 - **Innebygde laglyder:** `public/lyd.js`

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+egne-sporsmal.json*
 .wrangler/
 .dev.vars
 .env*

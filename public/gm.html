@@ -6,17 +6,25 @@
 <title>Gamemaster – Julequiz for gutta</title>
 <link rel="stylesheet" href="/felles.css">
 <link rel="stylesheet" href="/gm.css">
+<link rel="stylesheet" href="/temaer.css">
 </head>
 <body>
 <header>
   <h1>Gamemaster</h1>
-  <p>Hold denne skjermen for deg selv. Her står fasiten.</p>
+  <p>Her står fasiten. Ikke vis den til noen.</p>
+  <button id="aapneegne" class="knapp liten" hidden>Egne spørsmål</button>
   <button id="aapnetv" class="knapp liten">Åpne storskjermen</button>
-  <button id="lyd" class="knapp liten" aria-pressed="false">Lyd og musikk på TV: av</button>
+  <button id="lyd" class="knapp liten" aria-pressed="false">Lyd på TV: av</button>
 </header>
 
 <main id="gm" hidden>
-  <section id="naa" class="kort" aria-label="Akkurat nå"></section>
+  <div id="venstre">
+    <section id="utseende" class="kort" aria-label="Navn og design">
+      <label class="navnefelt"><span>Navn på quizen</span><input id="quiznavn" maxlength="30" autocomplete="off" enterkeyhint="done"></label>
+      <div id="temaer" role="group" aria-label="Design"></div>
+    </section>
+    <section id="naa" class="kort" aria-label="Akkurat nå"></section>
+  </div>
   <section id="folk" class="kort" aria-label="Lag"></section>
 </main>
 
@@ -36,6 +44,36 @@
   </span>
   <button id="videre" class="knapp">Start</button>
 </footer>
+<dialog id="egne" class="kort" aria-labelledby="egnetittel">
+  <div class="dialoghode"><h2 id="egnetittel">Egne spørsmål</h2><button type="button" id="lukkegne" class="knapp liten">Lukk</button></div>
+  <div class="egnedeler">
+    <form id="egetskjema" autocomplete="off">
+      <fieldset class="typevalg"><legend>Type</legend>
+        <label><input type="radio" name="type" value="valg" checked> Fire svar</label>
+        <label><input type="radio" name="type" value="slider"> Slider (gjett et tall)</label>
+      </fieldset>
+      <label>Kategori <input name="kategori" list="kategoriliste" maxlength="30" required placeholder="Velg, eller skriv en ny"></label>
+      <datalist id="kategoriliste"></datalist>
+      <label>Spørsmål <input name="sporsmal" maxlength="120" required></label>
+      <div data-for="valg">
+        <label>Riktig svar <input name="riktig" maxlength="60"></label>
+        <label>Feil svar 1 <input name="feil1" maxlength="60"></label>
+        <label>Feil svar 2 <input name="feil2" maxlength="60"></label>
+        <label>Feil svar 3 <input name="feil3" maxlength="60"></label>
+      </div>
+      <div data-for="slider" hidden>
+        <label>Riktig tall <input name="tall" inputmode="decimal"></label>
+        <label>Enhet (valgfritt) <input name="enhet" maxlength="15" placeholder="meter, kilo, år"></label>
+        <label>Skalaen går fra <input name="min" inputmode="decimal"></label>
+        <label>til <input name="maks" inputmode="decimal"></label>
+      </div>
+      <label>Vises etterpå (valgfritt) <input name="fakta" maxlength="160"></label>
+      <p id="egetsvar" role="status"></p>
+      <button class="knapp">Lagre spørsmålet</button>
+    </form>
+    <section aria-label="Lagrede spørsmål"><p id="egneantall"></p><ul id="egneliste"></ul></section>
+  </div>
+</dialog>
 <script type="module" src="/gm.js"></script>
 </body>
 </html>

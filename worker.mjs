@@ -26,13 +26,30 @@ const json = (kode, data) => Response.json(data, { status: kode, headers: { 'cac
 export class QuizRom extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
+    // Quizen får nytt objekt for hver versjon, men gamemasters egne spørsmål bor i ett fast objekt som aldri byttes.
+    const bank = () => env.QUIZ.get(env.QUIZ.idFromName('sporsmalsbank'));
     this.quiz = new Quiz({
       hentSporsmal: () => alleSporsmal, // sjekket av bygg.mjs
+      lager: { les: () => bank().bankLes(), leggTil: (s) => bank().bankLeggTil(s), slett: (id) => bank().bankSlett(id) },
       egneLyder,
       hostet: true,
       regler: raskeRegler(Number(env.QUIZ_FART)),
       adresser: (vert) => (vert ? [vert] : []),
     });
+  }
+
+  // Spørsmålsbanken. Kalles bare fra de andre objektene, aldri utenfra.
+  // Et gammelt objekt kan leve videre etter en deploy, så disse tre må virke likt i alle versjoner.
+  async bankLes() {
+    return [...(await this.ctx.storage.list({ prefix: 's:' })).values()];
+  }
+
+  async bankLeggTil(s) {
+    await this.ctx.storage.put(`s:${s.id}`, s);
+  }
+
+  async bankSlett(id) {
+    await this.ctx.storage.delete(`s:${id}`);
   }
 
   async fetch(req) {
@@ -42,7 +59,7 @@ export class QuizRom extends DurableObject {
     try {
       if (req.method === 'POST') return json(...await this.quiz.trykk(sti, erVert, async () => tolk(req.headers.get('content-type'), await req.text())));
       if (req.method !== 'GET') return json(405, { feil: 'Nei asså.' });
-      if (sti === 'info') return json(200, this.quiz.info(erVert, url.origin, KODEFEIL[req.headers.get(FEIL)]));
+      if (sti === 'info') return json(200, await this.quiz.info(erVert, url.origin, KODEFEIL[req.headers.get(FEIL)]));
       if (sti === 'strom') {
         const gm = url.searchParams.get('rolle') === 'gm';
         if (gm && !erVert) return json(403, { feil: 'Feil vertskode.' });

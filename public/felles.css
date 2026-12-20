@@ -1,4 +1,4 @@
-:root {
+:root, [data-tema=gutta] {
   --rod: #e2001a;
   --morkrod: #7d0010;
   --gronn: #00812f;
@@ -10,6 +10,14 @@
   --meme: Impact, Haettenschweiler, 'HelveticaNeue-CondensedBlack', 'Anton', 'Arial Narrow Bold', 'Roboto Condensed', sans-serif-condensed, sans-serif;
   --komisk: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Comic Neue', casual, cursive;
   --brod: Verdana, 'DejaVu Sans', Geneva, Tahoma, sans-serif;
+  --ms: 1; /* bredere skrifter enn Impact må ned i størrelse */
+  --meme-kant: #000;
+  --bakgrunn: url(/genser.svg);
+  --wa0: #fff200; --wa1: #ff9d00; --wa2: #ff0033; --wa3: #39ff14; --wa4: #00a13a;
+  --wa-skygge: #6b0012; --wa-dyp: #2b0005; --wa-glo: #fff;
+  --f0: #c40018; --f1: #00712a; --f2: #0a3fc2; --f3: #8a1080;
+  --knapp: linear-gradient(#fff9b0, #ffd500 45%, #ff9d00 55%, #ffc400);
+  --knappkant: #ffe97a;
 }
 
 /* Impact finnes bare i én vekt. Uten dette smører nettleseren den ut så tallene gror igjen. */
@@ -20,7 +28,7 @@ html, body { height: 100%; margin: 0; }
 body {
   font-family: var(--brod);
   color: var(--blekk);
-  background: var(--rod) url(/genser.svg) center top;
+  background: var(--rod) var(--bakgrunn) center top;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -40,7 +48,7 @@ button { cursor: pointer; }
   text-align: center;
   line-height: 1.04;
   letter-spacing: .01em;
-  -webkit-text-stroke: .16em #000;
+  -webkit-text-stroke: .16em var(--meme-kant);
   paint-order: stroke fill;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -58,8 +66,8 @@ button { cursor: pointer; }
   text-transform: uppercase;
   letter-spacing: .03em;
   color: #111;
-  background: linear-gradient(#fff9b0, var(--gull) 45%, #ff9d00 55%, #ffc400);
-  border: .2em outset #ffe97a;
+  background: var(--knapp);
+  border: .2em outset var(--knappkant);
   border-radius: .35em;
   padding: .35em .9em;
 }
