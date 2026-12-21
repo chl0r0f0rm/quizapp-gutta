@@ -44,6 +44,21 @@ Før start velger du om lagene skal få **fire alternativer** eller **skrive sva
 Sier de svaret høyt, kan du dømme før de har skrevet ferdig. Slider-spørsmål er ikke med.
 Poengene på ruta kommer fra `niva` (1 til 5) i `sporsmal.json`. For egne spørsmål velger du det i skjemaet.
 
+## Bondesjakk
+
+Velg **Bondesjakk** hos gamemaster før start. Brettet har ni ruter med hver sin kategori.
+
+1. Turen går på rundgang. Laget som har tur, velger rute på mobilen og svarer først.
+2. Riktig svar tar ruta. Feil svar åpner buzzeren for de andre, og den som svarer riktig, stjeler ruta.
+3. Tar ingen ruta, står den ledig med et nytt spørsmål neste gang.
+4. Tre på rad vannrett, loddrett eller på skrå vinner. Blir brettet fullt, vinner laget med flest ruter.
+
+Hver rute gir 100 poeng, og tre på rad gir 600 ekstra. Svarformen velges før start, som i Jeopardy.
+
+## Spilleregler
+
+Trykk **Spilleregler** hos gamemaster, eller åpne `/regler`. Siden forklarer klassisk quiz, Jeopardy og Bondesjakk med tegninger. Den viser ingen fasit, så den kan vises på TV-en eller sendes til lagene.
+
 ## Se gjennom spørsmålene
 
 Trykk **Alle spørsmål** hos gamemaster. Der ligger alle kategoriene med spørsmål, svar og fasit, og du kan søke.

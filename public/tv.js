@@ -1,7 +1,7 @@
 import { FIGUR, FLAMME, flamme, wordart } from '/figurer.js';
 import { tema, brukTema, tittel } from '/tema.js';
 import { tallTekst } from '/poengregel.js';
-import { delbar, lytt, sett, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
+import { delbar, lagfarge, lytt, sett, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 import * as lyd from '/lyd.js';
 
 const $ = (id) => document.getElementById(id);
@@ -57,7 +57,32 @@ function brett() {
     <div class="stripe meme">${velger ? `${trygg(velger.navn)} velger på mobilen` : 'Hvem velger?'}</div></div>`;
 }
 
+// ---------- Bondesjakk ----------
+function sjakk() {
+  const { ruter, velger, linje, ferdig } = t.jeopardy;
+  const lengst = (navn) => Math.max(5, ...delbar(navn).split(/[ \u00AD]/).map((o) => o.length));
+  const celler = ruter.map((r, i) => (r.eier
+    ? `<div class="celle eid ${linje?.includes(i) ? 'vinn' : ''}" style="--lag:${lagfarge(r.eier.nr)}">${FIGUR[r.eier.figur]}<span>${trygg(r.eier.navn)}</span></div>`
+    : `<div class="celle ${ferdig ? 'over' : ''}"><span style="--l:${lengst(r.navn)}">${trygg(delbar(r.navn))}</span></div>`)).join('');
+  const vinner = linje && ruter[linje[0]].eier;
+  const tekst = vinner ? `Tre på rad! ${trygg(vinner.navn)} vant` : ferdig ? 'Brettet er fullt. Flest ruter vinner' : velger ? `${trygg(velger.navn)} velger rute på mobilen` : 'Hvem velger?';
+  return `<div class="sjakk"><div class="ramme">${celler}</div>${vinner ? '<div class="sjakkord meme">Bondesjakk!</div>' : ''}<div class="stripe meme">${tekst}</div></div>`;
+}
+
+function sjakkStripe(s) {
+  const siste = s.bommet.at(-1);
+  const velger = t.jeopardy.velger;
+  switch (t.fase) {
+    case 'les': return `<div class="stripe meme">${velger ? `${trygg(velger.navn)} svarer først` : 'Buzzeren åpner straks'}</div>`;
+    case 'buzz': return `<div class="stripe klar meme">${siste ? `Feil av ${trygg(siste.navn)}. Hvem stjeler ruta?` : 'Trykk på buzzeren!'}</div>`;
+    case 'prov': return `<div class="stripe meme">${trygg(s.svarer?.navn ?? '')} ${s.bommet.length ? 'prøver å stjele ruta' : 'svarer'}</div>`;
+    case 'dom': return '<div class="stripe meme">Quizmaster dømmer …</div>';
+    default: return `<div class="stripe meme">${s.vinner ? `${trygg(s.vinner.navn)} tar ruta` : 'Ruta er fortsatt ledig'}</div>`;
+  }
+}
+
 function jeopardyStripe(s) {
+  if (t.jeopardy.form === 'bondesjakk') return sjakkStripe(s);
   const siste = s.bommet.at(-1);
   switch (t.fase) {
     case 'les': return '<div class="stripe meme">Les først. Buzzeren åpner straks.</div>';
@@ -118,7 +143,7 @@ function runde() {
     `<li class="farge${i} ${fasit && s.fasit === i ? 'rett' : ''} ${!fasit && s.feilValg?.includes(i) ? 'bom' : ''}"><b>${BOKSTAV[i]}</b><span class="ord">${trygg(a)}${fasit && s.valgt[i].length ? hvem(s.valgt[i]) : ''}</span></li>`).join('');
   return `<div class="runde ${fasit ? 'fasit' : ''}">
     <div class="topp">
-      <div class="lapp gul">${s.verdi ? `${s.verdi} poeng` : `Spørsmål ${t.nr} av ${t.antall}`}</div>
+      <div class="lapp gul">${t.jeopardy?.form === 'bondesjakk' ? 'Bondesjakk' : s.verdi ? `${s.verdi} poeng` : `Spørsmål ${t.nr} av ${t.antall}`}</div>
       <div class="lapp">${trygg(s.tema)}</div>
       ${fasit || s.verdi ? '' : `<div class="lapp verdt">${s.slider ? 'Inntil' : 'Verdt'} <b></b></div>`}
       <div class="tid" ${t.frist ? '' : 'style="visibility:hidden"'}><i></i><b class="meme"></b></div>
@@ -233,7 +258,7 @@ function tegn() {
   if (t.fase === 'lobby') { sett(scene, lobby()); gjester(); }
   else if (t.kategori) sett(scene, kategori());
   else if (iRunde) sett(scene, runde());
-  else if (t.fase === 'brett') sett(scene, brett());
+  else if (t.fase === 'brett') sett(scene, t.jeopardy.form === 'bondesjakk' ? sjakk() : brett());
   else sett(scene, tavle());
 
   const medPoeng = iRunde || t.fase === 'brett';
@@ -252,6 +277,7 @@ function tegn() {
     if (t.fase === 'buzz' && forrigeFase !== 'les') lyd.spill('feil'); // noen bommet, og de andre får prøve
     if (t.fase === 'slutt') { lyd.spill('riktig'); konfetti(320); }
     if (t.fase === 'fasit') setTimeout(visFyr, VARER.riktig + 300, t.nr);
+    if (t.fase === 'brett' && t.jeopardy?.linje) { lyd.spill('riktig'); konfetti(320); } // tre på rad i Bondesjakk
   }
   forrigeFase = t.fase;
 }

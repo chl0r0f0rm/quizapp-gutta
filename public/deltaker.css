@@ -71,6 +71,12 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .ruter section > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
 .ruter button { min-height: 2.9rem; padding: 0; color: #fff; background: var(--f2); border: 3px outset rgb(255 255 255 / .7); font: 700 1.2rem/1 var(--brod); touch-action: manipulation; }
 .ruter button:active { border-style: inset; background: var(--f1); }
+.sjakkvalg { width: min(100%, 26rem, calc(var(--vh) * 58)); aspect-ratio: 1; margin: auto; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.sjakkvalg button { min-width: 0; min-height: 0; padding: .25rem; display: grid; place-items: center; color: #fff; background: var(--f2); border: 3px outset rgb(255 255 255 / .7); font: 700 .95rem/1.15 var(--brod); overflow-wrap: anywhere; touch-action: manipulation; }
+.sjakkvalg button:active { border-style: inset; background: var(--f1); }
+.sjakkvalg button:disabled { background: #9a9a9a; border: 3px solid #777; color: #eee; }
+.sjakkvalg button[style] { background: var(--lag); border: 3px solid #111; }
+.sjakkvalg button .figur { width: 88%; height: 88%; }
 .ruter button:disabled { background: #bbb; border: 3px solid #aaa; opacity: .45; }
 #buzzer { width: min(calc(var(--vb) * 78), calc(var(--vh) * 48)); aspect-ratio: 1; border-radius: 50%; border: 10px solid #111; color: #fff; background: radial-gradient(circle at 36% 28%, #ff8a8a, #e2001a 45%, #8e0010); box-shadow: 0 14px 0 #5a000a, 0 14px 0 5px #111; touch-action: none; user-select: none; -webkit-user-select: none; }
 #buzzer .meme { font-size: calc(clamp(2.6rem, calc(var(--vb) * 15), 5rem) * var(--ms)); white-space: nowrap; pointer-events: none; }

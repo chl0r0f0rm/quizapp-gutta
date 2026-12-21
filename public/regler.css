@@ -1,0 +1,121 @@
+/* Spillereglene. Bygger på gm.css (toppen og kortene). Tegningene er laget av vanlig HTML og figurene. */
+body { height: auto; min-height: 100dvh; grid-template-rows: auto 1fr; }
+#meny { display: flex; flex-wrap: wrap; gap: .4rem; }
+#meny a { text-decoration: none; }
+#meny a[aria-current] { background: var(--gull); color: var(--blekk); }
+#regler { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 1.4rem; width: min(100%, 80rem); margin: 0 auto; }
+#regler .kort { max-height: none; overflow: visible; scroll-margin-top: 1rem; }
+@media (min-width: 801px) {
+  header { position: sticky; top: 0; z-index: 5; }
+  #regler .kort { scroll-margin-top: 6rem; }
+}
+
+.inn { margin: 0 0 1rem; font: 700 1.15rem/1.4 var(--komisk); color: var(--blekk); }
+.steg { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.1rem; counter-reset: steg; }
+.steg li { counter-increment: steg; display: grid; grid-template-rows: 12.5rem auto 1fr; gap: .55rem; padding: .8rem; background: #fff; border: 3px solid #111; box-shadow: 5px 5px 0 rgb(0 0 0 / .25); color: #111; }
+.steg li:nth-child(odd) { rotate: -.5deg; }
+.steg li:nth-child(even) { rotate: .5deg; }
+.steg h3 { margin: 0; display: flex; align-items: center; gap: .5rem; font: 900 1.2rem/1.1 var(--meme); text-transform: uppercase; color: var(--rod); }
+.steg h3::before { content: counter(steg); flex: none; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--blekk); color: #fff; font-size: 1rem; }
+.steg p { margin: 0; line-height: 1.45; }
+.poengsum { margin: 1.1rem 0 0; padding: .7rem .9rem; background: var(--blekk); color: #fff; font-weight: 700; line-height: 1.4; }
+
+.bilde { min-height: 0; overflow: hidden; display: grid; place-items: center; background: var(--krem); border: 2px dashed rgb(0 0 0 / .2); padding: .4rem; }
+.bilde .figur { display: block; }
+
+/* mobilen */
+.mobil { width: 8.2rem; height: 11.4rem; display: flex; flex-direction: column; gap: .35rem; padding: .7rem .45rem; background: #fff; border: 4px solid #111; border-radius: 1.1rem; box-shadow: 4px 4px 0 rgb(0 0 0 / .25); }
+.mobil .topp { margin: 0; text-align: center; font: 900 .8rem/1 var(--meme); text-transform: uppercase; color: var(--rod); }
+.valgene { flex: 1; display: grid; gap: .3rem; }
+.valgene span { min-width: 0; display: flex; align-items: center; gap: .3rem; padding: 0 .25rem; background: var(--krem); border: 2px solid #111; font: 700 .68rem/1 var(--brod); }
+.valgene .trykt { background: var(--gull); outline: 3px solid var(--rod); }
+.ball { flex: none; width: 1.3rem; height: 1.3rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid #111; color: #fff; font: 900 .7rem/1 var(--meme); font-style: normal; }
+.qr { width: 5rem; aspect-ratio: 1; margin: auto; display: grid; grid-template-columns: repeat(9, 1fr); border: 5px solid #fff; outline: 2px solid #111; }
+.qr .sort { background: #111; }
+
+/* storskjermen og gamemaster */
+.tv { width: 15rem; }
+.tv .skjerm { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; padding: .9rem .6rem .6rem; background: var(--blekk); border: 6px solid #111; border-radius: .4rem; color: #fff; text-align: center; }
+.tv .skjerm b { font: 700 1rem/1.2 var(--brod); }
+.tv .lapp { position: absolute; top: .3rem; left: .3rem; padding: .15rem .3rem; background: var(--gull); color: #111; font: 700 .55rem/1 var(--komisk); }
+.tv .klokke { position: absolute; right: .35rem; bottom: .35rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--rod); border: 2px solid #fff; font: 900 .85rem/1 var(--meme); }
+.tv .fot { width: 30%; height: .7rem; margin: 0 auto; background: #111; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+.gmbilde { display: grid; justify-items: center; gap: .7rem; }
+.gmbilde .knapp { pointer-events: none; }
+.tast { padding: .35rem 1.8rem; background: #fff; border: 2px solid #111; border-bottom-width: 5px; border-radius: .3rem; font: 700 .85rem/1 var(--brod); }
+.pm { display: flex; gap: .4rem; }
+.pm i { padding: .3rem .55rem; background: #eee; border: 2px solid #111; font-style: normal; font-weight: 700; }
+
+/* poeng og fart */
+.fart { position: relative; width: 14rem; height: 9.5rem; padding-bottom: 1.4rem; }
+.fart svg { width: 100%; height: 100%; overflow: visible; }
+.fart b { position: absolute; font: 900 1.3rem/1 var(--meme); }
+.fart .hoy { left: .6rem; top: 1.3rem; }
+.fart .lav { right: .5rem; top: 5.7rem; color: #fff; -webkit-text-stroke: 1px #111; paint-order: stroke fill; }
+.fart .akse { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; font: 700 .8rem/1 var(--komisk); }
+.sliderbilde { width: 14rem; display: grid; gap: .9rem; }
+.sliderbilde p { margin: 0; text-align: center; font: 700 .95rem/1.2 var(--brod); }
+.sliderbilde .bane { position: relative; height: 1rem; background: #fff; border: 3px solid #111; border-radius: 9rem; }
+.sliderbilde .sone { position: absolute; top: -.6rem; bottom: -.6rem; left: 37.5%; width: 40%; background: rgb(46 158 31 / .35); border-radius: .4rem; }
+.sliderbilde .fasit { position: absolute; top: -.8rem; bottom: -.8rem; left: 57.5%; width: 4px; margin-left: -2px; background: #1f7a12; }
+.sliderbilde .knott { position: absolute; top: 50%; left: 50%; width: 2rem; height: 2rem; margin: -1rem; background: var(--gull); border: 3px solid #111; border-radius: 50%; box-shadow: 0 3px 0 rgb(0 0 0 / .4); animation: gli 2.4s ease-in-out infinite alternate; }
+.sliderbilde .ender { display: flex; justify-content: space-between; font: 700 .8rem/1 var(--komisk); }
+.flammebilde { display: flex; align-items: center; gap: .8rem; }
+.flammebilde .flamme { position: relative; width: 7.5rem; height: 7.5rem; }
+.flammebilde .figur { width: 100%; height: 100%; }
+.flammebilde .flamme b { position: absolute; right: -.2rem; bottom: .2rem; min-width: 2rem; padding: .2rem .3rem; text-align: center; background: var(--gull); border: 3px solid #111; border-radius: 9rem; font: 900 1.1rem/1 var(--meme); }
+.bonus { rotate: -8deg; font: 900 2.4rem/1 var(--meme); color: #2e9e1f; -webkit-text-stroke: 2px #111; paint-order: stroke fill; }
+.pall { width: 14rem; display: flex; align-items: end; gap: .3rem; }
+.pall > div { flex: 1; display: grid; justify-items: center; }
+.pall .figur { width: 4.2rem; height: 4.2rem; }
+.pall b { width: 100%; height: calc(6rem * var(--h) / 100); padding-top: .3rem; text-align: center; background: var(--gull); border: 3px solid #111; font: 900 1.3rem/1 var(--meme); }
+
+/* Jeopardy */
+.jbrett { width: 14rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: #111; border: 3px solid #111; }
+.jbrett b { padding: .3rem .1rem; background: var(--f2); color: #fff; text-align: center; font: 700 .62rem/1 var(--brod); }
+.jbrett span { min-height: 1.3rem; padding: .25rem 0; background: var(--f2); color: var(--gull); text-align: center; font: 900 .8rem/1 var(--meme); }
+.jbrett .tom { background: color-mix(in srgb, var(--f2) 30%, #111); }
+.jbrett .valgt { background: var(--gull); color: #111; animation: regelpuls .6s ease-in-out infinite alternate; }
+.mobil .jbrett { width: 100%; margin: auto 0; border-width: 2px; gap: 2px; }
+.mobil .jbrett b { font-size: .42rem; padding: .2rem 0; }
+.mobil .jbrett span { min-height: 1.15rem; font-size: .55rem; }
+.buzz { width: 8.5rem; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 6px solid #111; color: #fff; background: radial-gradient(circle at 36% 28%, #ff8a8a, #e2001a 45%, #8e0010); box-shadow: 0 8px 0 #5a000a, 0 8px 0 4px #111; font: 900 1.6rem/1 var(--meme); text-transform: uppercase; animation: trykk 1.6s ease-in-out infinite; }
+.buzz.liten { width: 4.2rem; border-width: 4px; font-size: .8rem; box-shadow: 0 4px 0 #5a000a, 0 4px 0 3px #111; }
+.dombilde { display: flex; gap: 1.2rem; }
+.dombilde span { display: grid; justify-items: center; gap: .3rem; }
+.dombilde .figur { width: 5rem; height: 5rem; }
+.dombilde b { padding: .2rem .5rem; border: 3px solid #111; color: #fff; font: 900 1.5rem/1 var(--meme); }
+.dombilde .riktig b { background: #2e9e1f; }
+.dombilde .feil b { background: #c4001a; }
+.dombilde .feil .figur { filter: grayscale(.8); rotate: 8deg; }
+.skrivbilde { display: flex; align-items: center; gap: .6rem; }
+.skrivbilde .mobil { width: 6.8rem; justify-content: center; gap: .5rem; }
+.felt { padding: .35rem .3rem; background: #fff; border: 2px solid #111; font: .8rem/1 var(--brod); }
+.felt::after { content: '|'; animation: blink 1s steps(1) infinite; }
+.send { padding: .35rem; text-align: center; background: var(--rod); color: #fff; border: 2px solid #111; font: 900 .75rem/1 var(--meme); text-transform: uppercase; }
+.gmdom { display: grid; gap: .4rem; }
+.gmdom span { padding: .35rem .5rem; border: 2px solid #111; color: #fff; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.gmdom .ja { background: #2e9e1f; }
+.gmdom .nei { background: #c4001a; }
+
+/* Bondesjakk */
+.sjakkbilde { width: 10.5rem; aspect-ratio: 1; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--gull); border: 3px solid #111; }
+.sjakkbilde span { min-width: 0; display: grid; place-items: center; overflow: hidden; background: var(--f2); color: #fff; font: 700 .62rem/1 var(--brod); }
+.sjakkbilde .valgt { background: var(--gull); color: #111; outline: 3px solid var(--rod); outline-offset: -3px; animation: regelpuls .6s ease-in-out infinite alternate; }
+.sjakkbilde .eid { background: var(--lag); }
+.sjakkbilde .eid .figur { width: 86%; height: 86%; }
+.sjakkbilde .vinn { position: relative; z-index: 1; box-shadow: inset 0 0 0 3px #fff, 0 0 10px 3px #fff; animation: regelpuls .5s ease-in-out infinite alternate; }
+.turbilde, .stjelbilde { position: relative; }
+.turbilde .merke { position: absolute; z-index: 2; left: -1.5rem; top: -1.2rem; width: 3.6rem; height: 3.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--lag); border: 3px solid #111; }
+.turbilde .merke .figur { width: 86%; height: 86%; }
+.stjelbilde .buzz { position: absolute; z-index: 2; right: -1.6rem; top: -1.3rem; }
+.fulltbilde { display: flex; align-items: center; gap: .7rem; }
+.fulltbilde .sjakkbilde { width: 9.5rem; }
+.fulltbilde p { margin: 0; text-align: center; font: 900 1rem/1.6 var(--meme); }
+.fulltbilde p span { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; background: var(--lag); color: #fff; border: 2px solid #111; font-size: 1.2rem; }
+
+@keyframes regelpuls { to { filter: brightness(1.2); scale: 1.06; } }
+@keyframes trykk { 0%, 70%, 100% { translate: 0 0; } 80%, 88% { translate: 0 5px; box-shadow: 0 3px 0 #5a000a, 0 3px 0 4px #111; } }
+@keyframes gli { from { left: 22%; } to { left: 61%; } }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #regler * { animation: none !important; } }

@@ -53,5 +53,8 @@ export function verdtNaa(t) {
 export const trygg = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 // Viser nettleseren hvor de lange ordene i kategorinavnene kan deles når kolonnen er smal.
 export const delbar = (navn) => navn.replace(/\b(jule|allmenn|vinter)(tradisjoner|kunnskap|natur|idrett)\b/gi, '$1\u00AD$2');
+// Hvert lag får sin farge på Bondesjakk-brettet.
+const LAGFARGER = ['#e2001a', '#1565c0', '#2e9e1f', '#ef7d00', '#8e24aa', '#00897b', '#d81b60', '#5d4037', '#3949ab', '#7c9a12'];
+export const lagfarge = (nr) => LAGFARGER[(nr - 1) % LAGFARGER.length];
 export const BOKSTAV = ['A', 'B', 'C', 'D'];
 export const poeng = (n) => String(n).replace('-', '−');

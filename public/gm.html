@@ -12,10 +12,13 @@
 <header>
   <h1>Gamemaster</h1>
   <p>Her står fasiten. Ikke vis den til noen.</p>
-  <button id="aapnealle" class="knapp liten">Alle spørsmål</button>
-  <button id="aapneegne" class="knapp liten" hidden>Egne spørsmål</button>
-  <button id="aapnetv" class="knapp liten">Åpne storskjermen</button>
-  <button id="lyd" class="knapp liten" aria-pressed="false">Lyd på TV: av</button>
+  <nav id="verktoy" aria-label="Verktøy">
+    <button id="aapnealle" class="knapp liten">Alle spørsmål</button>
+    <button id="aapneregler" class="knapp liten">Spilleregler</button>
+    <button id="aapneegne" class="knapp liten" hidden>Egne spørsmål</button>
+    <button id="aapnetv" class="knapp liten">Åpne storskjermen</button>
+    <button id="lyd" class="knapp liten" aria-pressed="false">Lyd på TV: av</button>
+  </nav>
 </header>
 
 <main id="gm" hidden>
@@ -26,6 +29,7 @@
       <div id="spillform" role="group" aria-label="Spillform">
         <button type="button" data-form="klassisk" aria-pressed="true">Klassisk quiz</button>
         <button type="button" data-form="jeopardy" aria-pressed="false">Jeopardy</button>
+        <button type="button" data-form="bondesjakk" aria-pressed="false">Bondesjakk</button>
         <label id="svarform" hidden>Svar <select id="skriv"><option value="">Fire alternativer</option><option value="1">Lagene skriver, du dømmer</option></select></label>
       </div>
     </section>

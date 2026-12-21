@@ -2,7 +2,7 @@ import { FIGUR, FIGURNAVN, FLAMME, flamme } from '/figurer.js';
 import { tema, brukTema, tittel } from '/tema.js';
 import * as lyd from '/lyd.js';
 import { avstand, paaSkalaen, tallTekst } from '/poengregel.js';
-import { lytt, send, sett, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
+import { delbar, lagfarge, lytt, send, sett, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 
 const $ = (id) => document.getElementById(id);
 const NOKKEL = 'julequiz-for-gutta';
@@ -134,8 +134,41 @@ const rutevalg = () => `<div class="ruter">${t.jeopardy.brett.map((k, i) => `<se
 const buzzer = (aapen) => `<button id="buzzer" ${aapen ? '' : 'disabled'}><span class="meme">${aapen ? 'Buzz!' : 'Vent …'}</span></button>`;
 const skjema = () => `<form id="skriv" data-nr="${t.nr}"><label for="skrevet">Svaret deres</label><input id="skrevet" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" required><button class="knapp">Send svaret</button></form>`;
 
+// Bondesjakk: brettet med ni ruter. Bare laget som har tur, kan trykke.
+const sjakkvalg = (kan) => `<div class="sjakkvalg">${t.jeopardy.ruter.map((r, i) => (r.eier
+  ? `<button disabled style="--lag:${lagfarge(r.eier.nr)}" aria-label="${trygg(r.navn)}: tatt av ${trygg(r.eier.navn)}">${FIGUR[r.eier.figur]}</button>`
+  : `<button data-rute="${i}-0" ${kan ? '' : 'disabled'}>${trygg(delbar(r.navn))}</button>`)).join('')}</div>`;
+
+// Det som er annerledes i Bondesjakk. Resten (dommen og resultatet) er som i Jeopardy.
+function sjakkInnhold() {
+  const { meg, sporsmal: s, fase, jeopardy: j } = t;
+  const svar = `Riktig svar: ${trygg(s?.fasitTekst ?? '')}`;
+  switch (fase) {
+    case 'brett':
+      if (j.ferdig) return [j.linje ? 'Tre på rad!' : 'Brettet er fullt', 'Resultatet kommer straks', sjakkvalg(false)];
+      if (meg.velger) return ['Deres tur!', 'Velg rute. Dere svarer først', sjakkvalg(true)];
+      return [j.velger ? `${trygg(j.velger.navn)} velger` : 'Venter på neste rute', 'Svarer de feil, kan dere stjele ruta', sjakkvalg(false)];
+    case 'les': return ['Les på TV-en', meg.velger ? 'Dere svarer først' : `${trygg(j.velger?.navn ?? 'De andre')} svarer først`, meg.velger ? bilde(meg.figur) : buzzer(false)];
+    case 'buzz':
+      if (meg.brukt) return ['Feil svar', 'Nå får de andre prøve', bilde(tema.reaksjon.feil.at(-1))];
+      return ['Stjel ruta!', 'Riktig svar tar den', buzzer(buzzet !== t.nr)];
+    case 'prov':
+      if (meg.svarer) {
+        const topp = s.bommet.length ? 'Dere var først!' : 'Deres tur!';
+        return j.skriv ? [topp, 'Skriv svaret', skjema()] : [topp, 'Hva svarer dere?', valgknapper(false)];
+      }
+      return [`${trygg(s.svarer?.navn ?? '')} svarer`, meg.brukt ? 'Dere har brukt forsøket' : 'Svarer de feil, kan dere stjele ruta', meg.brukt ? bilde(s.svarer?.figur ?? meg.figur) : buzzer(false)];
+    case 'fasit':
+      if (meg.riktig) return [trygg(meg.mobil), j.linje ? 'Tre på rad! Dere vant' : 'Ruta er deres', bilde('gris')];
+      if (meg.brukt) return [trygg(meg.mobil), svar, bilde(tema.reaksjon.feil.at(-1))];
+      return [s.vinner ? `${trygg(s.vinner.navn)} tok ruta` : 'Ingen tok ruta', svar, bilde(s.vinner ? meg.figur : 'krekel')];
+    default: return null;
+  }
+}
+
 function jeopardyInnhold() {
   const { meg, sporsmal: s, fase, jeopardy: j } = t;
+  if (j.form === 'bondesjakk') { const x = sjakkInnhold(); if (x) return x; }
   const deres = `${poeng(meg.fikk)} poeng`;
   switch (fase) {
     case 'brett':

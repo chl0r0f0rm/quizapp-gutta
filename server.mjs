@@ -129,7 +129,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': lydtype(lyd), 'cache-control': HOSTET ? 'private, max-age=86400' : 'no-cache' });
       return res.end(innhold);
     }
-    const fil = { '/': 'deltaker.html', '/tv': 'tv.html', '/gm': 'gm.html', '/sporsmal': 'sporsmal.html' }[sti] ?? sti.slice(1);
+    const fil = { '/': 'deltaker.html', '/tv': 'tv.html', '/gm': 'gm.html', '/sporsmal': 'sporsmal.html', '/regler': 'regler.html' }[sti] ?? sti.slice(1);
     const full = path.join(ROT, 'public', path.normalize(decodeURIComponent(fil)));
     const type = TYPER[path.extname(full)];
     if (!full.startsWith(path.join(ROT, 'public') + path.sep) || !type) return json(res, 404, { feil: 'Finnes ikke.' });
