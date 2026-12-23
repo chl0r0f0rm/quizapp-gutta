@@ -50,17 +50,22 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .lyder button:disabled { background: #999; border: 4px solid #666; color: #333; text-decoration: line-through; }
 .stor { width: min(calc(var(--vb) * 70), calc(var(--vh) * 45)); height: min(calc(var(--vb) * 70), calc(var(--vh) * 45)); }
 
-.gjetting { width: 100%; max-width: 34rem; display: grid; gap: 1rem; align-content: center; background: var(--krem); border: 5px solid var(--gull); padding: 1rem; }
+.gjetting { width: 100%; max-width: 34rem; display: grid; gap: 1rem; align-content: center; background: var(--krem); border: 5px solid var(--gull); padding: 1rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #gjettet { text-align: center; font: 700 clamp(2rem, calc(var(--vb) * 11), 3.4rem)/1 var(--brod); font-variant-numeric: tabular-nums; }
-#skyver { padding: 1.6rem 1.8rem; margin: -.6rem 0; touch-action: none; cursor: pointer; }
+#skyver { padding: 1.7rem 1.4rem; margin: -.6rem 0; touch-action: none; cursor: pointer; }
 #skyver .bane { position: relative; height: 1.2rem; background: #fff; border: 3px solid #111; border-radius: 9rem; }
 #skyver i { position: absolute; inset: 0 auto 0 0; background: var(--rod); border-radius: 9rem; }
+#skyver s { position: absolute; top: 50%; left: 0; width: 0; height: 0; }
+#skyver s + s { left: 100%; }
 #skyver b { position: absolute; top: 50%; width: 3.4rem; height: 3.4rem; margin: -1.7rem; background: var(--gull); border: 4px solid #111; border-radius: 50%; box-shadow: 0 3px 0 rgb(0 0 0 / .4); }
+.drar #skyver b { background: var(--neon); }
 .gjetting .ender { display: flex; justify-content: space-between; font-weight: 700; }
-.finjuster { display: grid; grid-template-columns: 3.6rem 1fr 3.6rem; gap: .6rem; }
-.finjuster button { min-height: 3.6rem; font-size: 1.4rem; padding: .2rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.finjuster [data-hopp] { background: #fff; color: #111; border: 3px solid #111; font-size: 2rem; font-weight: 700; line-height: 1; }
-.gjetting.laast { opacity: .75; filter: grayscale(.7); }
+.finjuster { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; }
+body:not(.bred) .finjuster.lange { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+.finjuster button { min-height: 3.4rem; padding: .2rem; background: #fff; color: #111; border: 3px solid #111; font: 700 clamp(1rem, calc(var(--vb) * 4.6), 1.5rem)/1 var(--brod); touch-action: none; }
+.finjuster button:active { background: var(--neon); }
+.gjetting [data-lever] { min-height: 3.6rem; font-size: 1.5rem; padding: .2rem; touch-action: manipulation; }
+.gjetting [data-lever]:disabled { opacity: .6; filter: grayscale(.8); }
 .stor .figur { animation: vift .6s ease-in-out infinite alternate; }
 @keyframes vift { from { transform: rotate(-7deg); } to { transform: rotate(7deg) scale(1.05); } }
 
@@ -107,7 +112,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .bred .valg button:nth-child(4) { background: var(--f3); }
 .bred .gjetting { gap: .5rem; padding: .6rem 1rem; }
 .bred #gjettet { font-size: 2.2rem; }
-.bred .finjuster button { min-height: 3rem; }
+.bred :is(.finjuster button, .gjetting [data-lever]) { min-height: 2.8rem; }
 .bred .ruter { max-width: 70rem; gap: .3rem; }
 .bred .ruter section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); align-items: center; gap: .6rem; padding: .25rem .5rem; }
 .bred .ruter h2 { margin: 0; }

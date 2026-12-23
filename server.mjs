@@ -46,8 +46,8 @@ function adresser(vert) {
   return funn.sort((a, b) => a.vekt - b.vekt).map((f) => f.url);
 }
 
-// Sangene som ligger sammen med server.mjs, går etter hverandre på storskjermen. I team_sounds ligger egne laglyder.
-const LYDMAPPER = { musikk: ROT, team_sounds: path.join(ROT, 'team_sounds') };
+// Sangene i musikk går etter hverandre på storskjermen. I team_sounds ligger egne laglyder.
+const LYDMAPPER = { musikk: path.join(ROT, 'musikk'), team_sounds: path.join(ROT, 'team_sounds') };
 
 // Spørsmålene gamemaster legger til selv, ligger i en egen fil ved siden av.
 const EGNE = process.env.EGNE_SPORSMAL || path.join(ROT, 'egne-sporsmal.json');
@@ -134,7 +134,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'image/svg+xml', 'cache-control': 'max-age=3600' });
       return res.end(GENSER);
     }
-    if (sti === '/musikk.json') return json(res, 200, lydfiler(ROT));
+    if (sti === '/musikk.json') return json(res, 200, lydfiler(LYDMAPPER.musikk));
     const [, navn, onsket] = /^\/(musikk|team_sounds)\/(.+)$/.exec(sti) ?? [];
     if (navn) {
       const lyd = lydfiler(LYDMAPPER[navn]).find((f) => f === decodeURIComponent(onsket));

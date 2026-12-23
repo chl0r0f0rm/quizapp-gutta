@@ -148,10 +148,10 @@ Da når mobilene quizen over internett, og brannmuren på laptopen spiller ingen
 
 ## Endre innholdet
 
-- **Musikk:** legg lydfiler (wav, mp3, m4a, ogg, flac) i denne mappen. De spilles i alfabetisk rekkefølge og begynner forfra.
+- **Musikk:** legg lydfiler (wav, mp3, m4a, ogg, flac) i mappen `musikk`. De spilles i alfabetisk rekkefølge og begynner forfra.
 - **Spørsmål:** `sporsmal.json`. Hvert spørsmål har `riktig`, tre `feil` og en `fakta` som vises etterpå.
   `niva` er vanskelighetsgraden i Jeopardy. `kunValg` betyr at spørsmålet ikke gir mening uten alternativene.
-  Slider-spørsmål har et tall som `riktig`, og `min`, `maks` og `enhet` i stedet for `feil`.
+  Slider-spørsmål har et tall som `riktig`, og `min`, `maks` og `enhet` i stedet for `feil`. `steg` bestemmer hvor store hoppene er.
 - **Meme-tekster:** `lib/reaksjoner.mjs`
 - **Hvem i rommet og tegneord:** `lib/hvem.mjs` og `lib/tegneord.mjs`
 - **Design:** navn, figurer og tekster i `public/temaer.js`, farger og skrifter i `public/temaer.css`

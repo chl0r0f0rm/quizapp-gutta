@@ -84,14 +84,20 @@ const bilde = (f) => `<div class="stor">${FIGUR[f]}</div>`;
 const flammebilde = (slukket) => `<div class="stor${slukket ? ' slukket' : ''}">${FLAMME}</div>`;
 
 // ---------- slider: lagene gjetter et tall ----------
+// Den er lik før og etter at svarene åpner, så de som alt har fingeren på, ikke mister taket.
 let gjett = null; // { runde, v, rort }
-const skyver = (laast) => {
-  const { min, maks, enhet } = t.sporsmal.slider;
-  return `<div class="gjetting ${laast ? 'laast' : ''}" data-runde="${t.runde}"><output id="gjettet"></output>
-    <div id="skyver" role="slider" tabindex="${laast ? -1 : 0}" aria-label="{Deres|Din} gjetning" aria-valuemin="${min}" aria-valuemax="${maks}"><div class="bane"><i></i><b></b></div></div>
+const hoppene = ({ min, maks, steg }) => ((maks - min) / steg >= 40 ? [-10, -1, 1, 10] : [-1, 1]);
+const skyver = () => {
+  const s = t.sporsmal.slider;
+  const { min, maks, steg, enhet } = s;
+  const hopp = hoppene(s).map((n) => `<button data-hopp="${n}" aria-label="${trygg(tallTekst(avstand(n * steg, 0), enhet))} ${n < 0 ? 'mindre' : 'mer'}">${n < 0 ? '−' : '+'}${trygg(tallTekst(avstand(n * steg, 0)))}</button>`).join('');
+  return `<div class="gjetting" data-runde="${t.runde}"><output id="gjettet"></output>
+    <div id="skyver" role="slider" tabindex="0" aria-label="{Deres|Din} gjetning" aria-valuemin="${min}" aria-valuemax="${maks}"><div class="bane"><i></i><s></s><s></s><b></b></div></div>
     <div class="ender"><span>${trygg(tallTekst(min, enhet))}</span><span>${trygg(tallTekst(maks, enhet))}</span></div>
-    <div class="finjuster"><button data-hopp="-1" aria-label="Litt mindre" ${laast ? 'disabled' : ''}>−</button><button class="knapp" data-lever ${laast ? 'disabled' : ''}>Lever svaret</button><button data-hopp="1" aria-label="Litt mer" ${laast ? 'disabled' : ''}>+</button></div></div>`;
+    <div class="finjuster${10 * steg >= 1000 ? ' lange' : ''}">${hopp}</div>
+    <button class="knapp" data-lever disabled>Vent …</button></div>`;
 };
+const kanGjette = () => !!t?.sporsmal?.slider && ['les', 'svar'].includes(t.fase) && !!$('skyver');
 function visGjett() {
   const el = $('skyver');
   if (!el || !t.sporsmal?.slider) return;
@@ -102,28 +108,76 @@ function visGjett() {
   $('gjettet').textContent = tallTekst(gjett.v, s.enhet);
   el.setAttribute('aria-valuenow', gjett.v);
   el.setAttribute('aria-valuetext', tallTekst(gjett.v, s.enhet));
+  const lever = document.querySelector('[data-lever]');
+  lever.disabled = t.fase !== 'svar';
+  lever.textContent = lever.disabled ? 'Vent …' : 'Lever svaret';
 }
 function settGjett(v) {
-  if (t.fase !== 'svar') return;
+  if (!kanGjette()) return;
   gjett.v = paaSkalaen(t.sporsmal.slider, v);
   gjett.rort = true;
   visGjett();
 }
-function dra(e) {
-  const r = document.querySelector('#skyver .bane').getBoundingClientRect();
-  const s = t.sporsmal.slider;
-  const andel = document.body.classList.contains('snudd') ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
-  settGjett(s.min + andel * (s.maks - s.min));
-}
+
+// Hele ruta tar imot fingeren, ikke bare knotten. Et trykk på streken flytter knotten dit.
+// Tar man i knotten eller andre steder i ruta, følger den fingeren uten å hoppe først.
+const NAER = 44; // px fra knotten som regnes som å ta i den
+const SLIPP = { ms: 120, px: 10 }; // så lite ruller fingeren når den løftes, og det skal ikke flytte tallet
+let tak = null; // { id, el, x, y, dx, dy, fra, spor }
 $('flate').addEventListener('pointerdown', (e) => {
-  const el = e.target.closest('#skyver');
-  if (!el || t.fase !== 'svar') return;
-  el.setPointerCapture(e.pointerId);
-  dra(e);
+  const rute = e.target.closest('.gjetting');
+  if (!rute || (tak && !e.isPrimary) || e.button > 0 || e.target.closest('button') || !kanGjette()) return;
+  e.preventDefault(); // ellers kan mobilen begynne å merke tekst
+  const midt = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  // Endene måles på skjermen, så det stemmer også når skjermen er snudd eller et spøkelse har vært på besøk.
+  const [[ax, ay], [bx, by]] = [...rute.querySelectorAll('.bane s')].map(midt);
+  const [kx, ky] = midt(rute.querySelector('.bane b'));
+  const { min, maks } = t.sporsmal.slider;
+  const lengde = (bx - ax) ** 2 + (by - ay) ** 2;
+  if (!lengde) return;
+  tak = { id: e.pointerId, runde: t.runde, x: e.clientX, y: e.clientY, dx: (bx - ax) / lengde * (maks - min), dy: (by - ay) / lengde * (maks - min), fra: gjett.v, spor: [] };
+  if (e.target.closest('#skyver') && Math.hypot(e.clientX - kx, e.clientY - ky) > NAER) {
+    tak.fra = Math.min(maks, Math.max(min, min + (e.clientX - ax) * tak.dx + (e.clientY - ay) * tak.dy));
+    settGjett(tak.fra);
+  }
+  tak.spor.push({ tid: e.timeStamp, x: e.clientX, y: e.clientY, v: gjett.v });
+  try { rute.setPointerCapture(e.pointerId); } catch { /* fingeren er alt borte */ }
+  rute.classList.add('drar');
 });
-$('flate').addEventListener('pointermove', (e) => { if (e.target.closest('#skyver')?.hasPointerCapture(e.pointerId)) dra(e); });
+$('flate').addEventListener('pointermove', (e) => {
+  if (e.pointerId !== tak?.id) return;
+  if (tak.runde !== t.runde) return slipp();
+  settGjett(tak.fra + (e.clientX - tak.x) * tak.dx + (e.clientY - tak.y) * tak.dy);
+  tak.spor.push({ tid: e.timeStamp, x: e.clientX, y: e.clientY, v: gjett.v });
+  if (tak.spor.length > 60) tak.spor.shift();
+});
+function slipp(e) {
+  if (e && e.pointerId !== tak?.id) return;
+  if (e?.type === 'pointerup' && tak.runde === t.runde) {
+    // Tallet som sto der rett før fingeren ble løftet, er det spilleren så.
+    const for_ = tak.spor.findLast((p) => e.timeStamp - p.tid >= SLIPP.ms);
+    if (for_ && Math.hypot(e.clientX - for_.x, e.clientY - for_.y) <= SLIPP.px) settGjett(for_.v);
+  }
+  tak = null;
+  document.querySelector('.gjetting.drar')?.classList.remove('drar');
+}
+for (const h of ['pointerup', 'pointercancel', 'lostpointercapture']) $('flate').addEventListener(h, slipp);
+
+// Pluss og minus: ett hakk med en gang, og videre så lenge knappen holdes inne.
+let holder = 0;
+const hoppMed = (knapp) => settGjett(gjett.v + Number(knapp.dataset.hopp) * t.sporsmal.slider.steg);
+const slippKnapp = () => { clearTimeout(holder); holder = 0; };
+$('flate').addEventListener('pointerdown', (e) => {
+  const knapp = e.target.closest('[data-hopp]');
+  if (!knapp || e.button > 0 || !kanGjette()) return;
+  slippKnapp();
+  hoppMed(knapp);
+  const igjen = () => { if (!knapp.isConnected || !kanGjette()) return slippKnapp(); hoppMed(knapp); holder = setTimeout(igjen, 90); };
+  holder = setTimeout(igjen, 450);
+});
+for (const h of ['pointerup', 'pointercancel', 'blur']) addEventListener(h, slippKnapp);
 $('flate').addEventListener('keydown', (e) => {
-  const retning = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+  const retning = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[e.key];
   if (!retning || !e.target.closest('#skyver')) return;
   e.preventDefault();
   settGjett(gjett.v + retning * t.sporsmal.slider.steg);
@@ -225,10 +279,10 @@ function vanligInnhold() {
   switch (fase) {
     case 'lobby': return ['Velg {laglyd|lyden din}', 'Den spilles på TV-en når {dere|du} svarer', `<div class="lyder">${Array.from({ length: t.antallLyder }, (_, i) => `<button data-lyd="${i}">Lyd ${i + 1}</button>`).join('')}</div>`];
     case 'kategori': return [trygg(t.kategori.navn), `Kategori ${t.kategori.nr} av ${t.kategori.antall}`, bilde(meg.figur)];
-    case 'les': return ['Les på TV-en', 'Knappene åpner straks', s.slider ? skyver(true) : valgknapper(true)];
+    case 'les': return ['Les på TV-en', s.slider ? 'Finn tallet. Svarene åpner straks' : 'Knappene åpner straks', s.slider ? skyver() : valgknapper(true)];
     case 'svar': {
       const valg = meg.valg ?? (sendt?.runde === t.runde ? sendt.valg : null);
-      if (valg === null && s.slider) return ['Dra i slideren', 'Nærmest og raskest gir mest', skyver(false)];
+      if (valg === null && s.slider) return ['Dra i slideren', 'Nærmest og raskest gir mest', skyver()];
       if (valg === null) return ['Hva svarer {dere|du}?', t.modus ? 'Feil svar koster et liv' : 'Raskt svar gir flere poeng', valgknapper(false)];
       const forst = r?.type === 'forst' && r.lag === meg.nr;
       return [forst ? trygg(r.mobil) : 'Levert!', s.slider ? `{Dere|Du} gjettet ${trygg(tallTekst(valg, s.slider.enhet))}` : `{Dere|Du} svarte ${BOKSTAV[valg]}: ${trygg(s.alternativer[valg])}`, bilde(meg.figur)];
@@ -308,7 +362,7 @@ $('flate').addEventListener('click', (e) => {
     return;
   }
   const hopp = e.target.closest('[data-hopp]');
-  if (hopp) return settGjett(gjett.v + Number(hopp.dataset.hopp) * t.sporsmal.slider.steg);
+  if (hopp) { if (!e.detail) hoppMed(hopp); return; } // fingeren er alt tatt hånd om, dette er for tastatur og skjermleser
   if (e.target.closest('[data-lever]')) return lever(gjett.v);
   if (modus.vedTrykk(e)) return;
   const rute = e.target.closest('[data-rute]');

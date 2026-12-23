@@ -29,7 +29,7 @@ function kopierLyder(fra, navn) {
   writeFileSync(path.join(DIST, `${navn}.json`), JSON.stringify(filer));
   return filer.length;
 }
-const sanger = kopierLyder(ROT, 'musikk');
+const sanger = kopierLyder(path.join(ROT, 'musikk'), 'musikk');
 const laglyder = kopierLyder(path.join(ROT, 'team_sounds'), 'team_sounds');
 // Sangene er store, så TV-en skal slippe å laste dem på nytt for hver runde i ringen.
 writeFileSync(path.join(DIST, '_headers'), ['musikk', 'team_sounds'].map((n) => `/${n}/*\n  Cache-Control: private, max-age=86400\n`).join(''));

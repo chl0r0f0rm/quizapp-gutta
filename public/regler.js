@@ -96,7 +96,7 @@ const FORMER = [
       ['tv', 'Les spørsmålet', 'Spørsmålet kommer på TV-en. Svarknappene åpner etter noen sekunder.'],
       ['svar', 'Svar på mobilen', 'Trykk på ett av de fire svarene. {Dere|Du} får ett forsøk, og det kan ikke angres.'],
       ['fart', 'Raskt er best', 'Riktig svar gir 150 poeng med en gang og synker til 50 når tida er ute. Feil svar gir 0.'],
-      ['slider', 'Gjett tallet', 'Noen spørsmål har et tall som svar. Dra knappen dit {dere|du} tror. Nærmest får mest, og mer enn en femdel av skalaen unna gir 0.'],
+      ['slider', 'Gjett tallet', 'Noen spørsmål har et tall som svar. Dra knappen dit {dere|du} tror, og finjuster med pluss og minus. Nærmest får mest, og mer enn en femdel av skalaen unna gir 0.'],
       ['flamme', 'Streak', 'Etter tre riktige på rad tennes flammen. Fra det fjerde gir hvert riktige svar 25 ekstra, helt til {dere|du} bommer.'],
       ['pall', 'Vinneren', 'Poengene vises når fasiten kommer. Flest poeng etter siste spørsmål vinner.'],
     ],
