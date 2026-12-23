@@ -80,12 +80,6 @@ En vanlig quiz der feil svar koster et liv. Dere må være minst to spillere. Ve
 - Spillere uten liv blir spøkelser. De kan plage én spiller per spørsmål, og da blir den mobilen vanskelig å lese i noen sekunder.
 - Du kan gi og ta liv med **+1** og **−1** ved navnet.
 
-## Bløffen
-
-Spillerne ser et spørsmål og skriver hver sitt falske svar. TV-en blander løgnene med det riktige, og alle velger det de tror på.
-Det gir 100 poeng å finne sannheten og 50 for hver spiller man lurer. Krever tre spillere, og er best med fire eller flere.
-Du ser hvem som har skrevet hva hele tida, så ikke vis skjermen din.
-
 ## Hvem i rommet?
 
 TV-en spør for eksempel hvem som ville overlevd kortest på en øde øy, og alle stemmer på en av spillerne.
@@ -104,6 +98,8 @@ Raske gjett gir mest, fra 150 ned til 50 poeng. Tegneren får 50 for hver som kl
 ## Spilleregler
 
 Trykk **Spilleregler** hos gamemaster, eller åpne `/regler`. Siden forklarer alle spillformene med tegninger. Den viser ingen fasit, så den kan vises på TV-en eller sendes til spillerne.
+
+Bløffen er tatt ut av valgene og reglene, men koden ligger der. Vil du ha den tilbake, fjerner du kommentartegnene rundt Bløffen i `public/gm.html` og `public/regler.html`, og `skjult: true` i `public/regler.js`.
 
 ## Se gjennom spørsmålene
 

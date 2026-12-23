@@ -139,7 +139,7 @@ const FORMER = [
     ],
   },
   {
-    id: 'bloff', navn: 'Bløffen',
+    id: 'bloff', navn: 'Bløffen', skjult: true, // tatt ut av valgene inntil videre
     inn: 'Skriv et falskt svar som høres sant ut, og finn det riktige blant løgnene. Dere må være minst tre {lag|spillere}, og det er best med fire eller flere.',
     steg: [
       ['tv', 'Les spørsmålet', 'Spørsmålet kommer på TV-en, uten alternativer.'],
@@ -172,7 +172,7 @@ const FORMER = [
   },
 ];
 
-sett($('regler'), FORMER.map((f) => `<section id="${f.id}" class="kort" aria-labelledby="${f.id}-tittel">
+sett($('regler'), FORMER.filter((f) => !f.skjult).map((f) => `<section id="${f.id}" class="kort" aria-labelledby="${f.id}-tittel">
   <h2 id="${f.id}-tittel">${f.navn}</h2>
   <p class="inn">${f.inn}</p>
   <ol class="steg">${f.steg.map(([bilde, tittel, tekst]) => `<li><div class="bilde" aria-hidden="true">${BILDE[bilde]()}</div><h3>${tittel}</h3><p>${tekst}</p></li>`).join('')}</ol>
