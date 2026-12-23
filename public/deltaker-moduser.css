@@ -1,0 +1,57 @@
+/* Mobilen i Siste lag står, Bløffen, Hvem i rommet og Tegn og gjett. */
+.hjerter { display: inline-flex; align-items: center; gap: .12em; font-size: 1.35rem; color: var(--gull); }
+.hjerte { width: 1.1em; height: 1em; }
+.hjerte path { fill: #ff2440; stroke: #fff; stroke-width: 1.5; }
+.hjerte.brukt path { fill: none; stroke: #999; }
+
+#skriv .gjelder { margin: 0; font: 700 1.15rem/1.3 var(--brod); }
+#skrivsvar { margin: 0; min-height: 1.3em; font-weight: 700; }
+.valgliste button:disabled small { color: #333; }
+#skrivsvar.bom { color: #b00015; }
+#skrivsvar.naer { color: #7a4a00; background: var(--gull); padding: .2rem .5rem; }
+#skrivsvar:empty { display: none; }
+
+/* Svarene i Bløffen, og ordene i Tegn og gjett */
+.valgliste { width: 100%; max-height: 100%; max-width: 34rem; overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: safe center; gap: .5rem; }
+.valgliste button, .lagvalg button { color: #111; background: var(--krem); border: 4px outset var(--gull); font: 700 1.2rem/1.2 var(--brod); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.valgliste button { min-height: 3.3rem; padding: .4rem .8rem; text-align: left; overflow-wrap: anywhere; }
+.valgliste small { display: block; font: 700 .85rem/1.2 var(--komisk); color: #6b3b3b; }
+.lagvalg { width: 100%; height: 100%; max-width: 34rem; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); grid-auto-rows: minmax(5.4rem, auto); align-content: safe center; gap: .5rem; padding: .2rem; }
+.lagvalg button { min-width: 0; display: flex; align-items: center; gap: .5rem; padding: .3rem .5rem; text-align: left; font-size: .97rem; }
+.lagvalg .figur { flex: none; width: 3rem; height: 3rem; }
+.lagvalg span { flex: 1; min-width: 0; hyphens: auto; overflow-wrap: break-word; }
+:is(.valgliste, .lagvalg) button:is(:active, .trykket) { border-style: inset; background: var(--neon); }
+:is(.valgliste, .lagvalg) button:disabled { background: #aaa; border: 4px solid #777; color: #333; }
+
+/* Spøkelsene i Siste lag står */
+#flate { transition: transform .3s; }
+#flate.spok-taake > * { filter: blur(7px); }
+#flate.spok-oppned > * { transform: rotate(180deg); }
+#flate.spok-skjelv > * { animation: spokskjelv .28s linear infinite; }
+#flate.spok-mygg > * { transform: scale(.34); }
+@keyframes spokskjelv { 0%, 100% { transform: translate(-7%, 4%) rotate(-5deg); } 25% { transform: translate(6%, -6%) rotate(4deg); } 50% { transform: translate(-5%, -5%) rotate(6deg); } 75% { transform: translate(7%, 6%) rotate(-4deg); } }
+
+/* Teksten kommer farende inn, og skal ikke stoppe den første streken. */
+#beskjed { pointer-events: none; }
+
+/* Tegnebrettet: arket er alltid firkantet, som på TV-en. */
+.tegnebrett { width: 100%; height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .5rem; }
+.arket { min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
+.arket canvas { display: block; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); background: #fff; outline: 4px solid #7a4a22; outline-offset: -1px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.redskap { display: grid; gap: .4rem; }
+.farger { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .3rem; }
+.tykkelser { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) repeat(2, minmax(0, 1.5fr)); gap: .3rem; }
+.redskap button { min-width: 0; min-height: 2.8rem; padding: 0; display: grid; place-items: center; color: #111; background: #fff; border: 3px solid #111; font: 700 .95rem/1 var(--brod); touch-action: manipulation; }
+.redskap [data-farge] { background: var(--farge); font-size: .8rem; }
+.redskap [data-tykkelse] i { width: var(--t); height: var(--t); border-radius: 50%; background: #111; }
+.redskap [aria-pressed=true] { outline: 4px solid #00a3ff; outline-offset: -1px; z-index: 1; transform: scale(1.06); }
+
+.bred :is(.valgliste, .lagvalg) { max-width: 70rem; }
+.bred .valgliste { grid-template-columns: 1fr 1fr; }
+.bred .tegnebrett { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 11.5rem; }
+.bred .redskap { align-content: center; }
+.bred .farger { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bred .tykkelser { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.bred .tykkelser button { grid-column: span 2; }
+.bred .tykkelser button:nth-child(n+4) { grid-column: span 3; }
+.bred #skriv { gap: .4rem; padding: .6rem 1rem; }

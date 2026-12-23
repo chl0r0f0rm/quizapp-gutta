@@ -24,18 +24,23 @@
 <main id="gm" hidden>
   <div id="venstre">
     <section id="utseende" class="kort" aria-label="Navn og design">
-      <label class="navnefelt"><span>Navn på quizen</span><input id="quiznavn" maxlength="30" autocomplete="off" enterkeyhint="done"></label>
+      <div class="navnefelt"><label for="quiznavn">Navn på quizen</label><input id="quiznavn" maxlength="30" autocomplete="off" enterkeyhint="done"><label for="ordvalg">Deltakerne er</label><select id="ordvalg"><option value="spiller">Spillere</option><option value="lag">Lag</option></select></div>
       <div id="temaer" role="group" aria-label="Design"></div>
       <div id="spillform" role="group" aria-label="Spillform">
         <button type="button" data-form="klassisk" aria-pressed="true">Klassisk quiz</button>
         <button type="button" data-form="jeopardy" aria-pressed="false">Jeopardy</button>
         <button type="button" data-form="bondesjakk" aria-pressed="false">Bondesjakk</button>
-        <label id="svarform" hidden>Svar <select id="skriv"><option value="">Fire alternativer</option><option value="1">Lagene skriver, du dømmer</option></select></label>
+        <button type="button" data-form="overlev" aria-pressed="false" data-tekst="Siste {lag|spiller} står">Siste spiller står</button>
+        <button type="button" data-form="bloff" aria-pressed="false">Bløffen</button>
+        <button type="button" data-form="hvem" aria-pressed="false">Hvem i rommet?</button>
+        <button type="button" data-form="tegn" aria-pressed="false">Tegn og gjett</button>
+        <label id="svarform" hidden>Svar <select id="skriv"><option value="">Fire alternativer</option><option value="1" data-tekst="{Lagene|Spillerne} skriver, du dømmer">Spillerne skriver, du dømmer</option></select></label>
       </div>
+      <div id="tider" role="group" aria-label="Nedtellinger i sekunder"></div>
     </section>
     <section id="naa" class="kort" aria-label="Akkurat nå"></section>
   </div>
-  <section id="folk" class="kort" aria-label="Lag"></section>
+  <section id="folk" class="kort" aria-label="Deltakere"></section>
 </main>
 
 <form id="kode" class="kort" hidden>
@@ -47,14 +52,20 @@
 
 <footer id="bunn" hidden>
   <button id="avbryt" class="knapp liten" hidden>Avslutt quizen</button>
+  <button id="aapnepaanytt" class="knapp liten" hidden>Spill på nytt</button>
   <span id="melding" role="status"></span>
   <span id="valgene">
-    <label id="antallvalg">Spørsmål <select id="antall"></select></label>
+    <label id="antallvalg"><span id="antallnavn">Spørsmål</span> <select id="antall"></select></label>
     <label>Kategorier <select id="kategorier"></select></label>
     <label>Vanlig quiz <select id="vanlige"></select></label>
   </span>
   <button id="videre" class="knapp">Start</button>
 </footer>
+<dialog id="paanytt" class="kort" aria-labelledby="paanyttittel">
+  <div class="dialoghode"><h2 id="paanyttittel">Spill på nytt</h2><button type="button" id="lukkpaanytt" class="knapp liten">Lukk</button></div>
+  <p>Gikk noe galt? Poeng og liv settes tilbake til slik de var før spørsmålet, og alle får et nytt spørsmål i stedet. Poeng du har gitt eller tatt etterpå, forsvinner også.</p>
+  <div id="paanyttvalg"></div>
+</dialog>
 <dialog id="egne" class="kort" aria-labelledby="egnetittel">
   <div class="dialoghode"><h2 id="egnetittel">Egne spørsmål</h2><button type="button" id="lukkegne" class="knapp liten">Lukk</button></div>
   <div class="egnedeler">

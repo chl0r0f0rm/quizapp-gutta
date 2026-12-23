@@ -52,6 +52,15 @@ const LYDMAPPER = { musikk: ROT, team_sounds: path.join(ROT, 'team_sounds') };
 // Spørsmålene gamemaster legger til selv, ligger i en egen fil ved siden av.
 const EGNE = process.env.EGNE_SPORSMAL || path.join(ROT, 'egne-sporsmal.json');
 let skriver = Promise.resolve(); // én endring om gangen
+// Windows nekter av og til et øyeblikk, når noe annet holder i fila. Da prøver vi igjen.
+async function byttUt(fra, til) {
+  for (let i = 1; ; i++) {
+    try { return await rename(fra, til); } catch (e) {
+      if (i === 10 || !['EPERM', 'EACCES', 'EBUSY'].includes(e.code)) throw e;
+      await new Promise((r) => setTimeout(r, i * 20));
+    }
+  }
+}
 const lager = {
   async les() {
     try { return JSON.parse(await readFile(EGNE, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
@@ -59,7 +68,7 @@ const lager = {
   endre(f) {
     const ferdig = skriver.then(async () => {
       await writeFile(`${EGNE}.ny`, JSON.stringify(f(await this.les()), null, 2));
-      await rename(`${EGNE}.ny`, EGNE); // slik at et strømbrudd ikke etterlater en halv fil
+      await byttUt(`${EGNE}.ny`, EGNE); // slik at et strømbrudd ikke etterlater en halv fil
     });
     skriver = ferdig.catch(() => {});
     return ferdig;
@@ -106,13 +115,18 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method !== 'GET') return json(res, 405, { feil: 'Nei asså.' });
 
-    if (sti === '/api/strom') {
+    if (sti === '/api/strom' || sti === '/api/tilstand') {
       const id = url.searchParams.get('id') || undefined;
       const gm = url.searchParams.get('rolle') === 'gm';
       if (gm && !erVert(req, url.searchParams.get('kode'))) return json(res, 403, { feil: 'Feil vertskode.' });
+      const skjerm = { id, gm, vert: req.headers.host, side: url.searchParams.get('side') };
+      if (sti === '/api/tilstand') return json(res, 200, quiz.tilstand(skjerm));
       res.writeHead(200, { ...STROMHODER, connection: 'keep-alive' });
       req.socket.setNoDelay(true);
-      res.on('close', quiz.koble({ skriv: (s) => res.write(s), id, gm, vert: req.headers.host }));
+      req.socket.setKeepAlive(true, 10000); // så vi merker det når en mobil er borte
+      // Hoper det seg opp, er skjermen borte selv om nettet ikke har sagt fra.
+      const skriv = (s) => { if (res.writableLength > 1e6) res.destroy(); else res.write(s); };
+      res.on('close', quiz.koble({ ...skjerm, skriv }));
       return;
     }
     if (sti === '/api/info') return json(res, 200, await quiz.info(erVert(req), req.headers.host));

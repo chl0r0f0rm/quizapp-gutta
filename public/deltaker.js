@@ -2,6 +2,9 @@ import { FIGUR, FIGURNAVN, FLAMME, flamme } from '/figurer.js';
 import { tema, brukTema, tittel } from '/tema.js';
 import * as lyd from '/lyd.js';
 import { avstand, paaSkalaen, tallTekst } from '/poengregel.js';
+import { hjerter } from '/moduser.js';
+import { ord } from '/ord.js';
+import * as modus from '/deltaker-moduser.js';
 import { delbar, lagfarge, lytt, send, sett, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,7 +16,7 @@ const husk = (v) => { id = v; try { v ? localStorage.setItem(NOKKEL, v) : localS
 
 let t = null;
 let stopp = null;
-let sendt = null; // { nr, valg }: vises med en gang, før serveren har svart
+let sendt = null; // { runde, valg }: vises med en gang, før serveren har svart
 let visteReaksjon = 0;
 
 const start = Math.floor(Math.random() * 6);
@@ -52,12 +55,14 @@ function koble() {
     vedTilstand: (ny) => {
       if (!ny.meg) return visInngang(); // fjernet av verten, eller serveren er startet på nytt
       t = ny;
+      modus.oppdater(t, id, tegn);
       brukTema(t.quiz);
       $('inngang').hidden = true;
       $('spill').hidden = false;
       tegn();
     },
     vedBrudd: (b) => { $('brudd').hidden = !b; },
+    vedStrek: modus.vedStrek,
   });
 }
 
@@ -79,11 +84,11 @@ const bilde = (f) => `<div class="stor">${FIGUR[f]}</div>`;
 const flammebilde = (slukket) => `<div class="stor${slukket ? ' slukket' : ''}">${FLAMME}</div>`;
 
 // ---------- slider: lagene gjetter et tall ----------
-let gjett = null; // { nr, v, rort }
+let gjett = null; // { runde, v, rort }
 const skyver = (laast) => {
   const { min, maks, enhet } = t.sporsmal.slider;
-  return `<div class="gjetting ${laast ? 'laast' : ''}" data-nr="${t.nr}"><output id="gjettet"></output>
-    <div id="skyver" role="slider" tabindex="${laast ? -1 : 0}" aria-label="Deres gjetning" aria-valuemin="${min}" aria-valuemax="${maks}"><div class="bane"><i></i><b></b></div></div>
+  return `<div class="gjetting ${laast ? 'laast' : ''}" data-runde="${t.runde}"><output id="gjettet"></output>
+    <div id="skyver" role="slider" tabindex="${laast ? -1 : 0}" aria-label="{Deres|Din} gjetning" aria-valuemin="${min}" aria-valuemax="${maks}"><div class="bane"><i></i><b></b></div></div>
     <div class="ender"><span>${trygg(tallTekst(min, enhet))}</span><span>${trygg(tallTekst(maks, enhet))}</span></div>
     <div class="finjuster"><button data-hopp="-1" aria-label="Litt mindre" ${laast ? 'disabled' : ''}>−</button><button class="knapp" data-lever ${laast ? 'disabled' : ''}>Lever svaret</button><button data-hopp="1" aria-label="Litt mer" ${laast ? 'disabled' : ''}>+</button></div></div>`;
 };
@@ -91,7 +96,7 @@ function visGjett() {
   const el = $('skyver');
   if (!el || !t.sporsmal?.slider) return;
   const s = t.sporsmal.slider;
-  if (gjett?.nr !== t.nr) gjett = { nr: t.nr, v: paaSkalaen(s, (s.min + s.maks) / 2), rort: false };
+  if (gjett?.runde !== t.runde) gjett = { runde: t.runde, v: paaSkalaen(s, (s.min + s.maks) / 2), rort: false };
   const andel = `${((gjett.v - s.min) / (s.maks - s.min)) * 100}%`;
   el.querySelector('i').style.width = el.querySelector('b').style.left = andel;
   $('gjettet').textContent = tallTekst(gjett.v, s.enhet);
@@ -125,14 +130,14 @@ $('flate').addEventListener('keydown', (e) => {
 });
 // Går tida ut mens noen fortsatt drar, leveres tallet de står på.
 setInterval(() => {
-  if (t?.fase === 'svar' && t.sporsmal.slider && gjett?.nr === t.nr && gjett.rort && t.frist - performance.now() < 700) lever(gjett.v);
+  if (t?.fase === 'svar' && t.sporsmal.slider && gjett?.runde === t.runde && gjett.rort && t.frist - performance.now() < 700) lever(gjett.v);
 }, 150);
 
 // ---------- Jeopardy: velg rute, trykk på buzzeren, svar ----------
 let buzzet = null; // spørsmålet vi nettopp trykket på, før serveren har svart
 const rutevalg = () => `<div class="ruter">${t.jeopardy.brett.map((k, i) => `<section><h2>${trygg(k.navn)}</h2><div>${k.ruter.map((v, r) => `<button data-rute="${i}-${r}" ${v ? '' : 'disabled'} aria-label="${trygg(k.navn)} for ${(r + 1) * 100}">${v ?? ''}</button>`).join('')}</div></section>`).join('')}</div>`;
 const buzzer = (aapen) => `<button id="buzzer" ${aapen ? '' : 'disabled'}><span class="meme">${aapen ? 'Buzz!' : 'Vent …'}</span></button>`;
-const skjema = () => `<form id="skriv" data-nr="${t.nr}"><label for="skrevet">Svaret deres</label><input id="skrevet" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" required><button class="knapp">Send svaret</button></form>`;
+const skjema = () => `<form id="skriv" data-runde="${t.runde}"><label for="skrevet">Svaret {deres|ditt}</label><input id="skrevet" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" required><button class="knapp">Send svaret</button></form>`;
 
 // Bondesjakk: brettet med ni ruter. Bare laget som har tur, kan trykke.
 const sjakkvalg = (kan) => `<div class="sjakkvalg">${t.jeopardy.ruter.map((r, i) => (r.eier
@@ -146,20 +151,20 @@ function sjakkInnhold() {
   switch (fase) {
     case 'brett':
       if (j.ferdig) return [j.linje ? 'Tre på rad!' : 'Brettet er fullt', 'Resultatet kommer straks', sjakkvalg(false)];
-      if (meg.velger) return ['Deres tur!', 'Velg rute. Dere svarer først', sjakkvalg(true)];
-      return [j.velger ? `${trygg(j.velger.navn)} velger` : 'Venter på neste rute', 'Svarer de feil, kan dere stjele ruta', sjakkvalg(false)];
-    case 'les': return ['Les på TV-en', meg.velger ? 'Dere svarer først' : `${trygg(j.velger?.navn ?? 'De andre')} svarer først`, meg.velger ? bilde(meg.figur) : buzzer(false)];
+      if (meg.velger) return ['{Deres|Din} tur!', 'Velg rute. {Dere|Du} svarer først', sjakkvalg(true)];
+      return [j.velger ? `${trygg(j.velger.navn)} velger` : 'Venter på neste rute', 'Er svaret feil, kan {dere|du} stjele ruta', sjakkvalg(false)];
+    case 'les': return ['Les på TV-en', meg.velger ? '{Dere|Du} svarer først' : `${trygg(j.velger?.navn ?? 'De andre')} svarer først`, meg.velger ? bilde(meg.figur) : buzzer(false)];
     case 'buzz':
       if (meg.brukt) return ['Feil svar', 'Nå får de andre prøve', bilde(tema.reaksjon.feil.at(-1))];
-      return ['Stjel ruta!', 'Riktig svar tar den', buzzer(buzzet !== t.nr)];
+      return ['Stjel ruta!', 'Riktig svar tar den', buzzer(buzzet !== t.runde)];
     case 'prov':
       if (meg.svarer) {
-        const topp = s.bommet.length ? 'Dere var først!' : 'Deres tur!';
-        return j.skriv ? [topp, 'Skriv svaret', skjema()] : [topp, 'Hva svarer dere?', valgknapper(false)];
+        const topp = s.bommet.length ? '{Dere|Du} var først!' : '{Deres|Din} tur!';
+        return j.skriv ? [topp, 'Skriv svaret', skjema()] : [topp, 'Hva svarer {dere|du}?', valgknapper(false)];
       }
-      return [`${trygg(s.svarer?.navn ?? '')} svarer`, meg.brukt ? 'Dere har brukt forsøket' : 'Svarer de feil, kan dere stjele ruta', meg.brukt ? bilde(s.svarer?.figur ?? meg.figur) : buzzer(false)];
+      return [`${trygg(s.svarer?.navn ?? '')} svarer`, meg.brukt ? '{Dere|Du} har brukt forsøket' : 'Er svaret feil, kan {dere|du} stjele ruta', meg.brukt ? bilde(s.svarer?.figur ?? meg.figur) : buzzer(false)];
     case 'fasit':
-      if (meg.riktig) return [trygg(meg.mobil), j.linje ? 'Tre på rad! Dere vant' : 'Ruta er deres', bilde('gris')];
+      if (meg.riktig) return [trygg(meg.mobil), j.linje ? 'Tre på rad! {Dere|Du} vant' : 'Ruta er {deres|din}', bilde('gris')];
       if (meg.brukt) return [trygg(meg.mobil), svar, bilde(tema.reaksjon.feil.at(-1))];
       return [s.vinner ? `${trygg(s.vinner.navn)} tok ruta` : 'Ingen tok ruta', svar, bilde(s.vinner ? meg.figur : 'krekel')];
     default: return null;
@@ -172,19 +177,19 @@ function jeopardyInnhold() {
   const deres = `${poeng(meg.fikk)} poeng`;
   switch (fase) {
     case 'brett':
-      if (meg.velger) return ['Deres tur!', 'Velg kategori og poeng', rutevalg()];
+      if (meg.velger) return ['{Deres|Din} tur!', 'Velg kategori og poeng', rutevalg()];
       return [j.velger ? `${trygg(j.velger.navn)} velger` : 'Venter på neste rute', 'Gjør buzzerfingeren klar', bilde(meg.figur)];
     case 'les': return ['Les på TV-en', `${s.verdi} poeng. Buzzeren åpner straks`, buzzer(false)];
     case 'buzz':
       if (meg.brukt) return ['Feil svar', `${deres}. Nå får de andre prøve`, bilde(tema.reaksjon.feil.at(-1))];
-      return ['Kan dere den?', `Riktig gir +${s.verdi}, feil gir −${s.verdi}`, buzzer(buzzet !== t.nr)];
+      return ['Kan {dere|du} den?', `Riktig gir +${s.verdi}, feil gir −${s.verdi}`, buzzer(buzzet !== t.runde)];
     case 'prov':
-      if (meg.svarer) return j.skriv ? ['Dere var først!', 'Skriv svaret', skjema()] : ['Dere var først!', 'Hva svarer dere?', valgknapper(false)];
-      return [s.svarer ? `${trygg(s.svarer.navn)} svarer` : '', meg.brukt ? 'Dere har brukt forsøket' : 'Svarer de feil, kan dere buzze', bilde(s.svarer?.figur ?? meg.figur)];
+      if (meg.svarer) return j.skriv ? ['{Dere|Du} var først!', 'Skriv svaret', skjema()] : ['{Dere|Du} var først!', 'Hva svarer {dere|du}?', valgknapper(false)];
+      return [s.svarer ? `${trygg(s.svarer.navn)} svarer` : '', meg.brukt ? '{Dere|Du} har brukt forsøket' : 'Er svaret feil, kan {dere|du} buzze', bilde(s.svarer?.figur ?? meg.figur)];
     case 'dom': return [meg.svarer ? 'Levert!' : `${trygg(s.svarer?.navn ?? '')} har svart`, `«${trygg(s.skrevet)}». <br>Quizmaster dømmer`, bilde(s.svarer?.figur ?? meg.figur)];
     case 'fasit': {
       const svar = `Riktig svar: ${trygg(s.fasitTekst)}`;
-      if (meg.riktig) return [trygg(meg.mobil), `+${meg.fikk} poeng. Dere velger neste rute`, bilde('gris')];
+      if (meg.riktig) return [trygg(meg.mobil), `+${meg.fikk} poeng. {Dere|Du} velger neste rute`, bilde('gris')];
       if (meg.brukt) return [trygg(meg.mobil), `${deres}. <br>${svar}`, bilde(tema.reaksjon.feil.at(-1))];
       return [s.vinner ? `${trygg(s.vinner.navn)} tok den` : 'Ingen tok den', svar, bilde(s.vinner ? meg.figur : 'krekel')];
     }
@@ -193,11 +198,11 @@ function jeopardyInnhold() {
 }
 
 function buzz() {
-  if (t?.fase !== 'buzz' || t.meg.brukt || buzzet === t.nr) return;
-  const nr = t.nr;
-  buzzet = nr;
+  if (t?.fase !== 'buzz' || t.meg.brukt || buzzet === t.runde) return;
+  const { nr, runde } = t;
+  buzzet = runde;
   if (!ROLIG.matches) navigator.vibrate?.(40);
-  send('buzz', { id, nr }).catch(() => {}).finally(() => setTimeout(() => { if (buzzet === nr) { buzzet = null; tegn(); } }, 400));
+  send('buzz', { id, nr, runde }, {}, 3).catch(() => {}).finally(() => setTimeout(() => { if (buzzet === runde) { buzzet = null; tegn(); } }, 400));
 }
 // Trykket teller idet fingeren treffer, ikke når den slippes.
 $('flate').addEventListener('pointerdown', (e) => { if (e.target.closest('#buzzer')) buzz(); });
@@ -205,29 +210,28 @@ $('flate').addEventListener('pointerdown', (e) => { if (e.target.closest('#buzze
 function sendSkrevet() {
   const tekst = $('skrevet')?.value.trim();
   if (!tekst || t.fase !== 'prov' || !t.meg.svarer || sendt) return;
-  const forsok = { nr: t.nr, valg: null };
-  sendt = forsok;
-  send('svar', { id, tekst }).catch(() => { if (sendt === forsok) sendt = null; });
+  leverSvar({ runde: t.runde, valg: null }, { tekst });
 }
-$('flate').addEventListener('submit', (e) => { e.preventDefault(); sendSkrevet(); });
+$('flate').addEventListener('submit', (e) => { e.preventDefault(); if (!modus.vedSkjema(e.target)) sendSkrevet(); });
 // Går tida ut, sendes det som står i feltet.
 setInterval(() => { if (t?.jeopardy?.skriv && t.fase === 'prov' && t.meg.svarer && t.frist - performance.now() < 700) sendSkrevet(); }, 150);
 
 // Returnerer [beskjed, underbeskjed, flate]
-function innhold() {
+const innhold = () => (t.modus ? modus.modusInnhold(vanligInnhold) : vanligInnhold());
+function vanligInnhold() {
   const jeopardy = t.jeopardy && jeopardyInnhold();
   if (jeopardy) return jeopardy;
   const { meg, sporsmal: s, fase, reaksjon: r } = t;
   switch (fase) {
-    case 'lobby': return ['Velg laglyd', 'Den spilles på TV-en når dere svarer', `<div class="lyder">${Array.from({ length: t.antallLyder }, (_, i) => `<button data-lyd="${i}">Lyd ${i + 1}</button>`).join('')}</div>`];
+    case 'lobby': return ['Velg {laglyd|lyden din}', 'Den spilles på TV-en når {dere|du} svarer', `<div class="lyder">${Array.from({ length: t.antallLyder }, (_, i) => `<button data-lyd="${i}">Lyd ${i + 1}</button>`).join('')}</div>`];
     case 'kategori': return [trygg(t.kategori.navn), `Kategori ${t.kategori.nr} av ${t.kategori.antall}`, bilde(meg.figur)];
     case 'les': return ['Les på TV-en', 'Knappene åpner straks', s.slider ? skyver(true) : valgknapper(true)];
     case 'svar': {
-      const valg = meg.valg ?? (sendt?.nr === t.nr ? sendt.valg : null);
+      const valg = meg.valg ?? (sendt?.runde === t.runde ? sendt.valg : null);
       if (valg === null && s.slider) return ['Dra i slideren', 'Nærmest og raskest gir mest', skyver(false)];
-      if (valg === null) return ['Hva svarer dere?', 'Raskt svar gir flere poeng', valgknapper(false)];
+      if (valg === null) return ['Hva svarer {dere|du}?', t.modus ? 'Feil svar koster et liv' : 'Raskt svar gir flere poeng', valgknapper(false)];
       const forst = r?.type === 'forst' && r.lag === meg.nr;
-      return [forst ? trygg(r.mobil) : 'Levert!', s.slider ? `Dere gjettet ${trygg(tallTekst(valg, s.slider.enhet))}` : `Dere svarte ${BOKSTAV[valg]}: ${trygg(s.alternativer[valg])}`, bilde(meg.figur)];
+      return [forst ? trygg(r.mobil) : 'Levert!', s.slider ? `{Dere|Du} gjettet ${trygg(tallTekst(valg, s.slider.enhet))}` : `{Dere|Du} svarte ${BOKSTAV[valg]}: ${trygg(s.alternativer[valg])}`, bilde(meg.figur)];
     }
     case 'fasit': {
       // Streak: tre riktige på rad, så bonus for hvert riktige svar til laget bommer.
@@ -237,7 +241,7 @@ function innhold() {
       const paaFyr = meg.riktig && meg.rekke >= rr.fra;
       if (s.slider) {
         const { enhet } = s.slider;
-        const unna = meg.valg === null ? '' : avstand(meg.valg, s.fasit) ? `. <br>Dere var ${trygg(tallTekst(avstand(meg.valg, s.fasit), enhet))} unna` : '. <br>Dere traff nøyaktig';
+        const unna = meg.valg === null ? '' : avstand(meg.valg, s.fasit) ? `. <br>{Dere|Du} var ${trygg(tallTekst(avstand(meg.valg, s.fasit), enhet))} unna` : '. <br>{Dere|Du} traff nøyaktig';
         return [trygg(meg.mobil ?? 'Velkommen'), `${meg.riktig ? `+${meg.fikk} poeng${rekke}. ` : ''}Riktig: ${trygg(tallTekst(s.fasit, enhet))}${unna}${brutt}`, paaFyr ? flammebilde() : meg.brutt ? flammebilde(true) : bilde(meg.valg === null ? 'krekel' : meg.riktig ? 'gris' : tema.reaksjon.feil.at(-1))];
       }
       if (meg.riktig) return [trygg(meg.mobil), `+${meg.fikk} poeng${rekke}`, paaFyr ? flammebilde() : bilde('gris')];
@@ -245,9 +249,9 @@ function innhold() {
     }
     case 'tavle':
     case 'slutt':
-      if (meg.sist) return [trygg(t.sistTekst), `Dere er på ${meg.plass}. plass`, bilde(tema.reaksjon.sist)];
-      if (meg.plass === 1 && fase === 'slutt') return [tema.vinner[1], 'Dere vant!', bilde('gris')];
-      return [`Dere er på ${meg.plass}. plass`, fase === 'slutt' ? 'Takk for i kveld' : 'Det er ikke over ennå', bilde(meg.figur)];
+      if (meg.sist) return [trygg(t.sistTekst), `{Dere|Du} er på ${meg.plass}. plass`, bilde(tema.reaksjon.sist)];
+      if (meg.plass === 1 && fase === 'slutt') return [tema.vinner[ord('{1|0}')], '{Dere|Du} vant!', bilde('gris')];
+      return [`{Dere|Du} er på ${meg.plass}. plass`, fase === 'slutt' ? 'Takk for i kveld' : 'Det er ikke over ennå', bilde(meg.figur)];
     default: return ['', '', ''];
   }
 }
@@ -265,11 +269,13 @@ function merkLyder(nyFlate) {
 }
 
 function tegn() {
-  if (sendt && (!['svar', 'prov'].includes(t.fase) || sendt.nr !== t.nr)) sendt = null;
+  if (sendt && (!['svar', 'prov'].includes(t.fase) || sendt.runde !== t.runde)) sendt = null;
   sett($('meg'), `${FIGUR[t.meg.figur]}<span>${trygg(t.meg.navn)}</span>`);
-  $('poeng').textContent = `${poeng(t.meg.poeng)} p`;
+  if (t.modus?.form === 'overlev') sett($('poeng'), t.meg.liv ? hjerter(t.meg.liv, t.modus.liv) : 'Spøkelse');
   sett($('rekke'), !t.jeopardy && t.meg.rekke >= t.rekkeregel.fra ? flamme(t.meg.rekke, t.rekkeregel.fra) : '');
   const [tekst, under, flate] = innhold();
+  // I Bløffen vises poengene først når TV-en har avslørt sannheten.
+  if (t.modus?.form !== 'overlev') sett($('poeng'), `${poeng(t.meg.poeng - (modus.venterPaaTv() ? t.meg.fikk : 0))} p`);
   const b = $('beskjed');
   if (sett(b, `<span>${tekst}${under ? `<small>${under}</small>` : ''}</span>`)) {
     b.classList.remove('ny');
@@ -279,6 +285,7 @@ function tegn() {
   const nyFlate = sett($('flate'), flate);
   if (t.fase === 'lobby') merkLyder(nyFlate);
   if (nyFlate) { snu(); $('skrevet')?.focus(); }
+  modus.etterTegning();
   visGjett();
 
   const r = t.reaksjon;
@@ -303,10 +310,11 @@ $('flate').addEventListener('click', (e) => {
   const hopp = e.target.closest('[data-hopp]');
   if (hopp) return settGjett(gjett.v + Number(hopp.dataset.hopp) * t.sporsmal.slider.steg);
   if (e.target.closest('[data-lever]')) return lever(gjett.v);
+  if (modus.vedTrykk(e)) return;
   const rute = e.target.closest('[data-rute]');
   if (rute) {
     const [kategori, rad] = rute.dataset.rute.split('-').map(Number);
-    return void send('velg-rute', { id, kategori, rad }).catch(() => {});
+    return void send('velg-rute', { id, kategori, rad, runde: t.runde }, {}, 3).catch(() => {});
   }
   if (e.target.closest('#buzzer')) return buzz(); // for tastatur og skjermleser
   const knapp = e.target.closest('[data-svar]');
@@ -315,13 +323,24 @@ $('flate').addEventListener('click', (e) => {
 
 function lever(valg) {
   if (t.jeopardy ? t.fase !== 'prov' || !t.meg.svarer || sendt : t.fase !== 'svar' || sendt || t.meg.valg !== null) return;
-  const forsok = { nr: t.nr, valg };
+  leverSvar({ runde: t.runde, valg }, { valg });
+}
+
+// Serveren tar bare imot svar på spørsmålet den er på nå, og bare det første fra hvert lag.
+async function leverSvar(forsok, svar) {
   sendt = forsok;
   tegn();
-  send('svar', { id, valg: forsok.valg }).catch(() => {
-    // Svaret kom ikke fram, så knappene må tilbake.
-    if (sendt === forsok) { sendt = null; tegn(); }
-  });
+  let feil = '';
+  try {
+    const { tatt } = await send('svar', { id, runde: forsok.runde, ...svar }, {}, 3);
+    if (tatt) return;
+    // Enten kom det første forsøket fram likevel, eller så er spillet et annet sted. Riktig bilde er på vei.
+    await new Promise((r) => setTimeout(r, 1200));
+  } catch { feil = 'Svaret kom ikke fram. Prøv igjen!'; }
+  if (sendt !== forsok) return;
+  sendt = null; // knappene må tilbake
+  tegn();
+  if (feil) document.querySelector('#beskjed small')?.replaceChildren(feil);
 }
 
 // ---------- liggende skjerm ----------

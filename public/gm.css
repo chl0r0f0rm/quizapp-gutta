@@ -13,6 +13,7 @@ main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr
 .navnefelt { display: flex; align-items: center; gap: .8rem; font-weight: 700; }
 .navnefelt input { flex: 1; min-width: 0; font-size: 1.2rem; font-weight: 700; color: #111; background: #fff; border: 2px solid #111; padding: .3rem .6rem; }
 .navnefelt input::placeholder { color: #666; font-weight: 400; }
+.navnefelt select { font-size: 1.05rem; font-weight: 700; color: #111; background: #fff; border: 2px solid #111; padding: .3rem; }
 #temaer { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
 #temaer button { display: grid; grid-template-rows: 3.1rem auto; padding: 0; border: 3px solid #111; background-size: 130px; overflow: hidden; }
 #temaer .figur { height: 2.8rem; margin: .15rem 0; }
@@ -20,10 +21,15 @@ main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr
 #temaer button[aria-pressed=true] { outline: 5px solid #00a3ff; outline-offset: 1px; }
 #temaer button[aria-pressed=true] span::before { content: '✓ '; }
 #spillform { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-#spillform button { border: 3px solid #111; background: #fff; color: #111; padding: .3rem .8rem; font-weight: 700; }
+#spillform button { border: 3px solid #111; background: #fff; color: #111; padding: .3rem .6rem; font-weight: 700; }
 #spillform button[aria-pressed=true] { background: var(--blekk); color: #fff; }
 #spillform label { display: flex; align-items: center; gap: .4rem; font-weight: 700; margin-left: auto; }
 #spillform select { min-width: 0; font-weight: 400; color: #111; background: #fff; padding: .3rem; }
+#tider { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem 1.4rem; }
+#tider label { display: grid; gap: .1rem; font-size: .95rem; font-weight: 700; }
+#tider span { font-weight: 400; }
+#tider input { width: 4.4rem; font-size: 1rem; font-weight: 700; color: #111; background: #fff; border: 2px solid #111; padding: .15rem .1rem .15rem .4rem; }
+#tider button { border: 2px solid #111; background: #fff; color: #111; padding: .2rem .5rem; margin-left: auto; }
 .gmbrett { display: grid; grid-template-columns: repeat(var(--kolonner), minmax(0, 1fr)); gap: .35rem; margin: .8rem 0; }
 .gmbrett span { align-self: end; font-size: .85rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
 .gmbrett button { border: 2px solid #111; background: #fff; color: #111; padding: .35rem 0; font-weight: 700; }
@@ -45,7 +51,13 @@ main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr
 #egetskjema select { width: 100%; font-weight: 400; color: #111; background: #fff; border: 2px solid #111; padding: .45rem .6rem; }
 #egetskjema label.alene { grid-template-columns: 1fr; }
 #egne { width: min(66rem, 94vw); max-height: 92dvh; color: var(--blekk); font-family: var(--brod); }
-#egne::backdrop { background: rgb(0 0 0 / .7); }
+#egne::backdrop, #paanytt::backdrop { background: rgb(0 0 0 / .7); }
+#paanytt { width: min(38rem, 94vw); color: var(--blekk); font-family: var(--brod); }
+#paanytt p { line-height: 1.4; }
+#paanyttvalg { display: grid; gap: .7rem; }
+#paanyttvalg button { display: grid; gap: .2rem; text-align: left; border: 3px solid #111; background: #fff; color: #111; padding: .7rem .9rem; }
+#paanyttvalg b { font-size: 1.15rem; }
+#paanyttvalg span { overflow-wrap: anywhere; }
 .dialoghode { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 .egnedeler { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem; }
 #egetskjema { display: grid; gap: .7rem; align-content: start; }
@@ -152,5 +164,23 @@ footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap
   footer { position: static; padding-block: .4rem; }
   #videre { font-size: 1.5rem; }
 }
+/* Siste lag står, Bløffen, Hvem i rommet og Tegn og gjett */
+.hjerter { display: inline-flex; align-items: center; gap: .1em; font-size: 1.05rem; font-weight: 700; }
+.hjerte { width: 1.1em; height: 1em; }
+.hjerte path { fill: #e2001a; stroke: #111; stroke-width: 2; }
+.hjerte.brukt path { fill: #ddd; stroke: #888; }
+.linje .ute { color: #555; font-weight: 700; }
+.svarliste li > span { min-width: 0; overflow-wrap: anywhere; }
+.svarliste small { display: block; font-weight: 400; }
+.svarliste .topp { background: var(--gull); border-color: #111; font-weight: 700; }
+#naa .knapper { margin-top: 1rem; }
+.gmtegn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.gmtegn canvas { display: block; width: 100%; aspect-ratio: 1; background: #fff; border: 3px solid #111; }
+#gjettene { display: grid; gap: .3rem; }
+#gjettene p { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .25rem .5rem; background: #fff; border: 1px solid #777; }
+#gjettene span { min-width: 0; overflow-wrap: anywhere; }
+#gjettene .riktig { background: #c9ffbd; }
+#gjettene .nesten { background: #ffeaa0; }
+#gjettene button { flex: none; border: 2px solid #111; background: #0a5c00; color: #fff; font-weight: 700; padding: .2rem .5rem; }
 #kodefeil { margin: 0; color: #b00015; font-weight: 700; }
 #kodefeil:empty { display: none; }

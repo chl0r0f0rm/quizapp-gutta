@@ -7,14 +7,15 @@
 <title>Julequiz for gutta</title>
 <link rel="stylesheet" href="/felles.css">
 <link rel="stylesheet" href="/deltaker.css">
+<link rel="stylesheet" href="/deltaker-moduser.css">
 <link rel="stylesheet" href="/temaer.css">
 </head>
 <body>
 <form id="inngang" class="ramme" hidden>
   <div id="logo"></div>
-  <label for="navn">Hva heter laget?</label>
+  <label for="navn" data-tekst="Hva heter {laget|du}?">Hva heter du?</label>
   <input id="navn" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" required>
-  <fieldset><legend>Hvem er dere innerst inne?</legend><div id="figurer"></div></fieldset>
+  <fieldset><legend data-tekst="Hvem er {dere|du} innerst inne?">Hvem er du innerst inne?</legend><div id="figurer"></div></fieldset>
   <p id="feil" role="alert"></p>
   <button class="knapp">Inn i varmen</button>
 </form>

@@ -60,10 +60,11 @@ export class QuizRom extends DurableObject {
       if (req.method === 'POST') return json(...await this.quiz.trykk(sti, erVert, async () => tolk(req.headers.get('content-type'), await req.text())));
       if (req.method !== 'GET') return json(405, { feil: 'Nei asså.' });
       if (sti === 'info') return json(200, await this.quiz.info(erVert, url.origin, KODEFEIL[req.headers.get(FEIL)]));
-      if (sti === 'strom') {
+      if (sti === 'strom' || sti === 'tilstand') {
         const gm = url.searchParams.get('rolle') === 'gm';
         if (gm && !erVert) return json(403, { feil: 'Feil vertskode.' });
-        return this.strom(req, { id: url.searchParams.get('id') || undefined, gm, vert: url.origin });
+        const skjerm = { id: url.searchParams.get('id') || undefined, gm, vert: url.origin, side: url.searchParams.get('side') };
+        return sti === 'strom' ? this.strom(req, skjerm) : json(200, this.quiz.tilstand(skjerm));
       }
       return json(404, { feil: 'Finnes ikke.' });
     } catch (e) {
@@ -87,8 +88,8 @@ export class QuizRom extends DurableObject {
           skriv: (s) => {
             if (!aapen) return;
             // Leser ikke skjermen lenger, er den borte selv om nettet ikke har sagt fra.
-            if (c.desiredSize < -40) lukk(c);
-            else c.enqueue(koder.encode(s));
+            if (c.desiredSize < -40) return lukk(c);
+            try { c.enqueue(koder.encode(s)); } catch { lukk(c); }
           },
         });
         req.signal.addEventListener('abort', () => lukk(c));

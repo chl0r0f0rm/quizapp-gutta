@@ -114,6 +114,32 @@ body { height: auto; min-height: 100dvh; grid-template-rows: auto 1fr; }
 .fulltbilde p { margin: 0; text-align: center; font: 900 1rem/1.6 var(--meme); }
 .fulltbilde p span { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; background: var(--lag); color: #fff; border: 2px solid #111; font-size: 1.2rem; }
 
+/* Siste lag står, Bløffen, Hvem i rommet og Tegn og gjett */
+.livbilde { display: grid; gap: .5rem; }
+.livbilde span { display: flex; align-items: center; gap: .7rem; font-size: 1.5rem; }
+.livbilde .figur { width: 3.2rem; height: 3.2rem; }
+.livbilde.mist { grid-auto-flow: column; align-items: center; gap: 1rem; }
+.livbilde.mist b { font: 900 2.6rem/1 var(--meme); color: var(--rod); animation: regelpuls .6s ease-in-out infinite alternate; }
+.klokkebilde { display: flex; align-items: center; gap: .5rem; }
+.klokkebilde i { width: calc(4.4rem * var(--s)); height: calc(4.4rem * var(--s)); display: grid; place-items: center; border-radius: 50%; background: var(--rod); color: #fff; border: 4px solid #111; font: 900 calc(1.7rem * var(--s))/1 var(--meme); }
+.spokbilde { display: flex; align-items: center; }
+.spokbilde > .figur { width: 6rem; height: 6rem; margin-right: -1.4rem; z-index: 1; }
+.valgene.taake { filter: blur(3px); }
+.valgene .figur { width: 2.4rem; height: 2.4rem; margin: auto; }
+.blandebilde { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; width: 15rem; }
+.blandebilde.to { grid-template-columns: 1fr; }
+.blandebilde span { min-height: 3.2rem; padding: .4rem; display: grid; place-items: center; background: var(--f2); color: #fff; border: 3px solid #111; text-align: center; font: 700 .95rem/1.15 var(--brod); }
+.blandebilde b { font: 900 1.1rem/1.2 var(--meme); }
+.blandebilde .sant { background: var(--neon); color: #0a1f00; }
+.blandebilde .logn { background: #4a4a4a; }
+.stemmebilde { width: 14rem; display: grid; gap: .4rem; }
+.stemmebilde div { display: flex; align-items: center; gap: .5rem; }
+.stemmebilde .figur { flex: none; width: 3.2rem; height: 3.2rem; }
+.stemmebilde i { width: calc(var(--w) * .72); padding: .3rem .5rem; text-align: right; background: var(--f2); color: #fff; border: 3px solid #111; font: 900 1.2rem/1 var(--meme); }
+.stemmebilde div:first-child i { background: var(--rod); }
+.tegnebilde { width: 10.5rem; aspect-ratio: 1; background: #fff; border: 6px solid #7a4a22; outline: 2px solid #111; }
+.tegnebilde svg { width: 100%; height: 100%; }
+
 @keyframes regelpuls { to { filter: brightness(1.2); scale: 1.06; } }
 @keyframes trykk { 0%, 70%, 100% { translate: 0 0; } 80%, 88% { translate: 0 5px; box-shadow: 0 3px 0 #5a000a, 0 3px 0 4px #111; } }
 @keyframes gli { from { left: 22%; } to { left: 61%; } }

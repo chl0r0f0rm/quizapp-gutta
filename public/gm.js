@@ -2,54 +2,62 @@ import { FIGUR, flamme } from '/figurer.js';
 import { brukTema, tema } from '/tema.js';
 import { egneSporsmal } from '/egne.js';
 import { TEMAER, passer, vanligeAv } from '/temaer.js';
+import { TIDER, rensTid, tiderFor } from '/tider.js';
+import { ord } from '/ord.js';
 import { tallTekst } from '/poengregel.js';
 import { delbar, lagfarge, lytt, send, sett, verdtNaa, trygg, poeng, BOKSTAV } from '/strom.js';
+import * as modus from '/gm-moduser.js';
 import { godtaKode, kode, kodehode, sporOmKode } from '/vertskode.js';
 
 const $ = (id) => document.getElementById(id);
 const melding = (t) => { $('melding').textContent = t; };
-const gm = (hva, data) => send(`vert/${hva}`, data, kodehode)
-  .then(() => melding(''))
-  .catch((e) => melding(e instanceof TypeError ? 'Får ikke kontakt med quizen.' : e.message));
+// Gir tilbake svaret fra serveren, eller null når det gikk galt.
+const gm = (hva, data, forsok) => send(`vert/${hva}`, data, kodehode, forsok)
+  .then((svar) => { melding(''); return svar; })
+  .catch((e) => { melding(e instanceof TypeError ? 'Får ikke kontakt med quizen. Prøv igjen.' : e.message); return null; });
 
 let t = null;
 let info;
 
 function statuslinje() {
   const s = t.sporsmal;
+  if (t.modus && !s && t.fase !== 'slutt') return modus.status(t);
+  if (t.modus && s && t.fase === 'svar') return `${s.antallSvart} av ${t.modus.igjen} levende {lag|spillere} har svart`;
+  if (t.modus?.ferdig && t.fase === 'fasit') return t.modus.igjen === 1 ? `${trygg(t.tavle[0].navn)} er siste {lag|spiller} som står` : 'Spillet er ferdig';
   const rette = t.tavle.filter((x) => t.svarNaa?.[x.nr]?.riktig).length;
   return {
-    lobby: t.tavle.length ? `${t.tavle.length} lag er klare` : 'Venter på lagene',
+    lobby: t.tavle.length ? `${t.tavle.length} {lag|${t.tavle.length === 1 ? 'spiller' : 'spillere'}} er {klare|${t.tavle.length === 1 ? 'klar' : 'klare'}}` : 'Venter på {lagene|spillerne}',
     kategori: 'Viser kategoriplakaten',
     les: 'Alle leser, svarknappene er låst',
-    svar: `${s?.antallSvart} av ${t.tavle.length} lag har svart`,
+    svar: `${s?.antallSvart} av ${t.tavle.length} {lag|spillere} har svart`,
     fasit: `${rette} av ${t.tavle.length} ${s?.slider ? 'var nær nok til å få poeng' : 'svarte riktig'}`,
     tavle: 'Poengtavla vises på storskjermen',
     slutt: 'Quizen er ferdig',
-    brett: t.jeopardy?.ferdig ? (t.jeopardy.linje ? 'Tre på rad! Spillet er avgjort' : 'Brettet er fullt') : `${t.jeopardy?.velger?.navn ?? 'Ingen'} velger på mobilen`,
+    brett: t.jeopardy?.ferdig ? (t.jeopardy.linje ? 'Tre på rad! Spillet er avgjort' : 'Brettet er fullt') : `${trygg(t.jeopardy?.velger?.navn ?? 'Ingen')} velger på mobilen`,
     buzz: 'Buzzeren er åpen',
-    prov: t.jeopardy?.form === 'bondesjakk' && !s?.bommet.length ? `${s?.svarer?.navn} har tur og svarer` : `${s?.svarer?.navn} var først og svarer nå`,
-    dom: `Godkjenner du svaret til ${s?.svarer?.navn}?`,
+    prov: t.jeopardy?.form === 'bondesjakk' && !s?.bommet.length ? `${trygg(s?.svarer?.navn)} har tur og svarer` : `${trygg(s?.svarer?.navn)} var først og svarer nå`,
+    dom: `Godkjenner du svaret til ${trygg(s?.svarer?.navn)}?`,
   }[t.fase];
 }
 
 function naa() {
-  const status = `<div class="status"><span>${trygg(statuslinje())}</span><b class="tid"></b></div>`;
+  const status = `<div class="status"><span>${statuslinje()}</span><b class="tid"></b></div>`;
   if (t.fase === 'lobby') {
     const a = t.bli;
     const kort = (u) => trygg(u.replace(/^https?:\/\//, ''));
     const valg = info.adresser.map((u, i) => `<option value="${i}" ${u === a?.url ? 'selected' : ''}>${kort(u)}</option>`).join('');
     return `${status}      <div class="lenker"><div class="qr">${a?.qr ?? ''}</div><dl>
         <div><dt>1. Storskjermen</dt><dd><small>Åpne den, dra vinduet over på TV-en og klikk i det.${a ? ` Egen nettleser på TV-en: <strong>${kort(a.url)}/tv</strong>` : ''}</small></dd></div>
-        <div><dt>2. Lagene</dt><dd>${a ? `<strong>${kort(a.url)}</strong>` : 'Fant ikke noe nettverk. Koble til wifi og start quizen på nytt.'}<small>Ett lag per mobil. De skanner koden på TV-en.${a?.hostet ? '' : ' Mobilene må være på samme nett som denne maskinen.'}</small></dd></div>
+        <div><dt>2. {Lagene|Spillerne}</dt><dd>${a ? `<strong>${kort(a.url)}</strong>` : 'Fant ikke noe nettverk. Koble til wifi og start quizen på nytt.'}<small>{Ett lag|Én spiller} per mobil. De skanner koden på TV-en.${a?.hostet ? '' : ' Mobilene må være på samme nett som denne maskinen.'}</small></dd></div>
         ${info.adresser.length > 1 ? `<div><dt><label for="adr">Virker ikke koden? Prøv en annen adresse</label></dt><dd><select id="adr">${valg}</select></dd></div>` : ''}
-        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>${form === 'bondesjakk' ? 'Ni ruter med hver sin kategori. Laget som har tur, velger rute og svarer først. Feil svar gir de andre sjansen til å stjele ruta med buzzeren. Tre på rad vinner, og blir brettet fullt, vinner laget med flest ruter. ' : form === 'jeopardy' ? `Det blir fem spørsmål i hver kategori, ${5 * Number($('kategorier').value)} til sammen. Riktig svar gir poengene på ruta, feil svar trekker like mange. ` : `Etter ${t.rekkeregel.fra} riktige på rad gir hvert nye riktige svar ${t.rekkeregel.bonus} ekstra poeng. `}Kategoriene trekkes blant ${delt()[0].length} vanlige og ${delt()[1].length} med ${sesong()}. Du velger hvor mange som skal være vanlig quiz.</small></dd></div>
+        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>${modus.HJELP[form] ?? (form === 'bondesjakk' ? 'Ni ruter med hver sin kategori. {Laget|Spilleren} som har tur, velger rute og svarer først. Feil svar gir de andre sjansen til å stjele ruta med buzzeren. Tre på rad vinner, og blir brettet fullt, vinner {laget|den} med flest ruter. ' : form === 'jeopardy' ? `Det blir fem spørsmål i hver kategori, ${5 * Number($('kategorier').value)} til sammen. Riktig svar gir poengene på ruta, feil svar trekker like mange. ` : `Etter ${t.rekkeregel.fra} riktige på rad gir hvert nye riktige svar ${t.rekkeregel.bonus} ekstra poeng. `)}${modus.FORMER[form].kategorier ? `Kategoriene trekkes blant ${delt()[0].length} vanlige og ${delt()[1].length} med ${sesong()}. Du velger hvor mange som skal være vanlig quiz.` : ''}</small></dd></div>
       </dl></div>`;
   }
+  if (t.modus && !t.sporsmal && t.fase !== 'slutt') return status + modus.naa(t);
   if (t.fase === 'brett') return status + (t.jeopardy.form === 'bondesjakk' ? sjakkbrett() : brett());
   const runde = `<p class="hvor">Kategoriene i runden: ${t.kategorier.map(trygg).join(', ')}</p>`;
   if (t.kategori) return `${status}<p class="hvor">Kategori ${t.kategori.nr} av ${t.kategori.antall}</p><p class="tekst">${trygg(t.kategori.navn)}</p>${runde}`;
-  if (!t.sporsmal) return `${status}<p class="hvor">Etter spørsmål ${t.nr}${t.antall ? ` av ${t.antall}` : ''}</p>${runde}`;
+  if (!t.sporsmal) return `${status}<p class="hvor">Etter ${t.modus && t.modus.form !== 'overlev' ? 'runde' : 'spørsmål'} ${t.nr}${t.antall ? ` av ${t.antall}` : ''}</p>${t.kategorier.length ? runde : ''}`;
   const s = t.sporsmal;
   const svar = s.alternativer.map((a, i) => `<li class="${i === s.fasit ? 'rett' : s.feilValg?.includes(i) ? 'strok' : ''}"><b>${BOKSTAV[i]}</b>${trygg(a)}</li>`).join('');
   const fasit = s.slider
@@ -66,9 +74,9 @@ function naa() {
 function brett() {
   const { brett: kolonner } = t.jeopardy;
   const ruter = kolonner[0].ruter.map((_, r) => kolonner.map((k, i) => `<button data-rute="${i}-${r}" ${k.ruter[r] ? '' : 'disabled'} aria-label="${trygg(k.navn)} for ${(r + 1) * 100}">${k.ruter[r] ?? '–'}</button>`).join('')).join('');
-  return `<p class="hvor">${t.nr} av ${t.antall} ruter er tatt. Du kan også velge her, hvis laget ikke får det til.</p>
+  return `<p class="hvor">${t.nr} av ${t.antall} ruter er tatt. Du kan også velge her, hvis {laget|spilleren} ikke får det til.</p>
     <div class="gmbrett" style="--kolonner:${kolonner.length}">${kolonner.map((k) => `<span>${trygg(delbar(k.navn))}</span>`).join('')}${ruter}</div>
-    <div class="knapper"><button data-neste>Gi turen til neste lag</button><button data-resultat>Avslutt og vis resultatet</button></div>`;
+    <div class="knapper"><button data-neste>Gi turen til neste{ lag|}</button><button data-resultat>Avslutt og vis resultatet</button></div>`;
 }
 // Bondesjakk: de ni rutene. Gamemaster kan velge for laget.
 function sjakkbrett() {
@@ -76,9 +84,9 @@ function sjakkbrett() {
   const celler = ruter.map((r, i) => (r.eier
     ? `<button disabled class="${linje?.includes(i) ? 'vinn' : ''}" style="--lag:${lagfarge(r.eier.nr)}">${FIGUR[r.eier.figur]}<span>${trygg(r.eier.navn)}</span></button>`
     : `<button data-rute="${i}-0" ${ferdig ? 'disabled' : ''}>${trygg(delbar(r.navn))}</button>`)).join('');
-  return `<p class="hvor">${ferdig ? 'Trykk nede til høyre for å vise resultatet.' : 'Du kan også velge her, hvis laget ikke får det til.'}</p>
+  return `<p class="hvor">${ferdig ? 'Trykk nede til høyre for å vise resultatet.' : 'Du kan også velge her, hvis {laget|spilleren} ikke får det til.'}</p>
     <div class="gmsjakk">${celler}</div>
-    ${ferdig ? '' : '<div class="knapper"><button data-neste>Gi turen til neste lag</button><button data-resultat>Avslutt og vis resultatet</button></div>'}`;
+    ${ferdig ? '' : '<div class="knapper"><button data-neste>Gi turen til neste{ lag|}</button><button data-resultat>Avslutt og vis resultatet</button></div>'}`;
 }
 function dom(s) {
   if (!t.jeopardy?.skriv || !s.svarer) return '';
@@ -98,7 +106,10 @@ function lagrad(s) {
   const alle = t.historikk[s.nr] ?? [];
   const her = t.svarNaa?.[s.nr] ?? alle.find((h) => h.nr === t.nr);
   let naa = '';
-  if (!['lobby', 'kategori', 'brett'].includes(t.fase) && t.nr && !(t.jeopardy && t.fase === 'slutt')) {
+  const liv = t.modus?.form === 'overlev';
+  if (t.modus && !liv) naa = modus.lagstatus(t, s);
+  else if (liv && s.liv === 0 && !(t.fase === 'fasit' && s.ut === t.nr)) naa = `<div class="svar tom">${s.ut ? `Ute siden spørsmål ${s.ut}` : 'Ute'}</div>`;
+  else if (!['lobby', 'kategori', 'brett'].includes(t.fase) && t.nr && !(t.jeopardy && t.fase === 'slutt')) {
     if (her && (her.jeopardy || her.valg !== null)) naa = `<div class="svar ${her.riktig ? 'ja' : 'nei'}"><b>${her.slider ? (her.riktig ? '✓ Nær nok' : '✗ For langt unna') : her.riktig ? '✓ Riktig' : '✗ Feil'}</b> ${svartekst(her)} <small>${sek(her.sek)}, ${fortegn(her.poeng)} p${her.bonus ? `, ${her.rekke} på rad (${fortegn(her.bonus)})` : ''}</small></div>`;
     else naa = `<div class="svar tom">${!s.paa ? 'Frakoblet' : s.svarer ? 'Svarer nå' : t.jeopardy ? (t.fase === 'fasit' ? 'Buzzet ikke' : 'Har ikke buzzet') : t.fase === 'les' || t.fase === 'svar' ? 'Har ikke svart ennå' : 'Svarte ikke'}</div>`;
   } else if (!s.paa) naa = '<div class="svar tom">Frakoblet</div>';
@@ -106,14 +117,14 @@ function lagrad(s) {
   const tidligere = alle.length ? `<details data-lag="${s.nr}" ${aapne.has(s.nr) ? 'open' : ''}><summary>Alle svar: ${rette} ${rette === 1 ? 'riktig' : 'riktige'}, ${alle.length - rette} feil</summary><ol>${alle.toReversed().map((h) => `<li class="${h.riktig ? 'ja' : 'nei'}"><span>Spm. ${h.nr}</span><span>${h.riktig ? '✓' : '✗'} ${svartekst(h)}</span><span>${fortegn(h.poeng)}</span></li>`).join('')}</ol></details>` : '';
   return `<li class="${s.paa ? '' : 'borte'}">
     <div class="linje">${FIGUR[s.figur]}<span class="navn">${n}<small>♪ Lyd ${s.lydnr + 1}</small></span>
-      ${s.rekke >= t.rekkeregel.fra ? flamme(s.rekke, t.rekkeregel.fra) : ''}${t.fase === 'lobby' ? '' : `<button data-poeng="-50" data-nr="${s.nr}" aria-label="Trekk 50 poeng fra ${n}">−50</button><em>${poeng(s.poeng)}</em><button data-poeng="50" data-nr="${s.nr}" aria-label="Gi ${n} 50 poeng">+50</button>`}
+      ${s.rekke >= t.rekkeregel.fra ? flamme(s.rekke, t.rekkeregel.fra) : ''}${t.fase === 'lobby' ? '' : liv ? modus.livknapper(t, s) : `<button data-poeng="-50" data-nr="${s.nr}" aria-label="Trekk 50 poeng fra ${n}">−50</button><em>${poeng(s.poeng)}</em><button data-poeng="50" data-nr="${s.nr}" aria-label="Gi ${n} 50 poeng">+50</button>`}
       <button class="ut" data-fjern="${s.nr}" aria-label="Kast ut ${n}" title="Kast ut">×</button></div>
     ${naa}${tidligere}</li>`;
 }
 
 function folk() {
-  const hva = ['lobby', 'brett'].includes(t.fase) || !t.nr || (t.jeopardy && t.fase === 'slutt') ? '' : `<p class="hjelp">Svar på spørsmål ${t.nr} og poeng totalt:</p>`;
-  return `<h2>Lag (${t.tavle.length})</h2>${hva}${t.tavle.length ? `<ul class="spillere">${t.tavle.map(lagrad).join('')}</ul>` : '<p>Ingen ennå. Pinlig stille her.</p>'}
+  const hva = ['lobby', 'brett'].includes(t.fase) || !t.nr || (t.jeopardy && t.fase === 'slutt') || (t.modus && !t.sporsmal) ? '' : t.modus ? `<p class="hjelp">Svar på spørsmål ${t.nr} og liv igjen:</p>` : `<p class="hjelp">Svar på spørsmål ${t.nr} og poeng totalt:</p>`;
+  return `<h2>{Lag|Spillere} (${t.tavle.length})</h2>${hva}${t.tavle.length ? `<ul class="spillere">${t.tavle.map(lagrad).join('')}</ul>` : '<p>Ingen ennå. Pinlig stille her.</p>'}
     <p class="hjelp"><kbd>Mellomrom</kbd> går videre. <kbd>M</kbd> slår lyden på TV-en av og på.</p>`;
 }
 
@@ -123,17 +134,19 @@ const HUSK = 'quiz-utseende';
 $('temaer').innerHTML = Object.entries(TEMAER).map(([id, x]) => `<button type="button" data-tema="${id}">${FIGUR[x.figurer[0]]}<span>${x.navn}</span></button>`).join('');
 function velgUtseende(valg) {
   gm('utseende', valg);
-  try { localStorage.setItem(HUSK, JSON.stringify({ tema: t.quiz.tema, navn: t.quiz.eget, ...valg })); } catch { /* privat modus */ }
+  try { localStorage.setItem(HUSK, JSON.stringify({ tema: t.quiz.tema, navn: t.quiz.eget, ord: t.quiz.ord, ...valg })); } catch { /* privat modus */ }
 }
 function hentUtseende() {
   if (t.quiz.valgt) return;
   try { const valg = JSON.parse(localStorage.getItem(HUSK)); if (valg) gm('utseende', valg); } catch { /* ingenting å hente */ }
 }
 $('temaer').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) velgUtseende({ tema: b.dataset.tema }); });
+$('ordvalg').addEventListener('change', (e) => velgUtseende({ ord: e.target.value }));
 $('quiznavn').addEventListener('change', (e) => velgUtseende({ navn: e.target.value }));
 $('quiznavn').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
 function tegnUtseende() {
-  if (brukTema(t.quiz, 'Gamemaster – ')) fyllValg();
+  const nyttDesign = brukTema(t.quiz, 'Gamemaster – ');
+  if (nyttDesign || $('ordvalg').value !== t.quiz.ord) { $('ordvalg').value = t.quiz.ord; fyllValg(); }
   $('utseende').hidden = t.fase !== 'lobby';
   for (const b of $('temaer').children) b.setAttribute('aria-pressed', b.dataset.tema === t.quiz.tema);
   $('quiznavn').placeholder = tema.quiz;
@@ -141,22 +154,26 @@ function tegnUtseende() {
 }
 
 // ---------- antall kategorier og spørsmål ----------
-let form = 'klassisk'; // eller 'jeopardy' eller 'bondesjakk'
+let form = 'klassisk'; // eller en av de andre i FORMER i gm-moduser.js
+const valgtAntall = {}; // det gamemaster sist valgte i hver spillform
 const antallKategorier = () => (form === 'bondesjakk' ? 9 : Number($('kategorier').value));
-const aktuelle = () => info.kategorier.filter((k) => passer(k, t?.quiz.tema ?? 'gutta') && (form === 'klassisk' || k.brett));
+const aktuelle = () => info.kategorier.filter((k) => passer(k, t?.quiz.tema ?? 'gutta') && (!['jeopardy', 'bondesjakk'].includes(form) || k.brett));
 const delt = () => [aktuelle().filter((k) => k.vanlig), aktuelle().filter((k) => !k.vanlig)];
 const sesong = () => (TEMAER[t?.quiz.tema ?? 'gutta'].sesong === 'paske' ? 'påske' : 'jul');
 let andelVanlig = null; // null til gamemaster har valgt. Huskes som andel, så «alle» forblir alle når antallet endres.
-const valgliste = (el, tall, vanlig) => {
-  const naa = Number(el.value) || vanlig;
+const valgliste = (el, tall, vanlig, naa = Number(el.value) || vanlig) => {
   const valgt = tall.includes(naa) ? naa : tall.at(-1);
   el.innerHTML = tall.map((n) => `<option ${n === valgt ? 'selected' : ''}>${n}</option>`).join('');
 };
 function fyllValg() {
   for (const b of $('spillform').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.form === form);
-  $('svarform').hidden = form === 'klassisk';
-  $('antallvalg').hidden = form !== 'klassisk';
-  $('kategorier').parentElement.hidden = form === 'bondesjakk';
+  const f = modus.FORMER[form];
+  tegnTider();
+  $('svarform').hidden = !['jeopardy', 'bondesjakk'].includes(form);
+  $('antallvalg').hidden = !f.tall;
+  $('antallnavn').textContent = ord(f.tall ?? '');
+  $('kategorier').parentElement.hidden = form === 'bondesjakk' || !f.kategorier;
+  $('vanlige').parentElement.hidden = !f.kategorier;
   valgliste($('kategorier'), (form === 'jeopardy' ? [2, 3, 4, 5, 6] : [2, 3, 4, 5, 6, 8, 10]).filter((n) => n <= aktuelle().length), 4);
   const n = antallKategorier();
   const [vanlige, andre] = delt();
@@ -166,10 +183,12 @@ function fyllValg() {
   const valgt = Math.min(til, Math.max(fra, andelVanlig === null ? vanligeAv(n) : Math.round(andelVanlig * n)));
   const navn = (v) => (v === 0 ? `Ingen, bare ${sesong()}` : v === n ? `Alle, ingen ${sesong()}` : `${v} av ${n}`);
   $('vanlige').innerHTML = Array.from({ length: til - fra + 1 }, (_, i) => fra + i).map((v) => `<option value="${v}" ${v === valgt ? 'selected' : ''}>${navn(v)}</option>`).join('');
+  if (f.tall && form !== 'klassisk') return valgliste($('antall'), f.valg, f.vanlig, valgtAntall[form] ?? f.vanlig);
   // Bare antall som det finnes nok spørsmål til, også om de minste kategoriene blir trukket.
   const minst = (liste, antall) => liste.map((k) => k.antall).sort((a, b) => a - b).slice(0, antall).reduce((a, b) => a + b, 0);
-  valgliste($('antall'), [10, 20, 30, 40, 50].filter((x) => x <= minst(vanlige, valgt) + minst(andre, n - valgt)), 20);
+  valgliste($('antall'), f.tall ? f.valg.filter((x) => x <= minst(vanlige, valgt) + minst(andre, n - valgt)) : [20], 20, valgtAntall.klassisk ?? 20);
 }
+$('antall').addEventListener('change', () => { valgtAntall[form] = Number($('antall').value); });
 $('kategorier').addEventListener('change', () => { fyllValg(); if (t) tegn(); });
 $('spillform').addEventListener('click', (e) => {
   const b = e.target.closest('button');
@@ -180,19 +199,49 @@ $('spillform').addEventListener('click', (e) => {
 });
 $('vanlige').addEventListener('change', () => { andelVanlig = Number($('vanlige').value) / antallKategorier(); fyllValg(); });
 
-const VENTER = { brett: 'Laget velger …', prov: 'Laget svarer …', dom: 'Døm svaret først' };
-const KNAPP = { lobby: 'Start quizen', svar: 'Vis fasit nå', buzz: 'Vis fasit nå', fasit: 'Neste spørsmål', tavle: 'Neste kategori', slutt: 'Ny runde' };
+// ---------- nedtellingene ----------
+// Tidene huskes for hver spillform i denne nettleseren, og sendes med når quizen starter.
+const HUSK_TIDER = 'quiz-tider';
+let egneTider = {}; // { klassisk: { svar: 30 } }, bare det gamemaster har endret
+try { egneTider = JSON.parse(localStorage.getItem(HUSK_TIDER)) ?? {}; } catch { /* de vanlige tidene */ }
+const aktuelleTider = () => Object.entries(tiderFor(form, !!$('skriv').value));
+const tid = (navn) => rensTid(navn, egneTider[form]?.[navn]);
+function lagreTider(endret) {
+  egneTider = { ...egneTider, [form]: endret };
+  try { localStorage.setItem(HUSK_TIDER, JSON.stringify(egneTider)); } catch { /* privat modus */ }
+  tegnTider();
+}
+// Feltene bygges bare på nytt når spillformen endres, så man ikke mister plassen mens man skriver.
+function tegnTider() {
+  const alle = aktuelleTider();
+  sett($('tider'), `${alle.map(([navn, tekst]) => `<label>${tekst}<span><input type="number" inputmode="numeric" data-tid="${navn}" min="${TIDER[navn].min}" max="${TIDER[navn].maks}"> sek</span></label>`).join('')}<button type="button">Vanlige tider</button>`);
+  for (const el of $('tider').querySelectorAll('input')) if (el.value !== String(tid(el.dataset.tid))) el.value = tid(el.dataset.tid);
+  $('tider').querySelector('button').hidden = alle.every(([navn]) => tid(navn) === TIDER[navn].vanlig);
+}
+$('tider').addEventListener('change', (e) => {
+  const { tid: navn } = e.target.dataset;
+  lagreTider({ ...egneTider[form], [navn]: rensTid(navn, e.target.value === '' ? null : Number(e.target.value)) });
+});
+$('tider').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+$('tider').addEventListener('click', (e) => { if (e.target.closest('button')) lagreTider({}); });
+$('skriv').addEventListener('change', tegnTider);
+
+const VENTER = { brett: '{Laget|Spilleren} velger …', prov: '{Laget|Spilleren} svarer …', dom: 'Døm svaret først' };
+const KNAPP = { lobby: 'Start quizen', svar: 'Vis fasit nå', buzz: 'Vis fasit nå', fasit: 'Neste spørsmål', tavle: 'Neste kategori', slutt: 'Ny runde', ...modus.KNAPPER };
 
 function tegn() {
   tegnUtseende();
   sett($('naa'), naa());
+  modus.etterNaa(t);
   const rullet = $('folk').scrollTop;
   if (sett($('folk'), folk()) && rullet) $('folk').scrollTo(0, rullet);
   const sjakkFerdig = t.fase === 'brett' && !!t.jeopardy?.ferdig;
-  $('videre').textContent = sjakkFerdig || (t.fase === 'fasit' && t.nr >= t.antall && t.jeopardy?.form !== 'bondesjakk') ? 'Se hvem som vant' : t.jeopardy && t.fase === 'fasit' ? 'Tilbake til brettet' : KNAPP[t.fase] ?? VENTER[t.fase] ?? 'Vent litt …';
+  const ferdig = t.modus?.ferdig ?? (t.antall !== null && t.nr >= t.antall);
+  $('videre').textContent = ord(sjakkFerdig || (t.fase === 'fasit' && ferdig && t.jeopardy?.form !== 'bondesjakk') ? 'Se hvem som vant' : t.jeopardy && t.fase === 'fasit' ? 'Tilbake til brettet' : t.fase === 'fasit' && t.modus && !t.sporsmal ? 'Neste runde' : KNAPP[t.fase] ?? VENTER[t.fase] ?? 'Vent litt …');
   $('videre').disabled = !(KNAPP[t.fase] || sjakkFerdig) || (t.fase === 'lobby' && !t.tavle.length);
   $('valgene').hidden = t.fase !== 'lobby';
   $('avbryt').hidden = t.fase === 'lobby';
+  $('aapnepaanytt').hidden = t.fase === 'lobby' || !t.tilbake.length;
   $('lyd').textContent = `Lyd på TV: ${t.lyd ? 'på' : 'av'}`;
   $('lyd').setAttribute('aria-pressed', t.lyd);
   tikk();
@@ -209,29 +258,54 @@ function tikk() {
 }
 setInterval(tikk, 200);
 
-function gaaVidere() {
-  if (!t || $('videre').disabled) return;
-  if (t.fase === 'lobby') gm('start', { antall: Number($('antall').value), kategorier: Number($('kategorier').value), vanlige: Number($('vanlige').value), ...(form !== 'klassisk' && { jeopardy: { skriv: !!$('skriv').value, form } }) });
-  else gm('videre', { fase: t.fase, nr: t.nr });
+let gaar = false; // venter på svar fra serveren, så et dobbelttrykk teller én gang
+async function gaaVidere() {
+  if (!t || gaar || $('videre').disabled) return;
+  gaar = true;
+  const gammel = performance.now() - t.mottatt > 2000;
+  const svar = await videre();
+  gaar = false;
+  if (svar?.tatt === false && gammel) melding('Denne siden hang etter, og er oppdatert nå. Prøv igjen.');
 }
+function videre() {
+  if (t.fase === 'lobby') return gm('start', { antall: Number($('antall').value), kategorier: Number($('kategorier').value), vanlige: Number($('vanlige').value), tider: Object.fromEntries(aktuelleTider().map(([navn]) => [navn, tid(navn)])), ...(modus.erModus(form) ? { modus: form } : form !== 'klassisk' && { jeopardy: { skriv: !!$('skriv').value, form } }) }, 3);
+  return gm('videre', { fase: t.fase, nr: t.nr }, 3);
+}
+
+// ---------- spill på nytt ----------
+let paaNyttRunde = 0; // spørsmålet vi var på da valget ble åpnet
+$('aapnepaanytt').addEventListener('click', () => {
+  paaNyttRunde = t.runde;
+  $('paanyttvalg').innerHTML = t.tilbake.map((b, i) => `<button type="button" data-steg="${i}"><b>${i ? 'Tilbake til' : 'Spill'} ${t.modus && t.modus.form !== 'overlev' ? 'runde' : 'spørsmål'} ${b.nr}${i ? '' : ' på nytt'}</b><span>${trygg(b.tekst)}</span></button>`).join('');
+  $('paanytt').showModal();
+});
+$('lukkpaanytt').addEventListener('click', () => $('paanytt').close());
+$('paanyttvalg').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  $('paanytt').close();
+  gm('paa-nytt', { steg: Number(b.dataset.steg), runde: paaNyttRunde });
+});
 $('videre').addEventListener('click', gaaVidere);
 $('lyd').addEventListener('click', () => gm('lyd', { paa: !t?.lyd }));
 $('aapnetv').addEventListener('click', () => window.open('/tv', 'julequiz-for-gutta-tv', 'popup,width=1280,height=720'));
 // Egen fane, så quizen står klar i denne. Den nye fanen arver vertskoden.
 $('aapnealle').addEventListener('click', () => window.open('/sporsmal', 'quiz-alle-sporsmal'));
 // Reglene i samme design, åpnet på spillformen som er valgt.
-$('aapneregler').addEventListener('click', () => window.open(`/regler?tema=${document.documentElement.dataset.tema ?? ''}#${form}`, 'quiz-regler'));
+$('aapneregler').addEventListener('click', () => window.open(`/regler?tema=${document.documentElement.dataset.tema ?? ''}&ord=${t?.quiz.ord ?? ''}#${form}`, 'quiz-regler'));
 $('avbryt').addEventListener('click', () => { if (confirm('Avslutte quizen? Poengene forsvinner.')) gm('avbryt'); });
 $('gm').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (b?.dataset.poeng) gm('poeng', { nr: Number(b.dataset.nr), endring: Number(b.dataset.poeng) });
+  if (b?.dataset.liv) gm('liv', { nr: Number(b.dataset.nr), endring: Number(b.dataset.liv) });
+  if (b?.dataset.godkjenn) gm('godkjenn', { gjett: Number(b.dataset.godkjenn) });
   if (b?.dataset.rute) {
     const [kategori, rad] = b.dataset.rute.split('-').map(Number);
     gm('velg-rute', { kategori, rad });
   }
   if (b?.dataset.dom !== undefined) gm('dom', { riktig: !!b.dataset.dom, lag: Number(b.dataset.lag) });
   if (b?.dataset.neste !== undefined) gm('neste-velger');
-  if (b?.dataset.resultat !== undefined && confirm('Avslutte før brettet er tomt og vise resultatet?')) gm('resultat');
+  if (b?.dataset.resultat !== undefined && confirm(t.modus ? 'Avslutte her og vise resultatet?' : 'Avslutte før brettet er tomt og vise resultatet?')) gm('resultat');
   if (b?.dataset.fjern) {
     const s = t.tavle.find((x) => x.nr === Number(b.dataset.fjern));
     if (s && (t.fase === 'lobby' || confirm(`Kaste ut ${s.navn}? Poengene forsvinner.`))) gm('fjern', { nr: s.nr });
@@ -258,7 +332,8 @@ else {
   fyllValg();
   egneSporsmal({ sett: (ny) => { info = ny; fyllValg(); tegn(); }, hode: kodehode, info });
   lytt(`/api/strom?rolle=gm&kode=${encodeURIComponent(kode)}`, {
-    vedTilstand: (ny) => { const forste = !t; t = ny; tegn(); if (forste) hentUtseende(); },
+    vedTilstand: (ny) => { const nyServer = t?.okt !== ny.okt; t = ny; tegn(); if (nyServer) hentUtseende(); },
+    vedStrek: (d) => modus.lerret.motta(d),
     vedBrudd: (brutt) => melding(brutt ? 'Mistet kontakten med quizen. Prøver igjen …' : ''),
   });
 }

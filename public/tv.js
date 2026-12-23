@@ -3,6 +3,8 @@ import { tema, brukTema, tittel } from '/tema.js';
 import { tallTekst } from '/poengregel.js';
 import { delbar, lagfarge, lytt, sett, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 import * as lyd from '/lyd.js';
+import { SPOK, avsloring } from '/moduser.js';
+import { etterScene, lerret, livEllerPoeng, livslapp, modusMerke, modusScene, modusStripe } from '/tv-moduser.js';
 
 const $ = (id) => document.getElementById(id);
 const scene = $('scene');
@@ -104,8 +106,10 @@ function skrevet(s) {
 function stripe() {
   const s = t.sporsmal;
   if (t.jeopardy) return jeopardyStripe(s);
+  const spok = t.modus?.spok?.at(-1);
+  if (spok && t.fase !== 'fasit') return `<div class="stripe meme">${trygg(spok.fra)} spøker hos ${trygg(spok.paa)}!</div>`;
   if (t.fase === 'les') return '<div class="stripe meme">Les først. Ja, dere også.</div>';
-  if (t.fase === 'svar') return `<div class="stripe klar meme">${s.slider ? 'Dra i slideren!' : 'Svar på mobilen!'} ${s.antallSvart} av ${t.tavle.length} har svart</div>`;
+  if (t.fase === 'svar') return `<div class="stripe klar meme">${s.slider ? 'Dra i slideren!' : 'Svar på mobilen!'} ${s.antallSvart} av ${t.modus?.igjen ?? t.tavle.length} har svart</div>`;
   if (!s.vinner) return `<div class="stripe meme">${!s.antallSvart ? 'Ingen svarte' : s.slider ? 'Ingen var i nærheten' : 'Ingen svarte riktig'}</div>`;
   if (s.slider) return `<div class="stripe meme">Nærmest: ${trygg(s.vinner.navn)} +${s.vinner.poeng}</div>`;
   const rette = s.valgt[s.fasit].length;
@@ -143,7 +147,7 @@ function runde() {
     `<li class="farge${i} ${fasit && s.fasit === i ? 'rett' : ''} ${!fasit && s.feilValg?.includes(i) ? 'bom' : ''}"><b>${BOKSTAV[i]}</b><span class="ord">${trygg(a)}${fasit && s.valgt[i].length ? hvem(s.valgt[i]) : ''}</span></li>`).join('');
   return `<div class="runde ${fasit ? 'fasit' : ''}">
     <div class="topp">
-      <div class="lapp gul">${t.jeopardy?.form === 'bondesjakk' ? 'Bondesjakk' : s.verdi ? `${s.verdi} poeng` : `Spørsmål ${t.nr} av ${t.antall}`}</div>
+      <div class="lapp gul">${t.jeopardy?.form === 'bondesjakk' ? 'Bondesjakk' : s.verdi ? `${s.verdi} poeng` : t.modus ? `Spørsmål ${t.nr}, ${t.modus.igjen} {lag|${t.modus.igjen === 1 ? 'spiller' : 'spillere'}} igjen` : `Spørsmål ${t.nr} av ${t.antall}`}</div>
       <div class="lapp">${trygg(s.tema)}</div>
       ${fasit || s.verdi ? '' : `<div class="lapp verdt">${s.slider ? 'Inntil' : 'Verdt'} <b></b></div>`}
       <div class="tid" ${t.frist ? '' : 'style="visibility:hidden"'}><i></i><b class="meme"></b></div>
@@ -164,24 +168,28 @@ function tavle() {
   const n = t.tavle.length;
   const rader = t.tavle.map((s, i) => `
     <li class="rad ${s.sist ? 'sist' : ''}" style="--i:${i}"><b>${s.plass}.</b>${FIGUR[s.figur]}<span>${trygg(s.navn)}</span>
-      ${s.sist ? `<small>${trygg(t.sistTekst)}</small><span class="sistfigur">${FIGUR[tema.reaksjon.sist]}</span>` : ''}${tall(s.poeng)}</li>`).join('');
+      ${s.sist ? `<small>${trygg(t.sistTekst)}</small><span class="sistfigur">${FIGUR[tema.reaksjon.sist]}</span>` : ''}${overlev() ? livEllerPoeng(t, s) : tall(s.poeng)}</li>`).join('');
   const hode = slutt && vinnere.length
     ? `<div class="vinner"><div class="midt">${FIGUR.gris}</div><div class="meme">${tema.vinner[vinnere.length > 1 ? 1 : 0]}:<br>${vinnere.map((v) => trygg(v.navn)).join(' og ')}</div></div>`
     : `<div class="meme">${tema.tavle}</div>`;
   return `<div class="tavle ${slutt ? 'slutt' : ''}">${hode}<ol class="ramme ${n > 10 ? 'to' : n > (slutt ? 4 : 6) ? 'tett' : ''}">${rader}</ol></div>`;
 }
 
+const overlev = () => t.modus?.form === 'overlev';
+
 function sidetavle() {
   const fasit = t.fase === 'fasit';
   const merke = (x) => {
+    if (overlev()) return fasit ? '' : t.modus.spok.some((p) => p.paaNr === x.nr) ? 'Plages' : x.svart ? 'Levert' : '';
     if (fasit) return x.fikk ? `${x.fikk > 0 ? '+' : ''}${poeng(x.fikk)}` : '';
+    if (t.modus) return modusMerke(t, x);
     if (!t.jeopardy) return x.svart ? 'Levert' : '';
     return x.svarer ? 'Svarer' : x.svart ? 'Feil' : t.fase === 'brett' && x.velger ? 'Velger' : '';
   };
   const vis = t.tavle.slice(0, t.tavle.length > 9 ? 8 : 9);
-  const rader = vis.map((x) => `<div class="rad ${x.svarer || (t.jeopardy ? t.fase === 'brett' && x.velger : x.svart) ? 'svart' : ''} ${x.paa ? '' : 'borte'}">${FIGUR[x.figur]}<span>${trygg(x.navn)}</span>${x.rekke >= t.rekkeregel.fra ? flamme(x.rekke, t.rekkeregel.fra) : ''}${merke(x) ? `<small class="${t.jeopardy && (fasit ? x.fikk < 0 : x.svart) ? 'bom' : ''}">${merke(x)}</small>` : ''}${tall(x.poeng)}</div>`).join('');
+  const rader = vis.map((x) => `<div class="rad ${x.svarer || (t.jeopardy ? t.fase === 'brett' && x.velger : x.svart && !t.modus?.tapte?.some((y) => y.nr === x.nr)) ? 'svart' : ''} ${x.paa ? '' : 'borte'} ${x.liv === 0 ? 'dod' : ''}">${x.liv === 0 ? SPOK : FIGUR[x.figur]}<span>${trygg(x.navn)}</span>${x.rekke >= t.rekkeregel.fra ? flamme(x.rekke, t.rekkeregel.fra) : ''}${merke(x) ? `<small class="${t.jeopardy && (fasit ? x.fikk < 0 : x.svart) ? 'bom' : ''}">${merke(x)}</small>` : ''}${overlev() ? livEllerPoeng(t, x) : tall(x.poeng)}</div>`).join('');
   const rest = t.tavle.length - vis.length;
-  return `<h2>Poeng</h2>${rader}${rest > 0 ? `<p class="flere">… og ${rest} til</p>` : ''}`;
+  return `<h2>${overlev() ? 'Liv igjen' : 'Poeng'}</h2>${rader}${rest > 0 ? `<p class="flere">… og ${rest} til</p>` : ''}`;
 }
 
 // ---------- reaksjoner ----------
@@ -197,7 +205,8 @@ function visForst(r) {
 }
 function tegnStripe() {
   const el = $('stripe');
-  if (el && t.sporsmal) sett(el, ['svar', 'prov'].includes(t.fase) && performance.now() < forstTil ? forstHtml : stripe());
+  if (el && t.modus && !t.sporsmal) sett(el, modusStripe(t));
+  else if (el && t.sporsmal) sett(el, ['svar', 'prov'].includes(t.fase) && performance.now() < forstTil ? forstHtml : stripe());
 }
 
 function visReaksjon(r) {
@@ -222,9 +231,21 @@ function visReaksjon(r) {
 // ---------- streak ----------
 // Etter reaksjonen på fasiten: lag som kom på fyr, som brenner videre, eller som mistet rekka.
 let fyrTimer = 0;
-function visFyr(nr) {
+function visLiv(runde) {
+  const lapp = t.fase === 'fasit' && t.runde === runde && t.modus && livslapp(t);
+  if (!lapp) return;
   const el = $('fyr');
-  if (t.fase !== 'fasit' || t.nr !== nr || t.jeopardy) return;
+  el.className = 'liv';
+  el.innerHTML = `${lapp.bilde}<div><strong class="meme">${lapp.tittel}</strong>${lapp.linjer.slice(0, 4).map((l) => `<span>${l}</span>`).join('')}</div>`;
+  el.hidden = false;
+  lyd.spill(lapp.ut ? 'ingen' : 'feil');
+  clearTimeout(fyrTimer);
+  fyrTimer = setTimeout(() => { el.hidden = true; }, 4500);
+}
+function visFyr(runde) {
+  const el = $('fyr');
+  if (overlev()) return visLiv(runde);
+  if (t.fase !== 'fasit' || t.runde !== runde || t.jeopardy || t.modus) return;
   const fra = t.rekkeregel.fra;
   const nye = t.tavle.filter((x) => x.rekke === fra && x.fikk > 0);
   const brenner = t.tavle.filter((x) => x.bonus);
@@ -254,9 +275,11 @@ function tegn() {
     lyd.settLyd(t.lyd);
     if (t.lyd) lyd.musikk();
   }
-  const iRunde = !!t.sporsmal;
+  const iModus = !!t.modus && !t.sporsmal && t.fase !== 'slutt';
+  const iRunde = !!t.sporsmal || iModus;
   if (t.fase === 'lobby') { sett(scene, lobby()); gjester(); }
   else if (t.kategori) sett(scene, kategori());
+  else if (iModus) sett(scene, modusScene(t));
   else if (iRunde) sett(scene, runde());
   else if (t.fase === 'brett') sett(scene, t.jeopardy.form === 'bondesjakk' ? sjakk() : brett());
   else sett(scene, tavle());
@@ -265,6 +288,11 @@ function tegn() {
   stilling.hidden = !medPoeng;
   stilling.className = 'ramme';
   if (medPoeng) sett(stilling, sidetavle());
+  // I Bløffen må poengene vente til sannheten er vist.
+  const bloffet = iModus && t.modus.form === 'bloff' && t.fase === 'fasit';
+  if (bloffet) stilling.style.setProperty('--sant', `${avsloring(t.modus.svarene).sant}s`);
+  stilling.classList.toggle('venter', bloffet);
+  etterScene(t);
 
   if (t.fase !== forrigeFase || t.igjenMs > maksMs) maksMs = t.igjenMs ?? 1;
   if (!t.reaksjon) reaksjon.hidden = true;
@@ -273,23 +301,37 @@ function tegn() {
   tegnStripe();
   lydForSvar();
   if (t.fase !== forrigeFase && forrigeFase) {
-    if (['tavle', 'kategori', 'brett'].includes(t.fase)) lyd.spill('bjeller');
+    if (['tavle', 'kategori', 'brett', 'skriv', 'velg', 'stem', 'ord', 'tegn'].includes(t.fase)) lyd.spill('bjeller');
     if (t.fase === 'buzz' && forrigeFase !== 'les') lyd.spill('feil'); // noen bommet, og de andre får prøve
     if (t.fase === 'slutt') { lyd.spill('riktig'); konfetti(320); }
-    if (t.fase === 'fasit') setTimeout(visFyr, VARER.riktig + 300, t.nr);
+    if (t.fase === 'fasit' && iModus) modusLyd();
+    else if (t.fase === 'fasit') setTimeout(visFyr, VARER.riktig + 300, t.runde);
     if (t.fase === 'brett' && t.jeopardy?.linje) { lyd.spill('riktig'); konfetti(320); } // tre på rad i Bondesjakk
   }
   forrigeFase = t.fase;
 }
 
+// Nytt resultat i Bløffen, Hvem i rommet og Tegn og gjett: lyden kommer når svaret er å se.
+function modusLyd() {
+  const m = t.modus;
+  const { runde } = t;
+  const bra = m.form === 'bloff' ? m.svarene.some((x) => x.sant && x.valgtAv.length) : m.form === 'hvem' ? m.resultat.some((x) => x.topp) : m.antallRiktige > 0;
+  setTimeout(() => {
+    if (t.fase !== 'fasit' || t.runde !== runde) return;
+    lyd.spill(bra ? 'riktig' : 'ingen');
+    if (bra) konfetti(120);
+  }, m.form === 'bloff' ? avsloring(m.svarene).sant * 1000 : 500);
+}
+
 // Laget sin egen lyd spilles når det blir med, og hver gang det leverer et svar.
 let hort = null;
 function lydForSvar() {
-  const naa = new Set(t.tavle.flatMap((s) => [`med${s.nr}`, ...((s.svart || s.svarer) && t.sporsmal ? [`${t.nr}-${s.nr}`] : [])]));
+  const nr = t.modus ? `${t.runde}${t.sporsmal ? '' : t.fase}` : t.runde; // i Bløffen leverer lagene to ganger i hver runde
+  const naa = new Set(t.tavle.flatMap((s) => [`med${s.nr}`, ...((s.svart || s.svarer) && (t.sporsmal || t.modus) ? [`${nr}-${s.nr}`] : [])]));
   let nye = 0;
   if (hort) {
     for (const s of t.tavle) {
-      const ny = !hort.has(`med${s.nr}`) || (naa.has(`${t.nr}-${s.nr}`) && !hort.has(`${t.nr}-${s.nr}`));
+      const ny = !hort.has(`med${s.nr}`) || (naa.has(`${nr}-${s.nr}`) && !hort.has(`${nr}-${s.nr}`));
       if (ny) setTimeout(() => lyd.spill('lag', s.laglyd), nye++ * 250);
     }
   }
@@ -306,7 +348,7 @@ setInterval(() => {
   const sek = Math.ceil(igjen / 1000);
   el.querySelector('i').style.transform = `scaleX(${Math.min(1, igjen / maksMs)})`;
   el.querySelector('b').textContent = sek;
-  const snart = sek <= 5 && ['svar', 'buzz', 'prov'].includes(t.fase);
+  const snart = sek <= 5 && ['svar', 'buzz', 'prov', 'skriv', 'velg', 'stem', 'tegn'].includes(t.fase);
   el.classList.toggle('snart', snart);
   if (snart && sek !== sisteSekund && igjen > 0) lyd.spill('tikk');
   sisteSekund = sek;
@@ -405,5 +447,6 @@ ROLIG.addEventListener('change', () => { if (!ROLIG.matches) requestAnimationFra
 // ---------- oppstart ----------
 lytt('/api/strom', {
   vedTilstand: (ny) => { t = ny; tegn(); },
+  vedStrek: (d) => lerret.motta(d),
   vedBrudd: (b) => { $('brudd').hidden = !b; },
 });

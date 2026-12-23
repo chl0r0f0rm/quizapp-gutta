@@ -1,4 +1,5 @@
 import { wordart } from '/figurer.js';
+import { brukOrd } from '/ord.js';
 import { TEMAER, FORSTE_TEMA, delNavn } from '/temaer.js';
 
 // Designet og navnet som gjelder nå. Følger med i alt serveren sender.
@@ -8,6 +9,7 @@ const rot = document.documentElement;
 // Gir true når designet ble byttet, så siden kan tegne det som ikke styres av CSS på nytt.
 export function brukTema(quiz, foran = '', bak = '') {
   document.title = `${foran}${quiz.navn}${bak}`;
+  brukOrd(quiz.ord);
   if (rot.dataset.tema === quiz.tema) return false;
   tema = TEMAER[quiz.tema];
   rot.dataset.tema = quiz.tema;
