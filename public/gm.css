@@ -131,7 +131,8 @@ kbd { background: #fff; border: 1px solid #555; border-bottom-width: 3px; paddin
 footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--blekk); color: #fff; border: 4px ridge var(--gull); padding: .7rem 1rem; }
 #melding { flex: 1; min-width: 8rem; color: var(--neon); font-family: var(--komisk); }
 #valgene { display: flex; gap: 1rem; flex-wrap: wrap; }
-#valgene select { color: #111; background: #fff; padding: .3rem; }
+#styring { white-space: nowrap; }
+#valgene select, #styring select { color: #111; background: #fff; padding: .3rem; }
 #videre { font-size: 1.8rem; min-width: 14rem; }
 
 #ikkevert { place-self: center; max-width: 34rem; display: grid; justify-items: center; gap: 1rem; text-align: center; }

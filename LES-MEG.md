@@ -59,6 +59,13 @@ Du kan for eksempel bestemme når svarknappene eller buzzeren åpner, og hvor la
 Tidene gjelder fra neste start. Nettleseren husker dem for hver spillform, og **Vanlige tider** setter dem tilbake.
 Grensene og de vanlige tidene ligger i `public/tider.js`.
 
+## Quiz uten gamemaster
+
+Klassisk quiz kan gå av seg selv. Sett **Gamemaster** til **Automatisk** ved siden av spillformene, og start. Vanlig er **Manuell**, der du trykker deg videre.
+Fasiten vises i 12 sekunder og poengtavla i 8, og så går quizen videre til vinneren er kåret. Tidene endrer du sammen med de andre nedtellingene.
+Du kan lukke gamemaster-siden etter start. Lar du den stå, er fasiten skjult til alle har svart, så du kan være med og spille.
+Du kan bytte nede til høyre midt i quizen, for eksempel til **Manuell** når dere vil ta en pause.
+
 ## Når noe går galt
 
 Skjermene merker selv at de har mistet kontakten, og henter seg inn igjen i løpet av noen sekunder. Du skal ikke trenge å laste sidene på nytt.

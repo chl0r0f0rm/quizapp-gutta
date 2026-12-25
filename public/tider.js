@@ -4,6 +4,8 @@ export const TIDER = {
   kategori: { vanlig: 4, min: 1, maks: 30 }, // plakaten før hver ny kategori
   les: { vanlig: 3, min: 1, maks: 60 }, // spørsmålet vises, men svarknappene eller buzzeren er låst
   svar: { vanlig: 20, min: 5, maks: 180 }, // tid til å svare, og tida poengene synker over
+  fasit: { vanlig: 12, min: 5, maks: 60 }, // fasiten vises, når quizen går av seg selv
+  tavle: { vanlig: 8, min: 3, maks: 60 }, // poengtavla mellom kategoriene, når quizen går av seg selv
   buzz: { vanlig: 20, min: 3, maks: 180 }, // tid til å trykke på buzzeren
   velg: { vanlig: 10, min: 3, maks: 120 }, // tid til å velge blant alternativene når man har ordet
   skriv: { vanlig: 45, min: 10, maks: 300 }, // tid til å skrive svaret når man har ordet
@@ -16,10 +18,11 @@ export const TIDER = {
 };
 
 // Det gamemaster kan stille på i hver spillform. skriv: lagene skriver svaret i stedet for å velge.
-export function tiderFor(form, skriv = false) {
+// auto: quizen går av seg selv, så fasiten og poengtavla har også en klokke.
+export function tiderFor(form, skriv = false, auto = false) {
   const svare = skriv ? 'skriv' : 'velg';
   return {
-    klassisk: { kategori: 'Kategoriplakat', les: 'Før svarene åpner', svar: 'Tid til å svare' },
+    klassisk: { kategori: 'Kategoriplakat', les: 'Før svarene åpner', svar: 'Tid til å svare', ...(auto && { fasit: 'Fasit', tavle: 'Poengtavle' }) },
     jeopardy: { les: 'Før buzzeren åpner', buzz: 'Tid til å buzze', [svare]: 'Svare etter buzz' },
     bondesjakk: { les: 'Før {laget|spilleren} kan svare', [svare]: 'Tid til å svare', buzz: 'Buzze for å stjele' },
     overlev: { les: 'Før svarene åpner', svar: 'Tid til å svare', spok: 'Spøkelsene plager i' },

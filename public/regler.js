@@ -87,7 +87,7 @@ const FORMER = [
     steg: [
       ['koden', '{Ett lag|Én spiller} per mobil', 'Skann koden på TV-en. Skriv {lagnavn|navnet ditt}, velg figur og {laglyd|lyd}.'],
       ['tv', 'Følg med på TV-en', 'Spørsmålene, brettet og poengtavla står på storskjermen.'],
-      ['gm', 'Gamemaster styrer', 'Gamemaster velger spillform, går videre og kan gi eller ta 50 poeng.'],
+      ['gm', 'Gamemaster styrer', 'Gamemaster velger spillform, går videre og kan gi eller ta 50 poeng. Klassisk quiz kan også gå av seg selv.'],
     ],
   },
   {

@@ -353,7 +353,7 @@ setInterval(() => {
   const igjen = Math.max(0, t.frist - performance.now());
   const sek = Math.ceil(igjen / 1000);
   el.querySelector('i').style.transform = `scaleX(${Math.min(1, igjen / maksMs)})`;
-  el.querySelector('b').textContent = sek;
+  el.querySelector('b').textContent = t.fase === 'fasit' ? `Neste om ${sek}` : sek; // når quizen går av seg selv
   const snart = sek <= 5 && ['svar', 'buzz', 'prov', 'skriv', 'velg', 'stem', 'tegn'].includes(t.fase);
   el.classList.toggle('snart', snart);
   if (snart && sek !== sisteSekund && igjen > 0) lyd.spill('tikk');
