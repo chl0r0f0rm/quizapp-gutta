@@ -3,9 +3,10 @@ import { FIGUR } from '/figurer.js';
 import { FARGENAVN, FARGER, Lerret, TYKKELSER } from '/lerret.js';
 import { SPOK, avsloring } from '/moduser.js';
 import { ROLIG, send, trygg } from '/strom.js';
+import { figur } from '/tema.js';
 
 const $ = (id) => document.getElementById(id);
-const bilde = (f) => `<div class="stor">${FIGUR[f] ?? f}</div>`;
+const bilde = (f) => `<div class="stor">${figur(f) ?? f}</div>`;
 
 // Det siste mobilen har fått fra serveren, og laget sin id. Settes av deltaker.js.
 let t = null;

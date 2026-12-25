@@ -1,5 +1,5 @@
 // Spillereglene for hver spillform, med små tegninger i samme strek som resten av quizen.
-// Siden viser ingen fasit og trenger ikke vertskoden.
+// Siden viser ingen fasit og hører ikke til noe rom.
 import { FIGUR, FLAMME } from '/figurer.js';
 import { SPOK, hjerter } from '/moduser.js';
 import { brukOrd } from '/ord.js';
@@ -25,10 +25,10 @@ const buzz = (liten = false) => `<span class="buzz${liten ? ' liten' : ''}">Buzz
 
 const KATEGORIER = ['Sport', 'Film', 'Mat', 'Musikk', 'Natur', 'Historie', 'Geografi', 'Spill', 'Kunst'];
 // ruter: lagnummer (0, 1, 2) eller null. linje: rutene som lyser. valgt: ruta som blir valgt.
-const sjakk = ({ ruter = [], linje = [], valgt = -1, kategorier = true } = {}) => `<div class="sjakkbilde">${KATEGORIER.map((k, i) => {
+const sjakk = ({ ruter = [], linje = [], valgt = -1, kategorier = true, side = 3 } = {}) => `<div class="sjakkbilde" style="--side:${side}">${Array.from({ length: side * side }, (_, i) => {
   const lag = ruter[i];
   if (lag != null) return `<span class="eid${linje.includes(i) ? ' vinn' : ''}" style="--lag:${lagfarge(lag + 1)}">${figur(lag)}</span>`;
-  return `<span class="${i === valgt ? 'valgt' : ''}">${kategorier ? k : ''}</span>`;
+  return `<span class="${i === valgt ? 'valgt' : ''}">${kategorier ? KATEGORIER[i] : ''}</span>`;
 }).join('')}</div>`;
 
 const JKAT = ['Sport', 'Film', 'Mat', 'Natur'];
@@ -48,9 +48,9 @@ const BILDE = {
   tv: () => `<div class="tv"><div class="skjerm"><span class="lapp">Spørsmål 3 av 20</span><b>Hva er hovedstaden i Australia?</b><span class="klokke">3</span></div><div class="fot"></div></div>`,
   gm: () => `<div class="gmbilde"><span class="knapp liten">Neste spørsmål</span><span class="tast">Mellomrom</span><span class="pm"><i>−50</i><i>+50</i></span></div>`,
   svar: () => mobil(`<div class="valgene">${ALTERNATIVER.map((a, i) => `<span class="${i === 1 ? 'trykt' : ''}">${ball(i)}${a}</span>`).join('')}</div>`),
-  fart: () => `<div class="fart"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><defs><linearGradient id="fartfarge"><stop offset="0" style="stop-color:var(--gull)"/><stop offset="1" style="stop-color:var(--rod)"/></linearGradient></defs><path d="M4 4L196 66V96H4Z" fill="url(#fartfarge)" stroke="#111" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><b class="hoy">150</b><b class="lav">50</b><span class="akse"><span>Med en gang</span><span>Tida ute</span></span></div>`,
+  fart: () => `<div class="fart"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><defs><linearGradient id="fartfarge"><stop offset="0" style="stop-color:var(--gull)"/><stop offset="1" style="stop-color:var(--rod)"/></linearGradient></defs><path d="M4 4C22 50 70 64 196 66V96H4Z" fill="url(#fartfarge)" stroke="#111" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><b class="hoy">150</b><b class="lav">50</b><span class="akse"><span>Med en gang</span><span>Tida ute</span></span></div>`,
   slider: () => `<div class="sliderbilde"><p>Hvor høyt er Eiffeltårnet?</p><div class="bane"><i class="sone"></i><i class="fasit"></i><b class="knott"></b></div><div class="ender"><span>100 m</span><span>500 m</span></div></div>`,
-  flamme: () => `<div class="flammebilde"><span class="flamme">${FLAMME}<b>4</b></span><span class="bonus">+25</span></div>`,
+  flamme: () => `<div class="flammebilde"><span class="flamme">${FLAMME}<b>4</b></span><span class="bonus">+20</span></div>`,
   pall,
   jbrett: () => jbrett(),
   velg: () => mobil(jbrett('20'), '{Deres|Din} tur!'),
@@ -62,6 +62,7 @@ const BILDE = {
   ta: () => sjakk({ ruter: [null, null, null, null, 0, null, null, 1, null] }),
   stjel: () => `<div class="stjelbilde">${buzz(true)}${sjakk({ ruter: [null, 1, null, null, 0, null, null, 1, null], linje: [1] })}</div>`,
   rad: () => sjakk({ ruter: [0, 1, null, 2, 0, 1, null, 2, 0], linje: [0, 4, 8] }),
+  stort: () => sjakk({ side: 5, kategorier: false, ruter: Object.assign(Array(25).fill(null), { 1: 1, 6: 0, 8: 2, 12: 0, 13: 1, 16: 3, 18: 0, 21: 2 }), linje: [6, 12, 18] }),
   fullt: () => `<div class="fulltbilde">${sjakk({ ruter: [0, 1, 0, 0, 1, 1, 1, 0, 0] })}<p><span style="--lag:${lagfarge(1)}">5</span> mot <span style="--lag:${lagfarge(2)}">4</span></p></div>`,
   liv: () => `<div class="livbilde">${[3, 2, 1].map((n, i) => `<span>${figur(i)}${hjerter(n, 3)}</span>`).join('')}</div>`,
   mist: () => `<div class="livbilde mist"><span>${figur(1)}${hjerter(1, 3)}</span><b>−1</b></div>`,
@@ -82,7 +83,7 @@ const BILDE = {
 const FORMER = [
   {
     id: 'felles', navn: 'Før dere starter',
-    inn: 'Gjelder alle spillformene.',
+    inn: 'Gjelder alle spillformene. Klassisk quiz og Siste {lag|spiller} står tar opptil 60 {lag|spillere}, de andre opptil 30.',
     steg: [
       ['koden', '{Ett lag|Én spiller} per mobil', 'Skann koden på TV-en. Skriv {lagnavn|navnet ditt}, velg figur og {laglyd|lyd}.'],
       ['tv', 'Følg med på TV-en', 'Spørsmålene, brettet og poengtavla står på storskjermen.'],
@@ -95,9 +96,9 @@ const FORMER = [
     steg: [
       ['tv', 'Les spørsmålet', 'Spørsmålet kommer på TV-en. Svarknappene åpner etter noen sekunder.'],
       ['svar', 'Svar på mobilen', 'Trykk på ett av de fire svarene. {Dere|Du} får ett forsøk, og det kan ikke angres.'],
-      ['fart', 'Raskt er best', 'Riktig svar gir 150 poeng med en gang og synker til 50 når tida er ute. Feil svar gir 0.'],
+      ['fart', 'Raskt er best', 'Riktig svar gir alltid 50 poeng, og opptil 100 til for fart. Fartspoengene faller mest de første sekundene. Feil svar gir 0.'],
       ['slider', 'Gjett tallet', 'Noen spørsmål har et tall som svar. Dra knappen dit {dere|du} tror, og finjuster med pluss og minus. Nærmest får mest, og mer enn en femdel av skalaen unna gir 0.'],
-      ['flamme', 'Streak', 'Etter tre riktige på rad tennes flammen. Fra det fjerde gir hvert riktige svar 25 ekstra, helt til {dere|du} bommer.'],
+      ['flamme', 'Streak', 'Tre riktige på rad tenner flammen og gir 10 ekstra. Bonusen øker med 10 for hvert nye riktige svar, opp til 100, helt til {dere|du} bommer.'],
       ['pall', 'Vinneren', 'Poengene vises når fasiten kommer. Flest poeng etter siste spørsmål vinner.'],
     ],
   },
@@ -115,16 +116,17 @@ const FORMER = [
   },
   {
     id: 'bondesjakk', navn: 'Bondesjakk',
-    inn: 'Tre på rad, men hver rute er et spørsmål. Brettet har ni ruter med hver sin kategori.',
+    inn: 'Tre på rad, men hver rute er et spørsmål. Brettet har 9, 16 eller 25 ruter med hver sin kategori.',
     steg: [
-      ['sjakk', 'Brettet', 'Ni ruter, og hver rute er en kategori.'],
+      ['sjakk', 'Brettet', 'Hver rute er en kategori. Gamemaster velger 3 × 3, 4 × 4 eller 5 × 5.'],
       ['tur', '{Deres|Din} tur', 'Turen går på rundgang. {Laget|Spilleren} som har tur, velger rute og svarer først, uten buzzer.'],
       ['ta', 'Ta ruta', 'Riktig svar tar ruta. Den får {lagets|din} farge og figur.'],
       ['stjel', 'Stjel ruta', 'Feil svar åpner buzzeren for de andre, og riktig svar stjeler ruta. Tar ingen den, får den et nytt spørsmål neste gang.'],
       ['rad', 'Tre på rad', 'Vannrett, loddrett eller på skrå. Første {lag|spiller} med tre på rad vinner med en gang.'],
-      ['fullt', 'Fullt brett', 'Blir brettet fullt uten tre på rad, vinner {laget|den} med flest ruter.'],
+      ['stort', 'Store brett', 'Passer best når dere er flere enn to. Gamemaster kan også bestemme at det må være fire på rad.'],
+      ['fullt', 'Fullt brett', 'Blir brettet fullt uten vinner, vinner {laget|den} med flest ruter.'],
     ],
-    poeng: 'Hver rute gir 100 poeng, og tre på rad gir 600 ekstra. Det er ingen minuspoeng.',
+    poeng: 'Hver rute gir 100 poeng, og den som vinner, får så mye ekstra at ingen kan gå forbi. Det er ingen minuspoeng.',
   },
   {
     id: 'overlev', navn: 'Siste {lag|spiller} står',
@@ -166,7 +168,7 @@ const FORMER = [
       ['ord', 'Velg et ord', '{Laget|Den} som skal tegne, får tre ord: et lett, et middels og et vanskelig.'],
       ['tegning', 'Tegn', 'Tegningen vises på TV-en mens den blir til. Ingen bokstaver eller tall, og ikke si noe høyt.'],
       ['gjett', 'Gjett', 'De andre skriver på mobilen og kan gjette så mange ganger de vil. Små skrivefeil går bra.'],
-      ['fart', 'Raskt er best', 'Riktig gjett gir 150 poeng med en gang og synker til 50 når tida er ute.'],
+      ['fart', 'Raskt er best', 'Riktig gjett gir alltid 50 poeng, og opptil 100 til for fart. Fartspoengene faller mest i starten.'],
     ],
     poeng: 'Tegneren får 50 poeng for hver{t lag|} som klarer det, men høyst 200.',
   },

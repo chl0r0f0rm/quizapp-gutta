@@ -56,6 +56,20 @@ export const TEMAER = {
     glitter: ['#ffe14d', '#b78bff', '#7fe0c3', '#ff9ac1', '#ffffff'],
     sno: '#fff6a8',
   },
+  // Nedtonet, til samlinger på jobben. Uten sesong er det bare de vanlige kategoriene som er med.
+  jobb: {
+    navn: 'Samling',
+    quiz: 'Kveldens quiz',
+    sesong: 'ingen',
+    rolig: true, // rett skrift i stedet for WordArt, og mindre konfetti
+    figurer: ['kaffe', 'lyspaere', 'blyant', 'kompass', 'plante', 'paraply'],
+    bytt: { gris: 'pokal', krekel: 'kaffe' }, // figurene de andre designene deler
+    reaksjon: { feil: ['blyant', 'kompass'], riktig: ['pokal', 'lyspaere'], ingen: ['kaffe'], sist: 'paraply' },
+    vinner: ['Kveldens vinner', 'Kveldens vinnere'],
+    tavle: 'Stillingen',
+    glitter: ['#d9a441', '#f4f1e8', '#7fb0a4', '#9fb8c8'],
+    sno: null,
+  },
 };
 
 // Kategorier merket "vanlig" passer alltid. Resten hører til en sesong: jul når ikke noe annet står.

@@ -14,7 +14,7 @@ sjekkSporsmal(JSON.parse(readFileSync(path.join(ROT, 'sporsmal.json'), 'utf8')))
 
 rmSync(DIST, { recursive: true, force: true });
 cpSync(path.join(ROT, 'public'), DIST, { recursive: true });
-copyFileSync(path.join(DIST, 'deltaker.html'), path.join(DIST, 'index.html'));
+copyFileSync(path.join(DIST, 'forside.html'), path.join(DIST, 'index.html'));
 writeFileSync(path.join(DIST, 'genser.svg'), genserSvg());
 
 // Kopierer lydfilene i en mappe til dist/<navn>/, med filnavnene i dist/<navn>.json.

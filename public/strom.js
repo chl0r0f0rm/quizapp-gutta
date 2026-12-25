@@ -1,5 +1,6 @@
 import { ord } from '/ord.js';
 import { verdi } from '/poengregel.js';
+import { medRom, visStengt } from '/rom.js';
 
 // Felles for alle tre flatene: lytter på serveren og sender trykk tilbake.
 export const ROLIG = matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,6 +23,7 @@ async function hent(url, valg = {}, ms = 5000) {
 // Strømmen kan dø uten at nettleseren sier fra: etter dvale, når mobilen bytter nett, eller når noe på veien
 // holder den igjen. Derfor sjekker vi selv, kobler til på nytt, og henter tilstanden på vanlig måte imens.
 export function lytt(sti, { vedTilstand, vedBrudd, vedStrek }) {
+  sti = medRom(sti);
   const side = `${sti.includes('?') ? '&' : '?'}side=${Math.random().toString(36).slice(2)}`;
   let kilde;
   let av = false;
@@ -52,6 +54,7 @@ export function lytt(sti, { vedTilstand, vedBrudd, vedStrek }) {
     hentet = Date.now();
     henter ??= hent(sti.replace('/api/strom', '/api/tilstand'), {}, 3000)
       .then(({ ok, data }) => {
+        if (data.borte) return stengt();
         if (!ok) throw new TypeError(data.feil);
         if (av) return;
         vedBrudd(false);
@@ -70,6 +73,7 @@ export function lytt(sti, { vedTilstand, vedBrudd, vedStrek }) {
     kilde.addEventListener('puls', (e) => { liv(); sjekk(JSON.parse(e.data)); });
     // Tegningen i Tegn og gjett kommer i egne biter.
     if (vedStrek) kilde.addEventListener('strek', (e) => { liv(); vedStrek(JSON.parse(e.data)); });
+    kilde.addEventListener('stengt', () => stengt());
     kilde.onerror = () => { kilde.close(); lever = false; oppdater(); };
   };
   // Serveren sier hvor langt den er kommet. Er vi bakpå, og det ikke retter seg med en gang, henter vi selv.
@@ -99,20 +103,27 @@ export function lytt(sti, { vedTilstand, vedBrudd, vedStrek }) {
 
   start();
   const min = vakt = { sjekk };
-  return () => {
+  function slutt() {
     av = true;
     if (vakt === min) vakt = null;
     clearInterval(tikk);
     kilde.close();
     for (const [hva, naar] of vekkere) hva.removeEventListener(naar, vaakn);
-  };
+  }
+  function stengt() {
+    if (av) return;
+    slutt();
+    visStengt();
+  }
+  return slutt;
 }
 
 // forsok: så mange ganger vi prøver når nettet svikter. Bare for det serveren tåler å få to ganger.
 export async function send(sti, data = {}, hoder = {}, forsok = 1) {
   for (let i = 1; ; i++) {
     try {
-      const { ok, data: svar } = await hent(`/api/${sti}`, { method: 'POST', headers: { 'content-type': 'application/json', ...hoder }, body: JSON.stringify(data) }, forsok > 1 ? 3000 : 8000);
+      const { ok, data: svar } = await hent(medRom(`/api/${sti}`), { method: 'POST', headers: { 'content-type': 'application/json', ...hoder }, body: JSON.stringify(data) }, forsok > 1 ? 3000 : 8000);
+      if (svar.borte) visStengt();
       if (!ok) throw new Error(svar.feil ?? 'Noe gikk galt.');
       vakt?.sjekk(svar);
       return svar;
@@ -142,6 +153,11 @@ export function verdtNaa(t) {
 export const trygg = (s) => String(s).replace(/[&<>"'{|}]/g, (c) => `&#${c.charCodeAt(0)};`);
 // Viser nettleseren hvor de lange ordene i kategorinavnene kan deles når kolonnen er smal.
 export const delbar = (navn) => navn.replace(/\b(jule|allmenn|vinter)(tradisjoner|kunnskap|natur|idrett)\b/gi, '$1\u00AD$2');
+// På de store Bondesjakk-brettene er rutene så smale at flere av ordene må kunne deles.
+const DELES = /(verdens|barndoms|frilufts|hoved|jule|pop|dyre|geo|tekno|viten|opp|mys|vinter|tradi)(rekorder|minner|liv|steder|historie|musikk|kultur|riket|grafi|logi|skap|ussing|terier|mat|bord|filmer|sjoner)\b/gi;
+export const smalt = (navn) => delbar(navn).replace(DELES, '$1\u00AD$2').replace('/', '/\u200B');
+// Bokstavene i den lengste biten, så skriften kan gjøres så stor som ruta tåler.
+export const lengst = (navn) => Math.max(5, ...navn.replace(/\u00AD/g, '- ').replace(/-/g, '- ').split(/[ \u200B]+/).map((o) => o.length));
 // Hvert lag får sin farge på Bondesjakk-brettet.
 const LAGFARGER = ['#e2001a', '#1565c0', '#2e9e1f', '#ef7d00', '#8e24aa', '#00897b', '#d81b60', '#5d4037', '#3949ab', '#7c9a12'];
 export const lagfarge = (nr) => LAGFARGER[(nr - 1) % LAGFARGER.length];

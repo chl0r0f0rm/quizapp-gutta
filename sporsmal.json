@@ -21,7 +21,9 @@
       { "niva": 5, "sporsmal": "Hva er boknafisk?", "riktig": "Halvtørket fisk", "feil": ["Røykt fisk", "Fisk fra Bergen", "En bok om fisk"], "fakta": "Fisken henger ute en kort stund, så den er tørr utenpå og saftig inni. Det motsatte av svoger på julebord." },
       { "niva": 2, "sporsmal": "Hva gjør man gjerne med svoren før ribba skal i ovnen?", "riktig": "Skjærer ruter i den", "feil": ["Barberer den", "Trekker den av", "Dekker den med krem"], "fakta": "Ruter i svoren gjør at fettet renner ut og svoren popper. I teorien." },
       { "niva": 3, "sporsmal": "Hvilket rødt bær serveres ofte rørt med sukker til julemiddagen?", "riktig": "Tyttebær", "feil": ["Rips", "Kirsebær", "Kristtornbær"], "fakta": "Tyttebær inneholder benzosyre, og derfor holder tyttebærsyltetøy seg godt." },
-      { "niva": 3, "sporsmal": "I hvilken landsdel står pinnekjøtt tradisjonelt sterkest på julaften?", "riktig": "Vestlandet", "feil": ["Østlandet", "Trøndelag", "Syden"], "fakta": "På Vestlandet foretrekker rundt tre av fire pinnekjøtt, mens Østlandet holder på ribba." }
+      { "niva": 3, "sporsmal": "I hvilken landsdel står pinnekjøtt tradisjonelt sterkest på julaften?", "riktig": "Vestlandet", "feil": ["Østlandet", "Trøndelag", "Syden"], "fakta": "På Vestlandet foretrekker rundt tre av fire pinnekjøtt, mens Østlandet holder på ribba." },
+      { "niva": 2, "sporsmal": "Hvilken saus hører til risalamande?", "riktig": "Kirsebærsaus", "feil": ["Brunsaus", "Vaniljesaus", "Karamellsaus"], "fakta": "Retten er dansk, selv om navnet later som det er fransk." },
+      { "niva": 1, "sporsmal": "Hvilken grønnsak er surkål laget av?", "riktig": "Hodekål", "feil": ["Blomkål", "Rosenkål", "Brokkoli"], "fakta": "Den hvite heter surkål. Den røde heter rødkål og er også sur." }
     ]
   },
   {
@@ -46,7 +48,9 @@
       { "niva": 4, "sporsmal": "Hva er sukat?", "riktig": "Kandisert sitrusskall", "feil": ["Tørket papaya", "Farget gelé", "Restene av fjorårets kalender"], "fakta": "Skallet kokes i sukkerlake. Barn har plukket det ut av julekaka siden tidenes morgen." },
       { "niva": 3, "sporsmal": "Fra hvilket land kommer julekaka stollen?", "riktig": "Tyskland", "feil": ["Frankrike", "Polen", "Nederland"], "fakta": "Den mest kjente er fra Dresden. Formen skal minne om Jesusbarnet i svøp. Ingen ser det." },
       { "niva": 2, "sporsmal": "Fra hvilket land kommer panettone?", "riktig": "Italia", "feil": ["Spania", "Portugal", "Hellas"], "fakta": "Den høye, luftige kaka er fra Milano og overlever de fleste av oss i esken." },
-      { "niva": 5, "sporsmal": "Hva er den franske julekaka bûche de Noël formet som?", "riktig": "En vedkubbe", "feil": ["En nisselue", "En and", "Eiffeltårnet"], "fakta": "Det er rullekake i forkledning, etter den gamle skikken med å brenne en julekubbe." }
+      { "niva": 5, "sporsmal": "Hva er den franske julekaka bûche de Noël formet som?", "riktig": "En vedkubbe", "feil": ["En nisselue", "En and", "Eiffeltårnet"], "fakta": "Det er rullekake i forkledning, etter den gamle skikken med å brenne en julekubbe." },
+      { "niva": 3, "sporsmal": "Hvilket krydder pleier pepperkaker å ha sammen med kanel og nellik?", "riktig": "Ingefær", "feil": ["Basilikum", "Karri", "Timian"], "fakta": "Pepper er ikke alltid med, tross navnet." },
+      { "niva": 2, "sporsmal": "Hva får en gjærdeig til å heve?", "riktig": "Gjæren lager gass", "feil": ["Melet vokser i varme", "Sukkeret blir til luft", "Smøret koker"], "fakta": "Gassen er karbondioksid, den samme som i brus." }
     ]
   },
   {
@@ -72,7 +76,9 @@
       { "niva": 4, "sporsmal": "Hva er «englenes andel» når brennevin lagres på fat?", "riktig": "Det som fordamper", "feil": ["Det kirken fikk", "Det sjefen drikker", "Bunnfallet"], "fakta": "Litt forsvinner gjennom treverket hvert år. Englene har det fint." },
       { "niva": 1, "sporsmal": "Polonesen, dansen som ender i garderoben, er oppkalt etter et land. Hvilket?", "riktig": "Polen", "feil": ["Polynesia", "Portugal", "Bolivia"], "fakta": "Det var en høytidelig dans i skritt-tempo. Så kom norske firmafester." },
       { "niva": 5, "sporsmal": "«Karaoke» er japansk. Hva betyr det omtrent?", "riktig": "Tomt orkester", "feil": ["Sur katt", "Modig mann", "Beklager, naboer"], "fakta": "Kara betyr tom, og oke er kortform for orkester. Problemet er sjelden orkesteret." },
-      { "sporsmal": "Hvor mange liter er det i en champagneflaske av typen Nebukadnesar?", "riktig": 15, "min": 1, "maks": 40, "enhet": "liter", "fakta": "Det er tjue vanlige flasker i én. Ingen har klart å skjenke pent av den." }
+      { "sporsmal": "Hvor mange liter er det i en champagneflaske av typen Nebukadnesar?", "riktig": 15, "min": 1, "maks": 40, "enhet": "liter", "fakta": "Det er tjue vanlige flasker i én. Ingen har klart å skjenke pent av den." },
+      { "niva": 1, "sporsmal": "Hva er eggnog laget med?", "riktig": "Egg", "feil": ["Potet", "Havre", "Banan"], "fakta": "Drikken er mest kjent fra USA, der den kommer på kartong i november." },
+      { "niva": 2, "sporsmal": "Hva har du på deg når det står «smoking» på invitasjonen?", "riktig": "Svart dress med sløyfe", "feil": ["Joggedress", "Frakk og flosshatt", "Morgenkåpe"], "fakta": "Det har ingenting med røyking å gjøre lenger." }
     ]
   },
   {
@@ -98,7 +104,9 @@
       { "niva": 2, "sporsmal": "Hvem skrev fortellingen om Snekker Andersen og julenissen?", "riktig": "Alf Prøysen", "feil": ["Thorbjørn Egner", "Anne-Cath. Vestly", "Henrik Ibsen"], "fakta": "Snekkeren og nissen bytter plass på julaften. Historien ble til film i 2016." },
       { "niva": 4, "sporsmal": "Hva slags TV gjorde «Nissene på låven» narr av?", "riktig": "Reality-TV", "feil": ["Værmeldinga", "Kokkeprogrammer", "Skirenn"], "fakta": "Serien gikk på TVNorge i 2001, samme år som «Big Brother» kom til Norge." },
       { "niva": 1, "sporsmal": "Hvilken dag holder Kongen den årlige talen sin på TV?", "riktig": "Nyttårsaften", "feil": ["Julaften", "Første juledag", "Når han har tid"], "fakta": "Det er nyttårstalen. Statsministeren får snakke på første nyttårsdag, når alle har vondt i hodet." },
-      { "sporsmal": "Hvilket år gikk «Jul i Blåfjell» på NRK for første gang?", "riktig": 1999, "min": 1970, "maks": 2010, "enhet": "", "fakta": "Blånissene og rødnissene kranglet seg gjennom hele desember." }
+      { "sporsmal": "Hvilket år gikk «Jul i Blåfjell» på NRK for første gang?", "riktig": 1999, "min": 1970, "maks": 2010, "enhet": "", "fakta": "Blånissene og rødnissene kranglet seg gjennom hele desember." },
+      { "niva": 1, "sporsmal": "Hvor mange episoder har en vanlig norsk julekalender på TV?", "riktig": "24", "feil": ["12", "31", "7"], "fakta": "Da rekker den akkurat fram til julaften." },
+      { "niva": 3, "sporsmal": "Hvilken kanal sendte «Snøfall» i 2016?", "riktig": "NRK", "feil": ["TV 2", "TVNorge", "TV3"], "fakta": "Serien handler om Selma, som ønsker seg en familie." }
     ]
   },
   {
@@ -124,7 +132,9 @@
       { "niva": 5, "sporsmal": "Hvem spiller Scrooge i «The Muppet Christmas Carol»?", "riktig": "Michael Caine", "feil": ["Anthony Hopkins", "Sean Connery", "En grønn frosk"], "fakta": "Han bestemte seg for å spille helt alvorlig, som om dukkene var skuespillere på et nasjonalteater." },
       { "niva": 5, "sporsmal": "Byen i animasjonsfilmen «Klaus» har lånt navn fra en ekte hvalfangststasjon. Hvor lå den?", "riktig": "På Svalbard", "feil": ["På Grønland", "I Finnmark", "På Island"], "fakta": "Byen heter Smeerensburg, etter nederlandske Smeerenburg. Det betyr omtrent «spekkbyen»." },
       { "niva": 2, "sporsmal": "Hva gjør Karl Bertil Jonsson med pakkene han stjeler i den svenske juleklassikeren?", "riktig": "Gir dem til fattige", "feil": ["Selger dem", "Brenner dem", "Åpner dem på do"], "fakta": "Han er 14 år, sorterer post i jula og har Robin Hood som forbilde." },
-      { "sporsmal": "Hvilket år kom den første «Die Hard»-filmen?", "riktig": 1988, "min": 1975, "maks": 2020, "enhet": "", "fakta": "Om det er en julefilm, får dere krangle om selv. Det kom ikke til å gå bra uansett." }
+      { "sporsmal": "Hvilket år kom den første «Die Hard»-filmen?", "riktig": 1988, "min": 1975, "maks": 2020, "enhet": "", "fakta": "Om det er en julefilm, får dere krangle om selv. Det kom ikke til å gå bra uansett." },
+      { "niva": 2, "sporsmal": "Hvem spiller Grinchen i filmen fra 2000?", "riktig": "Jim Carrey", "feil": ["Robin Williams", "Eddie Murphy", "Will Ferrell"], "fakta": "Sminken tok flere timer hver dag." },
+      { "niva": 3, "sporsmal": "Hvem spiller Buddy i «Elf»?", "riktig": "Will Ferrell", "feil": ["Adam Sandler", "Ben Stiller", "Owen Wilson"], "fakta": "Han er 1,91 høy, og det er litt av poenget." }
     ]
   },
   {
@@ -150,7 +160,9 @@
       { "niva": 3, "kunValg": true, "sporsmal": "Hvilken av disse dagene er IKKE en offisiell helligdag i Norge?", "riktig": "Julaften", "feil": ["Første juledag", "Andre juledag", "Første nyttårsdag"], "fakta": "Julaften er formelt en vanlig arbeidsdag, selv om mange har fri eller går tidlig. Prøv å få tak i noen, da." },
       { "niva": 2, "sporsmal": "Hvilket plagg ble forbudt under okkupasjonen i 1942?", "riktig": "Røde luer", "feil": ["Strikkegensere", "Votter", "Ullundertøy"], "fakta": "Rød topplue var blitt et tegn på motstand. Nissen var plutselig en del av hjemmefronten." },
       { "niva": 5, "sporsmal": "Hvilken helgen er andre juledag oppkalt etter?", "riktig": "Stefan", "feil": ["Peter", "Nikolas", "Svein"], "fakta": "26. desember er Stefansdagen. Før var det vanlig med kappritt med hester den dagen." },
-      { "sporsmal": "Hvor mange dager er det fra 1. desember til tjuendedag jul 13. januar?", "riktig": 43, "min": 10, "maks": 90, "enhet": "dager", "fakta": "Altså seks uker med unnskyldning for å spise kake til frokost." }
+      { "sporsmal": "Hvor mange dager er det fra 1. desember til tjuendedag jul 13. januar?", "riktig": 43, "min": 10, "maks": 90, "enhet": "dager", "fakta": "Altså seks uker med unnskyldning for å spise kake til frokost." },
+      { "niva": 3, "sporsmal": "Hvilken dato er tjuende dag jul?", "riktig": "13. januar", "feil": ["1. januar", "20. januar", "2. februar"], "fakta": "Første dag jul er 25. desember. Treet har gjerne gitt opp før." },
+      { "niva": 1, "sporsmal": "Hvor mange adventssøndager er det før jul?", "riktig": "Fire", "feil": ["Tre", "Sju", "Tolv"], "fakta": "Ett lys for hver. Det første er alltid kortest til slutt." }
     ]
   },
   {
@@ -176,7 +188,9 @@
       { "niva": 5, "sporsmal": "Hvor mange retter er det tradisjon for på julaften i Polen?", "riktig": "12", "feil": ["3", "7", "24"], "fakta": "Tolv retter uten kjøtt, ofte med karpe. Og en ekstra tallerken til en uventet gjest." },
       { "niva": 2, "sporsmal": "Hvilken dato feirer den russisk-ortodokse kirken første juledag?", "riktig": "7. januar", "feil": ["24. desember", "1. januar", "29. februar"], "fakta": "Kirken følger den julianske kalenderen. Den er 13 dager etter, omtrent som posten." },
       { "niva": 2, "sporsmal": "Hvilken dato er Boxing Day i Storbritannia?", "riktig": "26. desember", "feil": ["24. desember", "27. desember", "2. januar"], "fakta": "Navnet kommer trolig av gavebokser til tjenestefolk og fattige, og ikke av familiekrangler." },
-      { "sporsmal": "Omtrent hvor langt er det i luftlinje fra Oslo til Nordpolen?", "riktig": 3350, "min": 500, "maks": 8000, "steg": 50, "enhet": "kilometer", "fakta": "Det er kortere enn fra Oslo til New York, men det er dårligere bussforbindelse." }
+      { "sporsmal": "Omtrent hvor langt er det i luftlinje fra Oslo til Nordpolen?", "riktig": 3350, "min": 500, "maks": 8000, "steg": 50, "enhet": "kilometer", "fakta": "Det er kortere enn fra Oslo til New York, men det er dårligere bussforbindelse." },
+      { "niva": 4, "sporsmal": "Hva heter han som kommer med gaver til nederlandske barn i begynnelsen av desember?", "riktig": "Sinterklaas", "feil": ["Père Noël", "Babbo Natale", "Joulupukki"], "fakta": "Han kommer med dampbåt, ikke med slede." },
+      { "niva": 1, "sporsmal": "Hva betyr «Feliz Navidad»?", "riktig": "God jul", "feil": ["Godt nytt år", "Takk for maten", "Velkommen hjem"], "fakta": "Det er spansk. Sangen kom i 1970." }
     ]
   },
   {
@@ -202,7 +216,9 @@
       { "niva": 5, "sporsmal": "Hvem får æren for den første levende julekrybben, i 1223?", "riktig": "Frans av Assisi", "feil": ["Martin Luther", "Leonardo da Vinci", "Marco Polo"], "fakta": "Det skjedde i den italienske landsbyen Greccio, med ekte okse og esel. Sikkert ekte lukt også." },
       { "niva": 3, "sporsmal": "I hvilket land ble julefeiring forbudt av parlamentet i 1640-årene?", "riktig": "England", "feil": ["Spania", "Italia", "Polen"], "fakta": "Puritanerne mente jula var for mye fest og for lite Bibel. Det ble opptøyer." },
       { "niva": 1, "sporsmal": "Hva sto det i verdens første SMS, sendt i desember 1992?", "riktig": "Merry Christmas", "feil": ["Hello World", "Hvor er du?", "Ring mamma"], "fakta": "Den ble sendt 3. desember 1992. Mottakeren var på julefest, og telefonen kunne ikke sende svar." },
-      { "sporsmal": "Hvilket år ga Charles Dickens ut fortellingen om Scrooge?", "riktig": 1843, "min": 1700, "maks": 1900, "enhet": "", "fakta": "Han skrev den på noen få uker. Første opplag var utsolgt på julaften." }
+      { "sporsmal": "Hvilket år ga Charles Dickens ut fortellingen om Scrooge?", "riktig": 1843, "min": 1700, "maks": 1900, "enhet": "", "fakta": "Han skrev den på noen få uker. Første opplag var utsolgt på julaften." },
+      { "niva": 4, "sporsmal": "Hvem ble kronet til keiser i Roma første juledag år 800?", "riktig": "Karl den store", "feil": ["Julius Cæsar", "Napoleon", "Nero"], "fakta": "Cæsar hadde da vært død i over åtte hundre år." },
+      { "niva": 5, "sporsmal": "Hvem ble kronet til konge av England første juledag 1066?", "riktig": "Vilhelm Erobreren", "feil": ["Harald Hardråde", "Rikard Løvehjerte", "Henrik 8."], "fakta": "Harald Hardråde prøvde seg samme høst. Det gikk ikke." }
     ]
   },
   {
@@ -228,7 +244,9 @@
       { "niva": 2, "sporsmal": "Hva består Nordpolen av?", "riktig": "Havis", "feil": ["Et fjell", "En øy", "Nissens garasje"], "fakta": "Under isen er det over fire kilometer hav. Adressen er altså litt ustabil." },
       { "niva": 4, "sporsmal": "Hvilken farge har huden til en isbjørn, under pelsen?", "riktig": "Svart", "feil": ["Hvit", "Rosa", "Lyseblå"], "fakta": "Pelshårene er egentlig gjennomsiktige og ser hvite ut. Alt er juks." },
       { "niva": 2, "sporsmal": "Hvilken fugl blir hvit om vinteren?", "riktig": "Fjellrype", "feil": ["Dompap", "Skjære", "Kråke"], "fakta": "Den bytter til hvit vinterdrakt for å gjemme seg i snøen. Virker dårlig når det er grønn jul." },
-      { "sporsmal": "Hva er den laveste temperaturen som er målt i Norge?", "riktig": -51.4, "min": -65, "maks": -20, "enhet": "grader", "fakta": "Det var i Karasjok 1. januar 1886. Da hjalp det nok ikke med ullundertøy." }
+      { "sporsmal": "Hva er den laveste temperaturen som er målt i Norge?", "riktig": -51.4, "min": -65, "maks": -20, "enhet": "grader", "fakta": "Det var i Karasjok 1. januar 1886. Da hjalp det nok ikke med ullundertøy." },
+      { "niva": 3, "sporsmal": "Hvilket rovdyr blir hvitt om vinteren, men beholder svart haletipp?", "riktig": "Røyskatten", "feil": ["Gaupa", "Jerven", "Oteren"], "fakta": "Pelsen var populær på kongekapper." },
+      { "niva": 1, "sporsmal": "Hva gjør pinnsvinet om vinteren?", "riktig": "Går i dvale", "feil": ["Flyr sørover", "Får hvite pigger", "Graver ganger i snøen"], "fakta": "Kroppstemperaturen faller til noen få grader." }
     ]
   },
   {
@@ -254,7 +272,9 @@
       { "niva": 2, "sporsmal": "Hvilket kor gjorde «En stjerne skinner i natt» kjent?", "riktig": "Oslo Gospel Choir", "feil": ["Sølvguttene", "Det Norske Jentekor", "Skarnsundkoret"], "fakta": "Eyvind Skeie skrev teksten, og korets leder Tore W. Aas laget melodien." },
       { "niva": 4, "sporsmal": "Hvem skrev «Nordnorsk julesalme»?", "riktig": "Trygve Hoff", "feil": ["Halvdan Sivertsen", "Ola Bremnes", "Jahn Teigen"], "fakta": "Sangen er fra 1980-årene og er blitt en fast del av jula langt utenfor Nord-Norge." },
       { "niva": 4, "sporsmal": "Fra hvilket land kommer melodien til «Carol of the Bells»?", "riktig": "Ukraina", "feil": ["USA", "Irland", "Italia"], "fakta": "Mykola Leontovytsj laget den av en gammel nyttårssang. Originalen handler om en svale." },
-      { "sporsmal": "Hvilket år ga Chris Rea ut «Driving Home for Christmas» første gang?", "riktig": 1986, "min": 1950, "maks": 2000, "enhet": "", "fakta": "Den lå gjemt på en B-side. Utgaven vi hører på kjøpesenteret, er fra 1988." }
+      { "sporsmal": "Hvilket år ga Chris Rea ut «Driving Home for Christmas» første gang?", "riktig": 1986, "min": 1950, "maks": 2000, "enhet": "", "fakta": "Den lå gjemt på en B-side. Utgaven vi hører på kjøpesenteret, er fra 1988." },
+      { "niva": 4, "sporsmal": "Hvem skrev «White Christmas»?", "riktig": "Irving Berlin", "feil": ["Cole Porter", "George Gershwin", "Elvis Presley"], "fakta": "Den regnes som den mest solgte singelen gjennom tidene." },
+      { "niva": 4, "sporsmal": "Hvilken gave kommer den første dagen i «The Twelve Days of Christmas»?", "riktig": "En rapphøne i et pæretre", "feil": ["Fem gullringer", "To turtelduer", "En svane"], "fakta": "På dag tolv er det blitt 364 gaver til sammen." }
     ]
   },
   {
@@ -292,7 +312,10 @@
       { "niva": 1, "sporsmal": "Hvilken norsk film fra 2015 handler om en flodbølge i Geiranger?", "riktig": "Bølgen", "feil": ["Skjelvet", "Nordsjøen", "Tunnelen"], "fakta": "Fjellet i filmen, Åkerneset, finnes på ordentlig og overvåkes døgnet rundt." },
       { "niva": 5, "sporsmal": "I hvilken by foregår «The Wire»?", "riktig": "Baltimore", "feil": ["Chicago", "Detroit", "Philadelphia"], "fakta": "Skaperen, David Simon, var krimjournalist i byen før han lagde serien." },
       { "niva": 5, "sporsmal": "Hvem har spilt James Bond i flest av de offisielle filmene?", "riktig": "Roger Moore", "feil": ["Sean Connery", "Daniel Craig", "Pierce Brosnan"], "fakta": "Moore rakk sju. Connery har også sju, hvis du teller den uoffisielle fra 1983." },
-      { "sporsmal": "Hvor mange episoder ble det av «Game of Thrones»?", "riktig": 73, "min": 20, "maks": 150, "enhet": "episoder", "fakta": "Mange later som om den sluttet litt før." }
+      { "sporsmal": "Hvor mange episoder ble det av «Game of Thrones»?", "riktig": 73, "min": 20, "maks": 150, "enhet": "episoder", "fakta": "Mange later som om den sluttet litt før." },
+      { "niva": 2, "sporsmal": "Hvem spiller Neo i «The Matrix»?", "riktig": "Keanu Reeves", "feil": ["Tom Cruise", "Brad Pitt", "Nicolas Cage"], "fakta": "Will Smith takket nei til rollen." },
+      { "niva": 2, "sporsmal": "Hva heter skipet Jack Sparrow vil ha tilbake?", "riktig": "Black Pearl", "feil": ["Flying Dutchman", "Jolly Roger", "Kon-Tiki"], "fakta": "Han mistet det i et mytteri." },
+      { "sporsmal": "Hvilket år kom «Jurassic Park» på kino?", "riktig": 1993, "min": 1970, "maks": 2010, "enhet": "", "fakta": "Dinosaurene er bare på skjermen i omtrent et kvarter." }
     ]
   },
   {
@@ -330,7 +353,9 @@
       { "niva": 1, "sporsmal": "Hvem falt oppi gryta med trylledrikk da han var liten?", "riktig": "Obelix", "feil": ["Asterix", "Majestix", "Trubadurix"], "fakta": "Derfor får han ikke mer. Han spør likevel hele tida." },
       { "niva": 1, "sporsmal": "Hvem spurte verden hva reven sier i 2013?", "riktig": "Ylvis", "feil": ["Karpe", "Klovner i kamp", "Viltnemnda i Hedmark"], "fakta": "«The Fox» har over en milliard visninger på YouTube. Vi vet fortsatt ikke svaret." },
       { "niva": 4, "sporsmal": "Hvem er mannen bak Borat?", "riktig": "Sacha Baron Cohen", "feil": ["Ricky Gervais", "Rowan Atkinson", "Steve Carell"], "fakta": "Han er også Ali G og Brüno. Kasakhstan var ikke begeistret." },
-      { "sporsmal": "Hvilket år kom det første norske bladet med «Donald Duck & Co»?", "riktig": 1948, "min": 1930, "maks": 1980, "enhet": "", "fakta": "Det kom i desember. Buksa har manglet hele tida." }
+      { "sporsmal": "Hvilket år kom det første norske bladet med «Donald Duck & Co»?", "riktig": 1948, "min": 1930, "maks": 1980, "enhet": "", "fakta": "Det kom i desember. Buksa har manglet hele tida." },
+      { "niva": 1, "sporsmal": "Hva heter kjæresten til Barbie?", "riktig": "Ken", "feil": ["Max", "Kevin", "Barry"], "fakta": "Han kom i 1961, to år etter henne." },
+      { "niva": 2, "sporsmal": "Hva heter byen der familien Simpson bor?", "riktig": "Springfield", "feil": ["South Park", "Quahog", "Riverdale"], "fakta": "Serien har aldri sagt rett ut hvilken delstat den ligger i." }
     ]
   },
   {
@@ -368,7 +393,10 @@
       { "niva": 1, "sporsmal": "Hvem var trener for Manchester United fra 1986 til 2013?", "riktig": "Alex Ferguson", "feil": ["Matt Busby", "Ron Atkinson", "Kenny Dalglish"], "fakta": "Han vant ligaen 13 ganger og tygde tyggis nesten hele tida." },
       { "niva": 2, "sporsmal": "Hvilken klubb kalles «The Gunners»?", "riktig": "Arsenal", "feil": ["Chelsea", "Tottenham", "West Ham"], "fakta": "Den ble startet av arbeidere ved en våpenfabrikk i Woolwich i London." },
       { "niva": 4, "sporsmal": "Hva endte semifinalen mellom Brasil og Tyskland i VM i 2014?", "riktig": "1–7", "feil": ["0–4", "1–5", "2–6"], "fakta": "Det sto 5–0 til Tyskland etter en halvtime. Folk hadde så vidt hentet øl." },
-      { "sporsmal": "Hvor mange mål scoret Lionel Messi i kalenderåret 2012?", "riktig": 91, "min": 20, "maks": 110, "enhet": "mål", "fakta": "Det er rekord. Gerd Müller hadde den gamle, med 85 mål i 1972." }
+      { "sporsmal": "Hvor mange mål scoret Lionel Messi i kalenderåret 2012?", "riktig": 91, "min": 20, "maks": 110, "enhet": "mål", "fakta": "Det er rekord. Gerd Müller hadde den gamle, med 85 mål i 1972." },
+      { "niva": 1, "sporsmal": "Hvem vant VM for menn i 2022?", "riktig": "Argentina", "feil": ["Frankrike", "Kroatia", "Marokko"], "fakta": "Finalen mot Frankrike endte 3–3 og ble avgjort på straffer." },
+      { "niva": 2, "sporsmal": "Hvor lenge varer ekstraomgangene til sammen?", "riktig": "30 minutter", "feil": ["20 minutter", "10 minutter", "45 minutter"], "fakta": "To ganger femten, og alle har krampe." },
+      { "sporsmal": "Hvor mange lag var med i VM for menn i 2026?", "riktig": 48, "min": 8, "maks": 64, "enhet": "lag", "fakta": "I de sju mesterskapene før var det 32." }
     ]
   },
   {
@@ -406,7 +434,9 @@
       { "niva": 4, "sporsmal": "Hva heter det berømte utforrennet i Kitzbühel?", "riktig": "Hahnenkamm", "feil": ["Lauberhorn", "Kandahar", "Saslong"], "fakta": "Løypa heter Streif og er kjent som en av de tøffeste i verdenscupen." },
       { "niva": 4, "sporsmal": "Hvem tapte for USA i «Miracle on Ice» i OL i 1980?", "riktig": "Sovjetunionen", "feil": ["Canada", "Sverige", "Tsjekkoslovakia"], "fakta": "Amerikanske amatører og studenter slo verdens beste ishockeylag 4–3." },
       { "niva": 5, "sporsmal": "Hvorfor koster spillerne på isen i curling?", "riktig": "Så steinen glir lengre og rettere", "feil": ["Så steinen stopper fortere", "For å spre isen utover banen", "Fordi noen må jo gjøre det"], "fakta": "Friksjonen varmer isen litt. Det teller altså som trening." },
-      { "sporsmal": "Omtrent hvor langt er Birkebeinerrennet på ski?", "riktig": 54, "min": 15, "maks": 110, "enhet": "kilometer", "fakta": "Det går fra Rena til Lillehammer, med sekk på ryggen til minne om kongsbarnet." }
+      { "sporsmal": "Omtrent hvor langt er Birkebeinerrennet på ski?", "riktig": 54, "min": 15, "maks": 110, "enhet": "kilometer", "fakta": "Det går fra Rena til Lillehammer, med sekk på ryggen til minne om kongsbarnet." },
+      { "niva": 2, "kunValg": true, "sporsmal": "I hvilken alpingren står portene tettest?", "riktig": "Slalåm", "feil": ["Utfor", "Super-G", "Storslalåm"], "fakta": "Løperne slår portene ned med hendene på veien." },
+      { "niva": 4, "sporsmal": "I hvilken by ble de første olympiske vinterlekene holdt i 1924?", "riktig": "Chamonix", "feil": ["St. Moritz", "Lake Placid", "Innsbruck"], "fakta": "Thorleif Haug tok tre gull på ski der." }
     ]
   },
   {
@@ -445,7 +475,9 @@
       { "niva": 1, "sporsmal": "Hva er Richters skala laget for å måle?", "riktig": "Jordskjelv", "feil": ["Vindstyrke", "Lydstyrke", "Hvor sterk chilien er"], "fakta": "Chili måles på Scovilles skala, og vind på Beauforts." },
       { "niva": 2, "sporsmal": "Hvor mange ruter er det på et sjakkbrett?", "riktig": "64", "feil": ["49", "81", "100"], "fakta": "Halvparten er lyse og halvparten mørke. Resten er Magnus Carlsens problem." },
       { "niva": 1, "sporsmal": "Hva kalles frykten for trange rom?", "riktig": "Klaustrofobi", "feil": ["Agorafobi", "Araknofobi", "Akrofobi"], "fakta": "Araknofobi gjelder edderkopper, og akrofobi gjelder høyder." },
-      { "sporsmal": "Hvor mange land er medlem av FN?", "riktig": 193, "min": 100, "maks": 220, "enhet": "land", "fakta": "Sør-Sudan er det nyeste og kom med i 2011." }
+      { "sporsmal": "Hvor mange land er medlem av FN?", "riktig": 193, "min": 100, "maks": 220, "enhet": "land", "fakta": "Sør-Sudan er det nyeste og kom med i 2011." },
+      { "niva": 2, "sporsmal": "Hva måles i desibel?", "riktig": "Lydstyrke", "feil": ["Lysstyrke", "Lufttrykk", "Fart"], "fakta": "En vanlig samtale er på omtrent 60." },
+      { "niva": 1, "sporsmal": "Hvor mange grader er det i en rett vinkel?", "riktig": "90", "feil": ["45", "180", "360"], "fakta": "Møbler fra flatpakke har sjelden fire av dem." }
     ]
   },
   {
@@ -474,7 +506,10 @@
       { "niva": 5, "sporsmal": "Hvilket land ligger helt inne i Sør-Afrika, med Sør-Afrika på alle kanter?", "riktig": "Lesotho", "feil": ["Eswatini", "Botswana", "Malawi"], "fakta": "Hele landet ligger mer enn 1000 meter over havet. Der går det an å stå på ski." },
       { "sporsmal": "Hvor høyt er Mount Everest?", "riktig": 8849, "min": 5000, "maks": 10000, "enhet": "meter", "fakta": "Målingen er fra 2020. Det kan være kø på toppen." },
       { "sporsmal": "Omtrent hvor mange bor det på Island?", "riktig": 395000, "min": 50000, "maks": 1200000, "enhet": "innbyggere", "fakta": "Det er færre enn i Bergen og Trondheim til sammen." },
-      { "sporsmal": "Omtrent hvor lang er Nilen?", "riktig": 6650, "min": 1000, "maks": 8000, "steg": 50, "enhet": "kilometer", "fakta": "Amazonas er nesten like lang, og geografene krangler fortsatt om hvem som vinner." }
+      { "sporsmal": "Omtrent hvor lang er Nilen?", "riktig": 6650, "min": 1000, "maks": 8000, "steg": 50, "enhet": "kilometer", "fakta": "Amazonas er nesten like lang, og geografene krangler fortsatt om hvem som vinner." },
+      { "niva": 1, "sporsmal": "Hvilken elv renner gjennom London?", "riktig": "Themsen", "feil": ["Seinen", "Rhinen", "Tiberen"], "fakta": "Den har flo og fjære midt i byen." },
+      { "niva": 2, "sporsmal": "Hvilket hav ligger mellom Europa og Afrika?", "riktig": "Middelhavet", "feil": ["Rødehavet", "Svartehavet", "Østersjøen"], "fakta": "På det smaleste er det bare rundt 14 kilometer over." },
+      { "sporsmal": "Hvor mange land grenser til Tyskland?", "riktig": 9, "min": 1, "maks": 15, "enhet": "land", "fakta": "Danmark, Nederland, Belgia, Luxembourg, Frankrike, Sveits, Østerrike, Tsjekkia og Polen." }
     ]
   },
   {
@@ -503,7 +538,10 @@
       { "niva": 5, "sporsmal": "Hva heter Norges dypeste innsjø?", "riktig": "Hornindalsvatnet", "feil": ["Mjøsa", "Tinnsjå", "Salsvatnet"], "fakta": "Den er 514 meter dyp, og ingen innsjø i Europa er dypere." },
       { "sporsmal": "Hvilket år fikk norske kvinner stemme ved stortingsvalg på lik linje med menn?", "riktig": 1913, "min": 1840, "maks": 1970, "enhet": "", "fakta": "Norge var tidlig ute. I Sveits måtte de vente til 1971." },
       { "sporsmal": "Omtrent hvor høyt over fjorden er Preikestolen?", "riktig": 604, "min": 200, "maks": 1200, "enhet": "meter", "fakta": "Det er ikke noe gjerde. Det er derfor mor ringer." },
-      { "sporsmal": "Hvor mange kommuner hadde Norge fra nyttår 2024?", "riktig": 357, "min": 200, "maks": 900, "steg": 1, "enhet": "kommuner", "fakta": "Noen hadde slått seg sammen, og noen av dem hadde gjort det slutt igjen." }
+      { "sporsmal": "Hvor mange kommuner hadde Norge fra nyttår 2024?", "riktig": 357, "min": 200, "maks": 900, "steg": 1, "enhet": "kommuner", "fakta": "Noen hadde slått seg sammen, og noen av dem hadde gjort det slutt igjen." },
+      { "niva": 3, "sporsmal": "Hvilken fjord ligger Preikestolen ved?", "riktig": "Lysefjorden", "feil": ["Geirangerfjorden", "Hardangerfjorden", "Nærøyfjorden"], "fakta": "Platået er omtrent 25 ganger 25 meter, og alle vil stå ytterst." },
+      { "niva": 2, "sporsmal": "Hvilken europavei ender i Kirkenes?", "riktig": "E6", "feil": ["E18", "E39", "E16"], "fakta": "Den begynner helt sør i Sverige og er over 3000 kilometer lang." },
+      { "sporsmal": "Hvor mange fylker har Norge hatt siden 2024?", "riktig": 15, "min": 5, "maks": 35, "enhet": "fylker", "fakta": "Tallet har vært både 19 og 11 de siste årene." }
     ]
   },
   {
@@ -532,7 +570,10 @@
       { "niva": 5, "sporsmal": "Hvem var statsminister i Norge da krigen kom i 1940?", "riktig": "Johan Nygaardsvold", "feil": ["Einar Gerhardsen", "Christian Michelsen", "C.J. Hambro"], "fakta": "Regjeringen hans styrte videre fra London til freden kom." },
       { "sporsmal": "Hvilket år gikk det første mennesket på månen?", "riktig": 1969, "min": 1945, "maks": 1980, "enhet": "", "fakta": "Neil Armstrong gikk først. Michael Collins måtte bli igjen og passe bilen." },
       { "sporsmal": "Hvilket år begynte den franske revolusjonen?", "riktig": 1789, "min": 1700, "maks": 1950, "enhet": "", "fakta": "Bastillen ble stormet 14. juli. Det var bare sju fanger der." },
-      { "sporsmal": "Hvilket år var slaget ved Waterloo?", "riktig": 1815, "min": 1650, "maks": 1850, "enhet": "", "fakta": "Napoleon tapte. Resten av livet måtte han tilbringe på en øy uten noe særlig uteliv." }
+      { "sporsmal": "Hvilket år var slaget ved Waterloo?", "riktig": 1815, "min": 1650, "maks": 1850, "enhet": "", "fakta": "Napoleon tapte. Resten av livet måtte han tilbringe på en øy uten noe særlig uteliv." },
+      { "niva": 4, "sporsmal": "Hvilket år ble Norge medlem av NATO?", "riktig": "1949", "feil": ["1945", "1960", "1972"], "fakta": "Norge var med fra starten." },
+      { "niva": 1, "sporsmal": "Hvem var den første kvinnelige statsministeren i Norge?", "riktig": "Gro Harlem Brundtland", "feil": ["Erna Solberg", "Kaci Kullmann Five", "Åse Kleveland"], "fakta": "Hun tok over i 1981." },
+      { "sporsmal": "Hvilket år tok andre verdenskrig slutt?", "riktig": 1945, "min": 1920, "maks": 2000, "enhet": "", "fakta": "Frigjøringsdagen i Norge er 8. mai." }
     ]
   },
   {
@@ -561,7 +602,10 @@
       { "niva": 5, "sporsmal": "Hvilket norsk band ga ut plata «Apocalypse Dudes»?", "riktig": "Turbonegro", "feil": ["Kvelertak", "Mayhem", "Dumdum Boys"], "fakta": "Den kom i 1998. Arbeidsantrekket var ola fra topp til tå." },
       { "sporsmal": "Hvilket år gikk Live Aid av stabelen?", "riktig": 1985, "min": 1960, "maks": 2000, "enhet": "", "fakta": "Phil Collins spilte både i London og Philadelphia samme dag. Han tok Concorden." },
       { "sporsmal": "Hvor gammel ble Mozart?", "riktig": 35, "min": 15, "maks": 90, "enhet": "år", "fakta": "Han rakk likevel over 600 verk. Hva har du gjort i dag?" },
-      { "sporsmal": "Hvilket år døde Michael Jackson?", "riktig": 2009, "min": 1980, "maks": 2015, "enhet": "", "fakta": "Så mange søkte på nettet samme kveld at Google trodde de var under angrep." }
+      { "sporsmal": "Hvilket år døde Michael Jackson?", "riktig": 2009, "min": 1980, "maks": 2015, "enhet": "", "fakta": "Så mange søkte på nettet samme kveld at Google trodde de var under angrep." },
+      { "niva": 2, "sporsmal": "Hvilken artist har kallenavnet «The Boss»?", "riktig": "Bruce Springsteen", "feil": ["Bob Dylan", "Tom Jones", "Jon Bon Jovi"], "fakta": "Konsertene hans varer gjerne i nærmere tre timer." },
+      { "niva": 2, "sporsmal": "Hvilket land kommer reggae fra?", "riktig": "Jamaica", "feil": ["Cuba", "Brasil", "Nigeria"], "fakta": "Bob Marley tok musikken med ut i verden." },
+      { "niva": 1, "sporsmal": "Hvor mange musikere er det i en kvartett?", "riktig": "Fire", "feil": ["Tre", "Fem", "Åtte"], "fakta": "Diskusjonen om hvem som bestemmer, er inkludert." }
     ]
   },
   {
@@ -590,7 +634,10 @@
       { "niva": 5, "sporsmal": "Hva gjør den rå fisken klar til å spises i ceviche?", "riktig": "Limesaft", "feil": ["Kokende olje", "Røyk", "Rødvin"], "fakta": "Syra gjør fisken hvit og fast, som om den var kokt. Komfyren får fri." },
       { "sporsmal": "Hvilket år åpnet den første McDonald's-restauranten i Norge?", "riktig": 1983, "min": 1970, "maks": 2015, "enhet": "", "fakta": "Den lå i Nedre Slottsgate i Oslo." },
       { "sporsmal": "Omtrent hvor mange prosent av en agurk er vann?", "riktig": 96, "min": 20, "maks": 100, "enhet": "prosent", "fakta": "Resten er skall og gode intensjoner." },
-      { "sporsmal": "Hvor sterkt kan øl i norske matbutikker være?", "riktig": 4.7, "min": 2, "maks": 14, "steg": 0.1, "enhet": "prosent", "fakta": "Er det sterkere, må det kjøpes på Vinmonopolet." }
+      { "sporsmal": "Hvor sterkt kan øl i norske matbutikker være?", "riktig": 4.7, "min": 2, "maks": 14, "steg": 0.1, "enhet": "prosent", "fakta": "Er det sterkere, må det kjøpes på Vinmonopolet." },
+      { "niva": 4, "sporsmal": "Hva slags kjerner er det i klassisk grønn pesto?", "riktig": "Pinjekjerner", "feil": ["Solsikkekjerner", "Gresskarkjerner", "Aprikoskjerner"], "fakta": "De er dyre nok til at noen teller dem." },
+      { "niva": 4, "sporsmal": "Hva er meningen med den syltede ingefæren ved siden av sushien?", "riktig": "Å rense smaken mellom bitene", "feil": ["Å pynte tallerkenen", "Å dyppes i soyaen", "Å legges oppå hver bit"], "fakta": "Mange legger den oppå likevel, og ingen har ringt politiet." },
+      { "niva": 2, "sporsmal": "Hva gir karri den gule fargen?", "riktig": "Gurkemeie", "feil": ["Safran", "Eggeplomme", "Sennep"], "fakta": "Den gir også gul kjøkkenbenk." }
     ]
   },
   {
@@ -619,7 +666,10 @@
       { "niva": 5, "sporsmal": "Hva slags dyr er en axolotl?", "riktig": "En salamander", "feil": ["En fisk", "En øgle", "En snegl"], "fakta": "Den kan gro ut nye bein. Den ser ut til å smile mens den gjør det." },
       { "sporsmal": "Hvor mange nakkevirvler har en sjiraff?", "riktig": 7, "min": 2, "maks": 40, "enhet": "virvler", "fakta": "Akkurat like mange som deg. Dens er bare litt lengre." },
       { "sporsmal": "Omtrent hvor mange måneder går en elefant drektig?", "riktig": 22, "min": 3, "maks": 30, "enhet": "måneder", "fakta": "Det er lengst av alle pattedyr på land. Ungen veier rundt 100 kilo." },
-      { "sporsmal": "Hvor mange tenner har en voksen hund vanligvis?", "riktig": 42, "min": 20, "maks": 120, "enhet": "tenner", "fakta": "Det er ti flere enn hos oss, og alle er innom skoene i gangen." }
+      { "sporsmal": "Hvor mange tenner har en voksen hund vanligvis?", "riktig": 42, "min": 20, "maks": 120, "enhet": "tenner", "fakta": "Det er ti flere enn hos oss, og alle er innom skoene i gangen." },
+      { "niva": 4, "sporsmal": "Hvilken farge har blodet til en blekksprut?", "riktig": "Blått", "feil": ["Rødt", "Grønt", "Svart"], "fakta": "Det er kobber i det i stedet for jern." },
+      { "niva": 1, "sporsmal": "Hva er verdens største landdyr?", "riktig": "Elefanten", "feil": ["Flodhesten", "Neshornet", "Bisonen"], "fakta": "En stor hann kan veie over seks tonn." },
+      { "sporsmal": "Omtrent hvor mange timer i døgnet sover en koala?", "riktig": 20, "min": 2, "maks": 24, "enhet": "timer", "fakta": "Resten av tida går med til å tygge." }
     ]
   },
   {
@@ -648,7 +698,10 @@
       { "niva": 5, "sporsmal": "Hva heter den største månen til Saturn?", "riktig": "Titan", "feil": ["Europa", "Ganymedes", "Triton"], "fakta": "Der regner det flytende metan. Bergensere ville kjent seg nesten hjemme." },
       { "sporsmal": "Hvor kaldt er det absolutte nullpunkt?", "riktig": -273, "min": -300, "maks": -50, "enhet": "grader", "fakta": "Kaldere går det ikke an å få det, ikke engang på Røros." },
       { "sporsmal": "Hvor mange kromosomer har mennesker vanligvis i hver celle?", "riktig": 46, "min": 10, "maks": 120, "enhet": "kromosomer", "fakta": "Halvparten er fra mor og halvparten fra far. Poteten har 48." },
-      { "sporsmal": "Hvor mange grunnstoffer er det i periodesystemet?", "riktig": 118, "min": 20, "maks": 140, "enhet": "grunnstoffer", "fakta": "De siste fire fikk navn i 2016. Et av dem heter tenness etter Tennessee." }
+      { "sporsmal": "Hvor mange grunnstoffer er det i periodesystemet?", "riktig": 118, "min": 20, "maks": 140, "enhet": "grunnstoffer", "fakta": "De siste fire fikk navn i 2016. Et av dem heter tenness etter Tennessee." },
+      { "niva": 1, "sporsmal": "Hvor mange planeter er det i solsystemet vårt?", "riktig": "Åtte", "feil": ["Sju", "Ni", "Tolv"], "fakta": "Pluto ble strøket av lista i 2006." },
+      { "niva": 2, "sporsmal": "Hva heter det når planter lager sukker av sollys?", "riktig": "Fotosyntese", "feil": ["Gjæring", "Fordamping", "Destillering"], "fakta": "Oksygenet vi puster inn, er et biprodukt." },
+      { "niva": 4, "sporsmal": "Hva er pH-verdien til rent vann?", "riktig": "7", "feil": ["0", "3", "14"], "fakta": "Under er surt, over er basisk." }
     ]
   },
   {
@@ -677,7 +730,10 @@
       { "niva": 5, "sporsmal": "Hva foreslo nordmannen Håkon Wium Lie i 1994?", "riktig": "CSS, som gir nettsider stil", "feil": ["Bluetooth", "Trådløst nett", "Datamusa"], "fakta": "Han skal ikke ha skylda for hvordan denne siden ser ut." },
       { "sporsmal": "Hvilket år ble YouTube startet?", "riktig": 2005, "min": 1985, "maks": 2020, "enhet": "", "fakta": "Den første videoen viser en av gründerne foran elefantene i en dyrehage." },
       { "sporsmal": "Hvilket år kom den første Game Boy-en?", "riktig": 1989, "min": 1980, "maks": 2010, "enhet": "", "fakta": "Den gikk på fire batterier, og skjermen hadde ikke lys." },
-      { "sporsmal": "Hvilket år ble Facebook startet?", "riktig": 2004, "min": 1995, "maks": 2025, "enhet": "", "fakta": "Først var det bare for studenter. Så kom tantene." }
+      { "sporsmal": "Hvilket år ble Facebook startet?", "riktig": 2004, "min": 1995, "maks": 2025, "enhet": "", "fakta": "Først var det bare for studenter. Så kom tantene." },
+      { "niva": 1, "sporsmal": "I hvilket spill bygger du med klosser og møter creepere?", "riktig": "«Minecraft»", "feil": ["«Fortnite»", "«The Sims»", "«Tetris»"], "fakta": "Grønn og stille betyr som regel at du mister huset." },
+      { "niva": 1, "sporsmal": "Hva står «www» for?", "riktig": "World Wide Web", "feil": ["World Web Window", "Wide Web World", "Wireless World Web"], "fakta": "Forkortelsen tar lengre tid å si enn det den står for." },
+      { "niva": 3, "sporsmal": "Hva måles i megapiksler?", "riktig": "Oppløsningen i et bilde", "feil": ["Lyden i en høyttaler", "Batteritida", "Farten på nettet"], "fakta": "En megapiksel er én million punkter." }
     ]
   },
   {
@@ -706,7 +762,10 @@
       { "niva": 5, "sporsmal": "Hvor mange ganger vant Grete Waitz New York Maraton?", "riktig": "Ni", "feil": ["Tre", "Fem", "Tolv"], "fakta": "Den første gangen, i 1978, hadde hun aldri løpt så langt før." },
       { "sporsmal": "Hvor langt er et maraton?", "riktig": 42.195, "min": 10, "maks": 100, "enhet": "kilometer", "fakta": "Den nøyaktige lengden stammer fra OL i London i 1908." },
       { "sporsmal": "Hvor høyt over gulvet henger basketkurven?", "riktig": 3.05, "min": 1, "maks": 8, "enhet": "meter", "fakta": "Det er ti fot. Nå vet du hvorfor du ikke når opp." },
-      { "sporsmal": "Hvor mye veier kula i kulestøt for menn?", "riktig": 7.26, "min": 3, "maks": 20, "steg": 0.02, "enhet": "kilo", "fakta": "Det er 16 engelske pund. Bør ikke forveksles med kula på juletreet." }
+      { "sporsmal": "Hvor mye veier kula i kulestøt for menn?", "riktig": 7.26, "min": 3, "maks": 20, "steg": 0.02, "enhet": "kilo", "fakta": "Det er 16 engelske pund. Bør ikke forveksles med kula på juletreet." },
+      { "niva": 3, "sporsmal": "I hvilket sykkelritt får lederen rosa trøye?", "riktig": "Giro d'Italia", "feil": ["Tour de France", "Vuelta a España", "Paris–Roubaix"], "fakta": "Avisa som startet rittet, ble trykt på rosa papir." },
+      { "niva": 4, "sporsmal": "I hvilken sport kan du vinne på ippon?", "riktig": "Judo", "feil": ["Fekting", "Bryting", "Cricket"], "fakta": "Da er kampen over med en gang." },
+      { "niva": 2, "sporsmal": "Hvor langt er svømmebassenget i OL?", "riktig": "50 meter", "feil": ["25 meter", "75 meter", "100 meter"], "fakta": "Da slipper de å snu like ofte." }
     ]
   },
   {
@@ -735,7 +794,10 @@
       { "niva": 5, "sporsmal": "Hvem laget skulpturen «Tenkeren»?", "riktig": "Auguste Rodin", "feil": ["Michelangelo", "Gustav Vigeland", "Pablo Picasso"], "fakta": "Han har sittet og tenkt siden 1880-tallet. Ingen konklusjon ennå." },
       { "sporsmal": "Hvor mange bokstaver er det i det norske alfabetet?", "riktig": 29, "min": 15, "maks": 50, "enhet": "bokstaver", "fakta": "Svenskene har også 29, men har stokket om på de siste." },
       { "sporsmal": "Hvilket år fikk Sigrid Undset nobelprisen i litteratur?", "riktig": 1928, "min": 1890, "maks": 1990, "enhet": "", "fakta": "Hun ga bort alle pengene." },
-      { "sporsmal": "Hvilket år døde Henrik Ibsen?", "riktig": 1906, "min": 1820, "maks": 1930, "enhet": "", "fakta": "Det siste ordet hans skal ha vært «tvert imot»." }
+      { "sporsmal": "Hvilket år døde Henrik Ibsen?", "riktig": 1906, "min": 1820, "maks": 1930, "enhet": "", "fakta": "Det siste ordet hans skal ha vært «tvert imot»." },
+      { "niva": 2, "sporsmal": "Hvem skrev «Sofies verden»?", "riktig": "Jostein Gaarder", "feil": ["Lars Saabye Christensen", "Roy Jacobsen", "Anne Holt"], "fakta": "Den er oversatt til over 50 språk." },
+      { "niva": 3, "sporsmal": "Hva kalles et ord som betyr det motsatte av et annet?", "riktig": "Antonym", "feil": ["Synonym", "Pseudonym", "Akronym"], "fakta": "Stor og liten, for eksempel." },
+      { "niva": 1, "sporsmal": "Hvem skrev eventyret om den stygge andungen?", "riktig": "H.C. Andersen", "feil": ["Brødrene Grimm", "Asbjørnsen og Moe", "Astrid Lindgren"], "fakta": "Det var en svane. Beklager hvis du ikke hadde kommet så langt." }
     ]
   },
   {
@@ -774,7 +836,9 @@
       { "sporsmal": "Hvilket år ble klubben Glimt stiftet?", "riktig": 1916, "min": 1890, "maks": 1960, "fakta": "Midt under første verdenskrig. Noen må tenke på det viktige." },
       { "sporsmal": "Hvilket år ble Bodø/Glimt seriemester for første gang?", "riktig": 2020, "min": 1970, "maks": 2030, "fakta": "De tapte bare én seriekamp hele sesongen, og tribunene var nesten tomme på grunn av korona." },
       { "sporsmal": "Hvor mange seriemål scoret Bodø/Glimt i gullsesongen 2020?", "riktig": 103, "min": 40, "maks": 140, "enhet": "mål", "fakta": "På 30 kamper. Målprotokollen måtte ha vedlegg." },
-      { "sporsmal": "Omtrent hvor mange tilskuere er det plass til på Aspmyra?", "riktig": 8270, "min": 2000, "maks": 18000, "steg": 10, "fakta": "Bodø har over 50 000 innbyggere, så billettkøen er en egen idrett." }
+      { "sporsmal": "Omtrent hvor mange tilskuere er det plass til på Aspmyra?", "riktig": 8270, "min": 2000, "maks": 18000, "steg": 10, "fakta": "Bodø har over 50 000 innbyggere, så billettkøen er en egen idrett." },
+      { "niva": 1, "sporsmal": "Hvilket fylke spiller Bodø/Glimt hjemmekampene sine i?", "riktig": "Nordland", "feil": ["Troms", "Finnmark", "Trøndelag"], "fakta": "Bortekampene er det langt til." },
+      { "niva": 3, "sporsmal": "I hvilken turnering slo Glimt Roma 6–1 i 2021?", "riktig": "Conference League", "feil": ["Champions League", "Europa League", "Royal League"], "fakta": "Roma tok hevn i kvartfinalen og vant hele turneringen." }
     ]
   },
   {
@@ -803,7 +867,10 @@
       { "niva": 5, "sporsmal": "Hvilken sans har du mistet hvis du har anosmi?", "riktig": "Luktesansen", "feil": ["Hørselen", "Synet", "Smaken"], "fakta": "Ganske praktisk i rommet der lutefisken kokes." },
       { "niva": 5, "sporsmal": "Hvilke celler i kroppen har ingen cellekjerne når de er ferdig utviklet?", "riktig": "Røde blodceller", "feil": ["Hvite blodceller", "Nerveceller", "Muskelceller"], "fakta": "De har kastet kjernen for å få plass til mer oksygen. Slik pakker man til hyttetur." },
       { "sporsmal": "Omtrent hvor mange liter blod har en voksen i kroppen?", "riktig": 5, "min": 1, "maks": 12, "steg": 0.5, "enhet": "liter", "fakta": "Fem melkekartonger, om du vil ha et bilde du ikke blir kvitt." },
-      { "sporsmal": "Omtrent hvor lang er tynntarmen hos en voksen?", "riktig": 5, "min": 1, "maks": 15, "steg": 0.5, "enhet": "meter", "fakta": "Den ligger pent krøllet sammen, i motsetning til julelysene." }
+      { "sporsmal": "Omtrent hvor lang er tynntarmen hos en voksen?", "riktig": 5, "min": 1, "maks": 15, "steg": 0.5, "enhet": "meter", "fakta": "Den ligger pent krøllet sammen, i motsetning til julelysene." },
+      { "niva": 3, "sporsmal": "Hva heter den største pulsåren i kroppen?", "riktig": "Aorta", "feil": ["Akilles", "Femur", "Retina"], "fakta": "Den går rett ut fra hjertet." },
+      { "niva": 2, "sporsmal": "Hva er vanlig hvilepuls for en voksen?", "riktig": "60 til 80 slag i minuttet", "feil": ["10 til 20 slag i minuttet", "150 til 170 slag i minuttet", "Over 200 slag i minuttet"], "fakta": "Godt trente folk kan ligge under 50." },
+      { "sporsmal": "Omtrent hvor mange prosent av en voksen kropp er vann?", "riktig": 60, "min": 10, "maks": 95, "enhet": "prosent", "fakta": "Resten er for det meste kaffe." }
     ]
   },
   {
@@ -831,7 +898,10 @@
       { "niva": 4, "sporsmal": "Hva het luftskipet Roald Amundsen fløy over Nordpolen med i 1926?", "riktig": "«Norge»", "feil": ["«Fram»", "«Italia»", "«Maud»"], "fakta": "Italienske Umberto Nobile hadde bygget det og styrte. De to ble ikke bestevenner." },
       { "niva": 5, "sporsmal": "Hva het sportsbilen som ble laget i Lunde i Telemark på 1950-tallet?", "riktig": "Troll", "feil": ["Bjørn", "Viking", "Telemarken"], "fakta": "Det ble bare laget fem biler. Glassfiber var framtida, men staten var skeptisk." },
       { "sporsmal": "Hvilket år la det første hurtigruteskipet ut på tur?", "riktig": 1893, "min": 1860, "maks": 1960, "fakta": "DS «Vesteraalen» gikk fra Trondheim til Hammerfest. Bufeen kom senere." },
-      { "sporsmal": "Omtrent hvor bredt er flyet Airbus A380 fra vingespiss til vingespiss?", "riktig": 80, "min": 20, "maks": 200, "steg": 1, "enhet": "meter", "fakta": "Det er to håndballbaner etter hverandre. Benplassen er som før." }
+      { "sporsmal": "Omtrent hvor bredt er flyet Airbus A380 fra vingespiss til vingespiss?", "riktig": 80, "min": 20, "maks": 200, "steg": 1, "enhet": "meter", "fakta": "Det er to håndballbaner etter hverandre. Benplassen er som før." },
+      { "niva": 1, "sporsmal": "Hva heter den bakerste delen av en båt?", "riktig": "Akterenden", "feil": ["Baugen", "Kjølen", "Ripa"], "fakta": "Det er der man sitter når man ikke skal hjelpe til." },
+      { "niva": 2, "sporsmal": "Hva viser turtelleren i en bil?", "riktig": "Hvor fort motoren går rundt", "feil": ["Antall kjøreturer", "Bensinforbruket", "Lufttrykket i dekkene"], "fakta": "Går nåla inn i det røde feltet, hører du det også." },
+      { "niva": 3, "sporsmal": "Hva gjør katalysatoren i en bil?", "riktig": "Renser eksosen", "feil": ["Lader batteriet", "Kjøler motoren", "Demper støyen"], "fakta": "Den inneholder blant annet platina." }
     ]
   },
   {
@@ -859,7 +929,10 @@
       { "niva": 5, "sporsmal": "Hva er Norges største kommune i areal?", "riktig": "Kautokeino", "feil": ["Rana", "Karasjok", "Trysil"], "fakta": "Nesten ti tusen kvadratkilometer og under tre tusen mennesker. Naboklager er sjeldne." },
       { "niva": 5, "sporsmal": "Hva heter det høyeste fjellet i Nord-Norge utenom Svalbard?", "riktig": "Oksskolten", "feil": ["Stetinden", "Suliskongen", "Jiehkkevárri"], "fakta": "Det er 1916 meter og ligger i Okstindan i Nordland. Jiehkkevárri i Lyngen er høyest i Troms, og det er de flinke til å si." },
       { "sporsmal": "Omtrent hvor mange døgn i året har Nordkapp midnattssol?", "riktig": 77, "min": 10, "maks": 180, "steg": 1, "enhet": "døgn", "fakta": "Fra midten av mai til slutten av juli. Blendingsgardin er en menneskerett." },
-      { "sporsmal": "Omtrent hvor fort kan vannet i Saltstraumen gå?", "riktig": 40, "min": 5, "maks": 100, "steg": 1, "enhet": "km/t", "fakta": "Det er fartsgrensen for vann i boligområder." }
+      { "sporsmal": "Omtrent hvor fort kan vannet i Saltstraumen gå?", "riktig": 40, "min": 5, "maks": 100, "steg": 1, "enhet": "km/t", "fakta": "Det er fartsgrensen for vann i boligområder." },
+      { "niva": 2, "sporsmal": "Hva heter det samiske teltet?", "riktig": "Lavvo", "feil": ["Gamme", "Naust", "Iglo"], "fakta": "En gamme er mer som en liten hytte av torv." },
+      { "niva": 5, "sporsmal": "Hvilken kommune ligger ytterst i Lofoten?", "riktig": "Røst", "feil": ["Andøy", "Bø", "Træna"], "fakta": "Her strandet den italienske skipperen Querini i 1432." },
+      { "niva": 1, "sporsmal": "Hva kalles tida på året da sola ikke går opp?", "riktig": "Mørketida", "feil": ["Midnattssol", "Vårjevndøgn", "Hundedagene"], "fakta": "Midt på dagen kommer det likevel et blått lys." }
     ]
   },
   {
@@ -887,7 +960,9 @@
       { "niva": 5, "sporsmal": "Hvilket språk kommer ordet «robot» fra?", "riktig": "Tsjekkisk", "feil": ["Engelsk", "Japansk", "Latin"], "fakta": "«Robota» betyr tvangsarbeid. Støvsugeren din vet det." },
       { "niva": 5, "sporsmal": "Hva betyr det nynorske ordet «åtgaum»?", "riktig": "Oppmerksomhet", "feil": ["Motvilje", "Gåsehud", "Matlyst"], "fakta": "Takk for åtgaumen. Prøv den på neste møte." },
       { "sporsmal": "Omtrent hvor mange språk snakkes i verden?", "riktig": 7000, "min": 500, "maks": 20000, "steg": 100, "fakta": "På Papua Ny-Guinea alene er det over 800. Vi har nok med to målformer." },
-      { "sporsmal": "Hvor mange bokstaver er det i det greske alfabetet?", "riktig": 24, "min": 10, "maks": 50, "steg": 1, "enhet": "bokstaver", "fakta": "Fra alfa til omega. De fleste lærte dem under pandemien." }
+      { "sporsmal": "Hvor mange bokstaver er det i det greske alfabetet?", "riktig": 24, "min": 10, "maks": 50, "steg": 1, "enhet": "bokstaver", "fakta": "Fra alfa til omega. De fleste lærte dem under pandemien." },
+      { "niva": 1, "sporsmal": "Hva betyr det å «kaste inn håndkleet»?", "riktig": "Å gi opp", "feil": ["Å bli ferdig i dusjen", "Å love noe", "Å starte en krangel"], "fakta": "Uttrykket kommer fra boksing." },
+      { "niva": 3, "sporsmal": "Hva betyr det å «gå over bekken etter vann»?", "riktig": "Å gjøre noe unødig tungvint", "feil": ["Å være veldig tørst", "Å lete etter skatter", "Å gå seg bort"], "fakta": "Løsningen lå altså rett foran føttene dine." }
     ]
   },
   {
@@ -915,7 +990,9 @@
       { "niva": 5, "sporsmal": "Hvilket land har flest tidssoner?", "riktig": "Frankrike", "feil": ["Russland", "USA", "Kina"], "fakta": "Det er på grunn av øyene rundt i verden. Kina har bare én, uansett hvor man bor." },
       { "niva": 5, "sporsmal": "Hvilket land har flest øyer i verden, ifølge de vanligste tellingene?", "riktig": "Sverige", "feil": ["Indonesia", "Norge", "Finland"], "fakta": "Over 267 000, men bare rundt tusen er bebodd. Resten er steiner med selvtillit." },
       { "sporsmal": "Hvor gammel ble Jeanne Calment, som har aldersrekorden?", "riktig": 122, "min": 105, "maks": 150, "steg": 1, "enhet": "år", "fakta": "Hun døde i 1997 og sa at hun hadde møtt Vincent van Gogh. Hun likte ham ikke." },
-      { "sporsmal": "Hva er den laveste temperaturen som er målt på bakken på jorda?", "riktig": -89.2, "min": -120, "maks": -20, "steg": 0.1, "enhet": "grader", "fakta": "Det var på Vostok-stasjonen i Antarktis i 1983. Selv i Bodø hadde de tatt på lue." }
+      { "sporsmal": "Hva er den laveste temperaturen som er målt på bakken på jorda?", "riktig": -89.2, "min": -120, "maks": -20, "steg": 0.1, "enhet": "grader", "fakta": "Det var på Vostok-stasjonen i Antarktis i 1983. Selv i Bodø hadde de tatt på lue." },
+      { "niva": 2, "sporsmal": "Hva er verdens minste hunderase?", "riktig": "Chihuahua", "feil": ["Mops", "Dachs", "Puddel"], "fakta": "Den ser ikke ut til å vite det selv." },
+      { "niva": 1, "sporsmal": "Hva er verdens høyeste dyr?", "riktig": "Sjiraffen", "feil": ["Elefanten", "Strutsen", "Kamelen"], "fakta": "En voksen hann kan bli over fem meter høy." }
     ]
   },
   {
@@ -944,7 +1021,9 @@
       { "niva": 4, "sporsmal": "Hva ble Sisyfos dømt til å gjøre i all evighet?", "riktig": "Rulle en stein opp en bakke", "feil": ["Bære himmelen", "Telle sandkorn", "Skrelle poteter"], "fakta": "Steinen rullet ned igjen hver gang. Som klesvasken, bare med utsikt." },
       { "niva": 5, "sporsmal": "Hva heter ekornet som løper opp og ned i Yggdrasil?", "riktig": "Ratatosk", "feil": ["Nidhogg", "Hugin", "Snipp"], "fakta": "Det bærer fornærmelser mellom en ørn i toppen og en drage ved rota. Kommentarfeltet i norrøn tid." },
       { "niva": 5, "sporsmal": "I hvilket av dagens land ble Buddha født?", "riktig": "Nepal", "feil": ["India", "Thailand", "Kina"], "fakta": "Han ble født i Lumbini. Den tykke, blide figuren i vinduskarmen er en annen." },
-      { "sporsmal": "Hvor mange bøker er det i Bibelen, slik vi teller i Den norske kirke?", "riktig": 66, "min": 10, "maks": 150, "steg": 1, "enhet": "bøker", "fakta": "39 i Det gamle testamentet og 27 i Det nye. Katolikkene har noen ekstra." }
+      { "sporsmal": "Hvor mange bøker er det i Bibelen, slik vi teller i Den norske kirke?", "riktig": 66, "min": 10, "maks": 150, "steg": 1, "enhet": "bøker", "fakta": "39 i Det gamle testamentet og 27 i Det nye. Katolikkene har noen ekstra." },
+      { "niva": 1, "sporsmal": "Hvem er faren til Tor?", "riktig": "Odin", "feil": ["Loke", "Balder", "Frøy"], "fakta": "Odin var far til ganske mange." },
+      { "niva": 3, "sporsmal": "Hvilken romersk gud har gitt navn til den tredje måneden?", "riktig": "Mars", "feil": ["Jupiter", "Neptun", "Saturn"], "fakta": "Han var krigsgud og fikk også en planet." }
     ]
   },
   {
@@ -973,7 +1052,9 @@
       { "niva": 5, "sporsmal": "Hvem av de sju dvergene i Disneys «Snehvit» har ikke skjegg?", "riktig": "Minsten", "feil": ["Blygen", "Prosit", "Trøtten"], "fakta": "Han sier heller ikke et ord i hele filmen. En drøm i kollektiv." },
       { "niva": 5, "sporsmal": "I hvilken barne-TV-serie kommer Gorgon Vaktmester?", "riktig": "«Pompel og Pilt»", "feil": ["«Portveien 2»", "«Sesam stasjon»", "«Flode»"], "fakta": "Serien er fra 1969, og mange voksne har fortsatt ikke kommet over den." },
       { "sporsmal": "Hvilket år kom «Flåklypa Grand Prix» på kino?", "riktig": 1975, "min": 1950, "maks": 2010, "fakta": "Den er sett over fem millioner ganger på kino i Norge. Noen må ha gått mer enn én gang." },
-      { "sporsmal": "Hvilket år kom den første «Harry Potter»-boka ut på engelsk?", "riktig": 1997, "min": 1985, "maks": 2025, "fakta": "Flere forlag sa nei takk først. De tenker på det ennå." }
+      { "sporsmal": "Hvilket år kom den første «Harry Potter»-boka ut på engelsk?", "riktig": 1997, "min": 1985, "maks": 2025, "fakta": "Flere forlag sa nei takk først. De tenker på det ennå." },
+      { "niva": 4, "sporsmal": "Hva heter hesten til Pippi Langstrømpe?", "riktig": "Lille Gubben", "feil": ["Svarten", "Blakken", "Herr Nilsson"], "fakta": "Den bor på verandaen." },
+      { "niva": 1, "sporsmal": "Hva heter den rikeste onkelen i Andeby?", "riktig": "Skrue McDuck", "feil": ["Donald Duck", "Anton Duck", "Klodrik"], "fakta": "Den første mynten han tjente, gir han aldri fra seg." }
     ]
   },
   {
@@ -1003,7 +1084,10 @@
       { "niva": 5, "sporsmal": "Hva er det bilde av på den norske 500-lappen?", "riktig": "En redningsskøyte", "feil": ["En oljeplattform", "Et fyrtårn", "En trålt torsk"], "fakta": "RS 14 «Stavanger». Fyret er på 50-lappen, og torsken er på 200-lappen." },
       { "niva": 5, "sporsmal": "I hvilket land ligger verdens eldste sentralbank som fortsatt er i drift?", "riktig": "Sverige", "feil": ["Storbritannia", "Italia", "Sveits"], "fakta": "Riksbanken er fra 1668. Svenskene hadde da mynter på nesten tjue kilo." },
       { "sporsmal": "Hvilket år ble Vinmonopolet opprettet?", "riktig": 1922, "min": 1890, "maks": 1980, "fakta": "Da var brennevin forbudt i Norge. Køen lille julaften har vart siden." },
-      { "sporsmal": "Hvilket år kom eurosedlene i lommeboka til folk?", "riktig": 2002, "min": 1990, "maks": 2020, "fakta": "Tolv land byttet samtidig. Italienerne sluttet å være millionærer over natten." }
+      { "sporsmal": "Hvilket år kom eurosedlene i lommeboka til folk?", "riktig": 2002, "min": 1990, "maks": 2020, "fakta": "Tolv land byttet samtidig. Italienerne sluttet å være millionærer over natten." },
+      { "niva": 1, "sporsmal": "Hva heter valutaen i Storbritannia?", "riktig": "Pund", "feil": ["Euro", "Dollar", "Mark"], "fakta": "Den er eldre enn de fleste land." },
+      { "niva": 1, "sporsmal": "Hvilket selskap har et eple med et bitt i som logo?", "riktig": "Apple", "feil": ["Microsoft", "Samsung", "IBM"], "fakta": "Bittet er der så ingen skal tro at det er et kirsebær." },
+      { "niva": 3, "sporsmal": "Hva står BNP for?", "riktig": "Bruttonasjonalprodukt", "feil": ["Bankenes normalpris", "Beregnet nettopris", "Budsjettets nasjonale plan"], "fakta": "Det er verdien av alt et land produserer på ett år." }
     ]
   },
   {
@@ -1029,7 +1113,9 @@
       { "niva": 5, "sporsmal": "Hvem var statsminister i Norge mellom Gro Harlem Brundtland og Kjell Magne Bondevik?", "riktig": "Thorbjørn Jagland", "feil": ["Jan P. Syse", "Jens Stoltenberg", "Kåre Willoch"], "fakta": "Han lovte å gå av hvis partiet fikk under 36,9 prosent. Det fikk 35,0." },
       { "niva": 5, "sporsmal": "Hvem ga ut den rolige trancelåta «Children» i 1995?", "riktig": "Robert Miles", "feil": ["Darude", "Moby", "DJ Bobo"], "fakta": "Den skal ha vært laget for å roe ned folk som skulle kjøre hjem fra fest." },
       { "sporsmal": "Hvilket år åpnet Oslo lufthavn på Gardermoen?", "riktig": 1998, "min": 1960, "maks": 2010, "enhet": "", "fakta": "Den gamle flyplassen på Fornebu ble tømt på én natt." },
-      { "sporsmal": "Hvilket år ble verdens første SMS sendt?", "riktig": 1992, "min": 1985, "maks": 2015, "enhet": "", "fakta": "Det sto «Merry Christmas». Mottakeren var på julebord og kunne ikke svare." }
+      { "sporsmal": "Hvilket år ble verdens første SMS sendt?", "riktig": 1992, "min": 1985, "maks": 2015, "enhet": "", "fakta": "Det sto «Merry Christmas». Mottakeren var på julebord og kunne ikke svare." },
+      { "niva": 1, "sporsmal": "Hva måtte du huske før du leverte tilbake en leid VHS-film?", "riktig": "Å spole den tilbake", "feil": ["Å vaske den", "Å lade den", "Å skrive under på den"], "fakta": "Noen butikker tok gebyr når du glemte det." },
+      { "niva": 4, "sporsmal": "Hvilket år kom den første episoden av «Friends»?", "riktig": "1994", "feil": ["1989", "1997", "2001"], "fakta": "Den siste kom ti år senere." }
     ]
   },
   {
@@ -1055,7 +1141,9 @@
       { "niva": 5, "sporsmal": "Hvem var den første programlederen i «Kvitt eller dobbelt», i 1961?", "riktig": "Gunnar Haarberg", "feil": ["Rolf Kirkvaag", "Erik Bye", "Odd Grythe"], "fakta": "Gatene ble tomme når programmet gikk. Det var riktignok bare én kanal." },
       { "niva": 5, "sporsmal": "Hva heter fotballklubben i serien «Heimebane»?", "riktig": "Varg", "feil": ["Vard", "Ulv", "Hødd"], "fakta": "Klubben hører til i Ulsteinvik og får en kvinnelig trener. Det går knirkefritt, selvsagt ikke." },
       { "sporsmal": "Hvilket år begynte TV 2 å sende?", "riktig": 1992, "min": 1950, "maks": 2005, "enhet": "", "fakta": "NRK hadde vært alene i over tretti år. Endelig kunne folk krangle om fjernkontrollen." },
-      { "sporsmal": "Hvor mange timer varte NRKs direktesending fra Hurtigruten i 2011?", "riktig": 134, "min": 24, "maks": 180, "enhet": "timer", "fakta": "Den gikk fra Bergen til Kirkenes uten stopp. Folk satt oppe for å se på kai." }
+      { "sporsmal": "Hvor mange timer varte NRKs direktesending fra Hurtigruten i 2011?", "riktig": 134, "min": 24, "maks": 180, "enhet": "timer", "fakta": "Den gikk fra Bergen til Kirkenes uten stopp. Folk satt oppe for å se på kai." },
+      { "niva": 2, "sporsmal": "I hvilket program skal deltakerne ta seg til Nordkapp?", "riktig": "«71° nord»", "feil": ["«Farmen»", "«Skal vi danse»", "«Kompani Lauritzen»"], "fakta": "Navnet er i grunnen hele veibeskrivelsen." },
+      { "niva": 2, "sporsmal": "Hva konkurrerer deltakerne om i «Mesternes mester»?", "riktig": "Hvem som er beste idrettsutøver", "feil": ["Hvem som lager best mat", "Hvem som synger best", "Hvem som pusser opp raskest"], "fakta": "Alle har vunnet noe stort før, og ingen liker å tape." }
     ]
   },
   {
@@ -1081,7 +1169,9 @@
       { "niva": 5, "sporsmal": "Hva er hovedstaden i Burkina Faso?", "riktig": "Ouagadougou", "feil": ["Bamako", "Niamey", "Lomé"], "fakta": "Folk flest sier bare Ouaga. Det skjønner alle som har prøvd resten." },
       { "niva": 5, "sporsmal": "Hvilket land har et automatvåpen i flagget?", "riktig": "Mosambik", "feil": ["Angola", "Zimbabwe", "Kenya"], "fakta": "Det er en kalasjnikov med bajonett, sammen med ei hakke og ei bok." },
       { "sporsmal": "Hvor mange stjerner er det i flagget til USA?", "riktig": 50, "min": 10, "maks": 160, "enhet": "stjerner", "fakta": "Én for hver delstat. En skolegutt tegnet dagens utgave og fikk B minus." },
-      { "sporsmal": "Omtrent hvor langt er det i luftlinje fra Oslo til Roma?", "riktig": 2000, "min": 1000, "maks": 5000, "steg": 50, "enhet": "kilometer", "fakta": "Det tar rundt tre timer med fly. Pilegrimene brukte måneder." }
+      { "sporsmal": "Omtrent hvor langt er det i luftlinje fra Oslo til Roma?", "riktig": 2000, "min": 1000, "maks": 5000, "steg": 50, "enhet": "kilometer", "fakta": "Det tar rundt tre timer med fly. Pilegrimene brukte måneder." },
+      { "niva": 1, "sporsmal": "Hva er hovedstaden i Finland?", "riktig": "Helsingfors", "feil": ["Tallinn", "Riga", "Åbo"], "fakta": "Finnene selv sier Helsinki." },
+      { "niva": 3, "sporsmal": "Hva er hovedstaden i Argentina?", "riktig": "Buenos Aires", "feil": ["Lima", "Santiago", "Montevideo"], "fakta": "Navnet betyr omtrent «god luft»." }
     ]
   },
   {
@@ -1107,7 +1197,9 @@
       { "niva": 5, "sporsmal": "Hvem tok initiativet til Den Norske Turistforening i 1868?", "riktig": "Thomas Heftye", "feil": ["Fridtjof Nansen", "Peter Christen Asbjørnsen", "Roald Amundsen"], "fakta": "Han var bankmann og ville gjøre det «let og billigt» å komme seg på tur." },
       { "niva": 5, "sporsmal": "Hva kalles den varme og tørre vinden som kommer ned fra fjellet?", "riktig": "Føn", "feil": ["Passat", "Monsun", "Mistral"], "fakta": "Den kan gi vårvær midt på vinteren. Hårføneren har fått navn etter den." },
       { "sporsmal": "Hvor høyt over havet er Veslfjellet, toppen på turen over Besseggen?", "riktig": 1743, "min": 500, "maks": 2100, "enhet": "meter", "fakta": "Peer Gynt sa han red ned eggen på en reinsbukk. Det gjorde han ikke." },
-      { "sporsmal": "Omtrent hvor mange hytter og fritidshus er det i Norge?", "riktig": 450000, "min": 100000, "maks": 2000000, "steg": 10000, "enhet": "hytter", "fakta": "Det er omtrent én for hver tolvte innbygger. Køen på E6 fredag klokka fire stemmer med det." }
+      { "sporsmal": "Omtrent hvor mange hytter og fritidshus er det i Norge?", "riktig": 450000, "min": 100000, "maks": 2000000, "steg": 10000, "enhet": "hytter", "fakta": "Det er omtrent én for hver tolvte innbygger. Køen på E6 fredag klokka fire stemmer med det." },
+      { "niva": 3, "sporsmal": "Hvorfor står mange gamle stabbur på stolper?", "riktig": "For å holde musene ute", "feil": ["For å få bedre utsikt", "For å kunne flytte dem", "For å slippe skatt"], "fakta": "Luft under gulvet holdt også maten tørr." },
+      { "niva": 2, "sporsmal": "I hvilken retning står sola midt på dagen i Norge?", "riktig": "I sør", "feil": ["I nord", "I øst", "I vest"], "fakta": "Et kompass som virker hver gang det ikke er skyer." }
     ]
   },
   {
@@ -1133,7 +1225,9 @@
       { "niva": 5, "sporsmal": "Hva står WD for i WD-40?", "riktig": "Water displacement", "feil": ["World domination", "Wheel drive", "Wonder drops"], "fakta": "Det betyr at den fortrenger vann. Oppskriften lyktes på forsøk nummer 40." },
       { "niva": 5, "sporsmal": "Hva bruker man en dor til?", "riktig": "Slå spikerhoder ned i treet", "feil": ["Tette rør", "Måle vinkler", "Kutte fliser"], "fakta": "Den settes på spikeren, så hammeren slipper å lage merker. Tommelen får ingen garanti." },
       { "sporsmal": "Hvor mange volt er det i en vanlig stikkontakt i Norge?", "riktig": 230, "min": 110, "maks": 260, "enhet": "volt", "fakta": "I USA har de 120. Derfor bruker vannkokeren der evigheter." },
-      { "sporsmal": "Omtrent hvor høy er en vanlig kjøkkenbenk?", "riktig": 90, "min": 70, "maks": 150, "enhet": "cm", "fakta": "Et par centimeter fra eller til merkes godt i ryggen etter julebaksten." }
+      { "sporsmal": "Omtrent hvor høy er en vanlig kjøkkenbenk?", "riktig": 90, "min": 70, "maks": 150, "enhet": "cm", "fakta": "Et par centimeter fra eller til merkes godt i ryggen etter julebaksten." },
+      { "niva": 1, "sporsmal": "Hva bruker du sparkel til?", "riktig": "Å fylle hull i veggen", "feil": ["Å måle avstand", "Å kutte rør", "Å stramme skruer"], "fakta": "For eksempel hullet etter bildet som skulle henge «omtrent der»." },
+      { "niva": 3, "sporsmal": "Hva gjør en jordfeilbryter?", "riktig": "Kutter strømmen når noe er galt", "feil": ["Måler strømprisen", "Lader verktøyet", "Slår på utelyset"], "fakta": "Den reagerer på brøkdelen av et sekund." }
     ]
   },
   {
@@ -1159,7 +1253,88 @@
       { "niva": 5, "sporsmal": "Hva het skipet som ble funnet forlatt i Atlanterhavet i 1872?", "riktig": "«Mary Celeste»", "feil": ["«Cutty Sark»", "«Lusitania»", "«Bounty»"], "fakta": "Lasten var nesten 1700 fat med sprit. Mannskapet er aldri funnet." },
       { "niva": 5, "sporsmal": "Hvem skrev «Mordene i Rue Morgue», som ofte kalles den første detektivfortellingen?", "riktig": "Edgar Allan Poe", "feil": ["Arthur Conan Doyle", "Agatha Christie", "Victor Hugo"], "fakta": "Den kom i 1841. Morderen er en orangutang. Beklager." },
       { "sporsmal": "Hvilket nummer i Baker Street bor Sherlock Holmes i? Vi ser bort fra B-en.", "riktig": 221, "min": 1, "maks": 300, "enhet": "", "fakta": "Huset fantes ikke da bøkene ble skrevet. Folk sendte brev dit likevel." },
-      { "sporsmal": "Hvilket år ble president John F. Kennedy skutt?", "riktig": 1963, "min": 1900, "maks": 1980, "enhet": "", "fakta": "Det skjedde i Dallas 22. november. Teoriene har ikke tatt slutt siden." }
+      { "sporsmal": "Hvilket år ble president John F. Kennedy skutt?", "riktig": 1963, "min": 1900, "maks": 1980, "enhet": "", "fakta": "Det skjedde i Dallas 22. november. Teoriene har ikke tatt slutt siden." },
+      { "niva": 2, "sporsmal": "Hvem skrev bøkene om Sherlock Holmes?", "riktig": "Arthur Conan Doyle", "feil": ["Agatha Christie", "Charles Dickens", "Bram Stoker"], "fakta": "Han tok livet av Holmes, men leserne nektet å godta det." },
+      { "niva": 3, "sporsmal": "Hva betyr det å ha et alibi?", "riktig": "At du var et annet sted", "feil": ["At du angrer", "At du har en medhjelper", "At du mangler motiv"], "fakta": "Ordet er latin for «annet sted»." }
+    ]
+  },
+  {
+    "kategori": "Gjenvinning",
+    "vanlig": true,
+    "sporsmal": [
+      { "niva": 1, "sporsmal": "Hva blir gamle aviser ofte til?", "riktig": "Nytt papir", "feil": ["Plastposer", "Vindusglass", "Hermetikkbokser"], "fakta": "Fibrene kan brukes flere ganger før de blir for korte." },
+      { "niva": 1, "sporsmal": "Hva bør du gjøre med et tomt syltetøyglass før du leverer det?", "riktig": "Skylle det", "feil": ["Knuse det", "Male det", "Fylle det med sand"], "fakta": "En kjapp skyll holder. Det trenger ikke være klart for ny syltetøy." },
+      { "niva": 2, "sporsmal": "Hva skjer med hermetikkbokser som blir levert til gjenvinning?", "riktig": "De smeltes om", "feil": ["De graves ned", "De males til papir", "De komposteres"], "fakta": "Boksen med mais kan bli til en sykkel." },
+      { "niva": 1, "sporsmal": "Hvor skal brukte batterier?", "riktig": "Til innsamling i butikken eller på gjenvinningsstasjonen", "feil": ["I restavfallet", "Sammen med glasset", "I matavfallet"], "fakta": "Butikker som selger batterier, må ta dem imot." },
+      { "niva": 1, "sporsmal": "Hva heter pengene du får igjen for en tom flaske?", "riktig": "Pant", "feil": ["Moms", "Rente", "Tips"], "fakta": "Det er den eneste sparinga mange er flinke til." },
+      { "niva": 2, "sporsmal": "Hva kan matavfall bli til?", "riktig": "Biogass og gjødsel", "feil": ["Plast og glass", "Aluminium", "Asfalt"], "fakta": "Et bananskall kan altså ende som drivstoff på en buss." },
+      { "niva": 3, "sporsmal": "Hvorfor er det dumt å legge en pizzaeske full av ost i papiret?", "riktig": "Fett og matrester ødelegger papiret", "feil": ["Esken er laget av plast", "Esken er for flat", "Osten setter seg fast i magneten"], "fakta": "Er esken ren, er den helt grei." },
+      { "niva": 2, "sporsmal": "Hvilket metall er en brusboks vanligvis laget av?", "riktig": "Aluminium", "feil": ["Kobber", "Bly", "Sink"], "fakta": "Tom veier den omtrent like mye som to femkroner." },
+      { "niva": 2, "sporsmal": "Hva er EE-avfall?", "riktig": "Elektrisk og elektronisk avfall", "feil": ["Ekstra ekkelt avfall", "Eksplosivt avfall", "Emballasje av eik"], "fakta": "Har det hatt ledning eller batteri, hører det til her." },
+      { "niva": 4, "sporsmal": "Hvem må ta imot den gamle kaffetrakteren din gratis?", "riktig": "Butikker som selger kaffetraktere", "feil": ["Strømselskapet", "Postkontoret", "Kaffebaren"], "fakta": "Du trenger ikke kjøpe en ny for å levere den gamle." },
+      { "niva": 5, "sporsmal": "Hvordan kjenner en sorteringsmaskin igjen ulike typer plast?", "riktig": "Den leser hvordan de reflekterer lys", "feil": ["Den smaker på dem", "Den veier dem mot vann", "Den leser strekkoden"], "fakta": "Maskinen bruker nærinfrarødt lys og tar avgjørelsen på et øyeblikk." },
+      { "niva": 3, "sporsmal": "Hva brukes til å plukke jern ut av blandet avfall?", "riktig": "En magnet", "feil": ["En støvsuger", "En vifte", "En vannslange"], "fakta": "Aluminium slipper unna, for det sitter ikke fast på en vanlig magnet." },
+      { "niva": 4, "kunValg": true, "sporsmal": "Hvilket av disse materialene kan gjenvinnes om og om igjen uten å bli dårligere?", "riktig": "Glass", "feil": ["Papir", "Bomull", "Plastfolie"], "fakta": "Gammelt og nytt glass er like klart når det er smeltet." },
+      { "niva": 1, "sporsmal": "Hva er best å gjøre med hele klær du ikke bruker?", "riktig": "Gi eller selge dem videre", "feil": ["Legge dem i papiret", "Grave dem ned", "Brenne dem i peisen"], "fakta": "Den genseren er noens favoritt, bare ikke din." },
+      { "niva": 2, "sporsmal": "Hva slags avfall er et halvfullt malingsspann?", "riktig": "Farlig avfall", "feil": ["Restavfall", "Papir", "Matavfall"], "fakta": "Rester skal aldri i vasken, uansett hvor pen fargen er." },
+      { "niva": 4, "sporsmal": "Hvor skal et knust drikkeglass?", "riktig": "I restavfallet", "feil": ["Sammen med syltetøyglassene", "I papiret", "I matavfallet"], "fakta": "Drikkeglass smelter ved en annen temperatur og lager trøbbel i ovnen." },
+      { "niva": 3, "sporsmal": "Hva er sirkulær økonomi?", "riktig": "At ting og materialer brukes om igjen så lenge som mulig", "feil": ["At alle betaler like mye", "At penger må være runde", "At alt selges på nett"], "fakta": "Avfallet til én blir råvaren til en annen." },
+      { "niva": 5, "sporsmal": "Hva slags materiale er PET?", "riktig": "En type plast", "feil": ["En type papir", "En metallblanding", "Et slags glass"], "fakta": "De fleste brusflasker av plast er laget av det." },
+      { "sporsmal": "Omtrent hvor mange prosent av energien sparer du på å smelte om aluminium i stedet for å lage nytt?", "riktig": 95, "min": 10, "maks": 100, "enhet": "prosent", "fakta": "Å lage nytt aluminium krever enormt mye strøm." },
+      { "sporsmal": "Hvilket år startet den norske panteordningen for plastflasker og bokser til engangsbruk?", "riktig": 1999, "min": 1960, "maks": 2020, "enhet": "", "fakta": "Før det var det mest glassflasker, som ble vasket og fylt på nytt." },
+      { "niva": 2, "sporsmal": "Hva er lurt å gjøre med en tom melkekartong før du leverer den?", "riktig": "Skylle og brette den", "feil": ["Fryse den", "Fylle den med avispapir", "Rive av fargen"], "fakta": "Brettet tar den mye mindre plass." }
+    ]
+  },
+  {
+    "kategori": "Miljø og klima",
+    "vanlig": true,
+    "sporsmal": [
+      { "niva": 1, "sporsmal": "Hvilken klimagass slipper en bensinbil ut mest av?", "riktig": "CO2", "feil": ["Oksygen", "Helium", "Klor"], "fakta": "Plantene liker den, men det er blitt mye mer enn de rekker å spise." },
+      { "niva": 1, "sporsmal": "Hva lager en vindturbin?", "riktig": "Strøm", "feil": ["Vind", "Varmt vann", "Skyer"], "fakta": "Den styrer ikke været, uansett hva onkel sier." },
+      { "niva": 2, "sporsmal": "Hva beskytter ozonlaget oss mot?", "riktig": "Ultrafiolett stråling", "feil": ["Meteorer", "Regn", "Støy fra fly"], "fakta": "Det er på bedringens vei etter at skadelige gasser ble forbudt." },
+      { "niva": 2, "sporsmal": "Hva heter klimaavtalen fra 2015?", "riktig": "Parisavtalen", "feil": ["Schengenavtalen", "Romatraktaten", "Osloavtalen"], "fakta": "Målet er å holde oppvarmingen godt under to grader." },
+      { "niva": 3, "sporsmal": "Hvilken klimagass raper kyrne ut?", "riktig": "Metan", "feil": ["Ozon", "Helium", "Hydrogen"], "fakta": "Det meste kommer faktisk ut foran." },
+      { "niva": 1, "sporsmal": "Hva er den viktigste kilden til strøm i Norge?", "riktig": "Vannkraft", "feil": ["Kullkraft", "Atomkraft", "Oljekraft"], "fakta": "Regnvær er altså litt mindre ille enn det ser ut." },
+      { "niva": 2, "sporsmal": "Hva er mikroplast?", "riktig": "Små biter av plast", "feil": ["Plast laget av bakterier", "Plast som tåler mikrobølgeovn", "Et plastkort til mobilen"], "fakta": "Bitene er mindre enn fem millimeter." },
+      { "niva": 1, "sporsmal": "Hvilket insekt er særlig viktig fordi det bestøver planter?", "riktig": "Bia", "feil": ["Myggen", "Flåtten", "Veggdyret"], "fakta": "Uten bestøving blir det få epler." },
+      { "niva": 3, "sporsmal": "Hva forteller et karbonavtrykk?", "riktig": "Hvor mye klimagass noe fører til", "feil": ["Hvor mye kull som er igjen", "Hvor gammelt noe er", "Hvor svart noe er"], "fakta": "Det måles gjerne i kilo eller tonn CO2." },
+      { "niva": 1, "sporsmal": "Hvilket dyr mister jaktplassen når isen i Arktis smelter?", "riktig": "Isbjørnen", "feil": ["Pingvinen", "Kamelen", "Elgen"], "fakta": "Pingvinene bor i den andre enden." },
+      { "niva": 2, "sporsmal": "Hvorfor er regnskogen viktig for klimaet?", "riktig": "Trærne lagrer karbon", "feil": ["Trærne lager vinden", "Skogen kjøler ned sola", "Røttene stopper jordskjelv"], "fakta": "Når skogen brenner, kommer karbonet ut igjen." },
+      { "niva": 3, "sporsmal": "Hva er de fleste typer plast laget av?", "riktig": "Olje og gass", "feil": ["Sand", "Leire", "Trevirke"], "fakta": "Drikkeflaska di var altså dinosaurtidas plankton, litt forenklet." },
+      { "niva": 2, "sporsmal": "Hvem startet skolestreiken for klimaet i 2018?", "riktig": "Greta Thunberg", "feil": ["Malala Yousafzai", "Jane Goodall", "Emma Watson"], "fakta": "Hun satt alene utenfor Riksdagen i Stockholm den første dagen." },
+      { "niva": 4, "sporsmal": "Hva het FN-rapporten som gjorde «bærekraftig utvikling» kjent i 1987?", "riktig": "«Vår felles framtid»", "feil": ["«Den blå planeten»", "«Grenser for alt»", "«Siste sjanse»"], "fakta": "Gro Harlem Brundtland ledet arbeidet." },
+      { "niva": 2, "kunValg": true, "sporsmal": "Hva bruker minst strøm?", "riktig": "LED-pære", "feil": ["Glødepære", "Halogenpære", "Panelovn"], "fakta": "En god LED-pære kan vare i mange år." },
+      { "niva": 4, "sporsmal": "Hva slags gasser i gamle spraybokser og kjøleskap ødela ozonlaget?", "riktig": "KFK-gasser", "feil": ["Edelgasser", "Lystgasser", "Biogasser"], "fakta": "De ble faset ut etter en avtale i Montreal i 1987." },
+      { "niva": 3, "sporsmal": "Hvilken utdødd fugl fra Mauritius er blitt symbol på arter som forsvinner?", "riktig": "Dodoen", "feil": ["Strutsen", "Emuen", "Kiwien"], "fakta": "Den kunne ikke fly og var ikke redd for folk. Det var uheldig." },
+      { "niva": 5, "sporsmal": "Hva kalles bakke som er frossen hele året i nord?", "riktig": "Permafrost", "feil": ["Tundra", "Skare", "Morene"], "fakta": "Når den tiner, slipper den ut metan og CO2." },
+      { "sporsmal": "Hvor mange bærekraftsmål har FN?", "riktig": 17, "min": 3, "maks": 40, "enhet": "mål", "fakta": "De skal etter planen være nådd innen 2030." },
+      { "sporsmal": "Omtrent hvor mange prosent av jordoverflaten er dekket av vann?", "riktig": 71, "min": 20, "maks": 95, "enhet": "prosent", "fakta": "Nesten alt er salt, så det hjelper ikke når du er tørst." }
+    ]
+  },
+  {
+    "kategori": "Søppelhistorier",
+    "vanlig": true,
+    "sporsmal": [
+      { "niva": 1, "sporsmal": "Hvilken film fra 2008 handler om en liten robot som rydder søppel?", "riktig": "«WALL·E»", "feil": ["«Biler»", "«Oppfinnerne»", "«Løvenes konge»"], "fakta": "Bestevennen hans er en kakerlakk." },
+      { "niva": 2, "sporsmal": "Hva heter han som bor i en søppelbøtte i «Sesame Street»?", "riktig": "Oscar", "feil": ["Elmo", "Bert", "Big Bird"], "fakta": "Han er grønn og gretten, og trives godt der." },
+      { "niva": 2, "sporsmal": "Hva kalles det å lage noe nytt og bedre av noe gammelt?", "riktig": "Oppsirkulering", "feil": ["Omskolering", "Oppgradering", "Oppussing"], "fakta": "Plutselig er en gammel pall blitt en sofa." },
+      { "niva": 2, "sporsmal": "Hva kalles det å hente brukbar mat fra søppelet til butikkene?", "riktig": "Containerdykking", "feil": ["Fridykking", "Hurtighandel", "Resthandel"], "fakta": "Det krever verken våtdrakt eller sertifikat." },
+      { "niva": 3, "sporsmal": "Hva ble gamle filler av lin og bomull brukt til før i tida?", "riktig": "Å lage papir", "feil": ["Å lage glass", "Å lage såpe", "Å lage melk"], "fakta": "Derfor var fillesamler et ordentlig yrke." },
+      { "niva": 4, "sporsmal": "Hva gjorde en nattmann i byene i gamle dager?", "riktig": "Tømte utedoene", "feil": ["Tente gatelyktene", "Passet byporten", "Bakte brødet"], "fakta": "Jobben ble gjort om natta, av gode grunner." },
+      { "niva": 5, "sporsmal": "Hva er høyden Monte Testaccio i Roma laget av?", "riktig": "Knuste krukker", "feil": ["Marmorblokker", "Vulkansk aske", "Gamle skip"], "fakta": "Olivenoljen kom i leirkrukker som bare ble brukt én gang." },
+      { "niva": 2, "sporsmal": "I hvilket hav ligger den mest kjente samlingen av flytende plast?", "riktig": "Stillehavet", "feil": ["Østersjøen", "Svartehavet", "Rødehavet"], "fakta": "Det meste er små biter, så du kan ikke gå på den." },
+      { "niva": 3, "sporsmal": "Hva fant forskerne i magen på hvalen som strandet på Sotra i 2017?", "riktig": "Plastposer", "feil": ["En fiskestang", "Et anker", "En badeball"], "fakta": "Det var rundt 30 av dem. Den ble kjent som plasthvalen." },
+      { "niva": 2, "sporsmal": "Hva kan gamle bildekk bli til?", "riktig": "Mykt underlag på lekeplasser", "feil": ["Tyggegummi", "Vindusglass", "Strikkegarn"], "fakta": "Da blir landingen fra huska litt snillere." },
+      { "niva": 3, "sporsmal": "Hva kan gamle fiskegarn av nylon bli til?", "riktig": "Badetøy og tepper", "feil": ["Fiskeboller", "Papir", "Stearinlys"], "fakta": "Noen badebukser har altså vært på fisketur før." },
+      { "niva": 2, "sporsmal": "Hva skjer med det meste av restavfallet i Norge?", "riktig": "Det blir brent", "feil": ["Det dumpes i havet", "Det graves ned på fyllinger", "Det sendes ut i rommet"], "fakta": "Varmen brukes til å varme opp hus og kontorer." },
+      { "niva": 1, "sporsmal": "Hvilket dyr er flink til å lage god kompost?", "riktig": "Meitemarken", "feil": ["Flåtten", "Gullfisken", "Skjæra"], "fakta": "Den jobber døgnet rundt og ber aldri om pause." },
+      { "niva": 4, "sporsmal": "Hvorfor kan det dampe av en komposthaug?", "riktig": "Bakteriene lager varme", "feil": ["Det brenner inni den", "Den trekker til seg tåke", "Sola koker vannet"], "fakta": "Det kan bli over 60 grader midt inne." },
+      { "niva": 1, "sporsmal": "Hvor leverer du gamle medisiner?", "riktig": "På apoteket", "feil": ["I toalettet", "På biblioteket", "I papiret"], "fakta": "Apoteket tar dem imot gratis." },
+      { "niva": 1, "sporsmal": "Hvilket edelt metall finnes det litt av i mobiltelefoner?", "riktig": "Gull", "feil": ["Radium", "Uran", "Kvikksølv"], "fakta": "Skuffen med gamle mobiler er en liten gruve." },
+      { "niva": 4, "sporsmal": "Hva kalles det å hente metaller ut av gammel elektronikk og gamle bygg?", "riktig": "Urban gruvedrift", "feil": ["Byfiske", "Skrapjakt", "Omvendt snekring"], "fakta": "Et tonn mobiler kan inneholde mer gull enn et tonn malm." },
+      { "niva": 5, "sporsmal": "Hva kalles det når folk jogger og plukker søppel samtidig?", "riktig": "Plogging", "feil": ["Skrotting", "Trimrydding", "Løpesanking"], "fakta": "Ordet er satt sammen av de svenske «plocka» og «jogga»." },
+      { "sporsmal": "Omtrent hvor mange år regner forskere med at en plastflaske kan ligge i havet?", "riktig": 450, "min": 10, "maks": 1500, "enhet": "år", "fakta": "Det er et anslag. Ingen har ventet så lenge for å sjekke." },
+      { "sporsmal": "Hvilket år ble det forbudt å legge matavfall og papir på fyllinger i Norge?", "riktig": 2009, "min": 1970, "maks": 2024, "enhet": "", "fakta": "På fyllinga råtnet det og ble til metan." }
     ]
   },
   {
@@ -1185,7 +1360,9 @@
       { "sporsmal": "Hvor høyt over havet ligger Finse stasjon?", "riktig": 1222, "min": 200, "maks": 1700, "enhet": "meter", "fakta": "Det er den høyeste stasjonen på Bergensbanen. Dit kommer du ikke med bil." },
       { "niva": 3, "sporsmal": "Hvorfor blir folk så lett solbrent på påskefjellet?", "riktig": "Snøen kaster sola tilbake", "feil": ["Sola er større i april", "Kakaoen trekker til seg varme", "Skismurning virker som matolje"], "fakta": "Derfor kan du bli brent under haka. Se deg rundt, så ser du hvem som har glemt det." },
       { "niva": 1, "sporsmal": "Hva er det vanligst å servere til påskemiddag i Norge?", "riktig": "Lam", "feil": ["Kalkun", "Lutefisk", "Torsk"], "fakta": "Lammet er et gammelt påskesymbol. Haren har foreløpig sluppet unna." },
-      { "niva": 4, "kunValg": true, "sporsmal": "Hvilken av disse dagene er ikke en helligdag i Norge?", "riktig": "Påskeaften", "feil": ["Skjærtorsdag", "Langfredag", "Andre påskedag"], "fakta": "Butikkene er åpne, men ikke lenge. Det finner man alltid ut fem minutter for sent." }
+      { "niva": 4, "kunValg": true, "sporsmal": "Hvilken av disse dagene er ikke en helligdag i Norge?", "riktig": "Påskeaften", "feil": ["Skjærtorsdag", "Langfredag", "Andre påskedag"], "fakta": "Butikkene er åpne, men ikke lenge. Det finner man alltid ut fem minutter for sent." },
+      { "niva": 1, "sporsmal": "Hvilken gul blomst har navn etter høytiden?", "riktig": "Påskelilje", "feil": ["Hvitveis", "Smørblomst", "Løvetann"], "fakta": "Den er giftig, så hold den unna salaten." },
+      { "niva": 1, "sporsmal": "Hva bruker du for å lage hull i isen når du skal pilke?", "riktig": "Isbor", "feil": ["Høvel", "Muttertrekker", "Hårføner"], "fakta": "Resten av turen består i å vente." }
     ]
   },
   {
@@ -1211,7 +1388,9 @@
       { "niva": 4, "sporsmal": "Fra hvilket land stammer skikken med påskeharen?", "riktig": "Tyskland", "feil": ["Norge", "Egypt", "Kina"], "fakta": "Den er kjent fra 1600-tallet. Ingen har turt å spørre hvor den får eggene fra." },
       { "sporsmal": "Hvor mange dager tar det før et hønseegg klekkes?", "riktig": 21, "min": 4, "maks": 60, "enhet": "dager", "fakta": "Høna snur egget flere ganger om dagen. Det skal ikke være lett." },
       { "niva": 4, "sporsmal": "Hvilken farge har påskeeggene tradisjonelt i Hellas?", "riktig": "Røde", "feil": ["Blå", "Svarte", "Gule"], "fakta": "Folk slår eggene mot hverandre, og den med helt egg til slutt får lykke i året som kommer." },
-      { "niva": 2, "sporsmal": "Hvilken dag red Jesus inn i Jerusalem på et esel?", "riktig": "Palmesøndag", "feil": ["Langfredag", "Skjærtorsdag", "Pinsedag"], "fakta": "Folk la palmegreiner på veien. Det var datidens røde løper." }
+      { "niva": 2, "sporsmal": "Hvilken dag red Jesus inn i Jerusalem på et esel?", "riktig": "Palmesøndag", "feil": ["Langfredag", "Skjærtorsdag", "Pinsedag"], "fakta": "Folk la palmegreiner på veien. Det var datidens røde løper." },
+      { "niva": 4, "sporsmal": "Hvorfor feirer mange ortodokse kristne påske på en annen dato?", "riktig": "De bruker en annen kalender", "feil": ["De venter på bedre vær", "De feirer annethvert år", "De følger det kinesiske nyttåret"], "fakta": "Noen år faller datoene likevel sammen." },
+      { "niva": 2, "sporsmal": "Hva lar mange katolikker være å spise på langfredag?", "riktig": "Kjøtt", "feil": ["Brød", "Fisk", "Grønnsaker"], "fakta": "Derfor er det kø hos fiskehandleren." }
     ]
   }
 ]

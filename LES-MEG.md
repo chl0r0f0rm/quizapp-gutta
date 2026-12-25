@@ -4,7 +4,7 @@ Trenger bare Node.js (nodejs.org). Ingenting annet skal installeres.
 
 ## Sånn starter du
 
-1. Dobbeltklikk `start.cmd`. Gamemaster-siden åpner seg. La det svarte vinduet stå åpent hele kvelden.
+1. Dobbeltklikk `start.cmd`. Forsiden åpner seg. Trykk **Lag et rom**, så er du gamemaster. La det svarte vinduet stå åpent hele kvelden.
 2. Koble laptopen til TV-en med HDMI, og velg «Utvid» (Windows + P).
 3. Trykk **Åpne storskjermen**, dra vinduet over på TV-en og klikk én gang i det. Da får du fullskjerm og lov til å spille lyd.
 4. Trykk **Lyd på TV** i gamemaster. Lyden og musikken er av til du gjør det.
@@ -13,19 +13,38 @@ Trenger bare Node.js (nodejs.org). Ingenting annet skal installeres.
 7. Trykk start. `Mellomrom` går videre, `M` slår lyden av og på.
 
 Hold gamemaster-vinduet for deg selv, for der står fasiten.
+Hele oppsettet er forklart steg for steg på `/veiledning`. Du finner den også under **Hjelp** hos gamemaster.
+
+## Rom
+
+Hver quiz har sitt eget rom med en kode, for eksempel `ELG7`. Flere kan kjøre hver sin quiz samtidig uten å merke noe til hverandre.
+
+- Nettleseren som lager rommet, er gamemaster. Du trenger ingen kode, og siden kan lastes på nytt.
+- Rommet stenges når du trykker **Steng rommet** i lobbyen, eller av seg selv etter 12 timer. Er en quiz i gang da, får dere spille den ferdig, men aldri lenger enn 24 timer.
+- Alle som har adressen til siden, kan lage rom. De ser ikke dine.
+- Levetiden ligger i `lib/rom.mjs`.
 
 ## De tre skjermene
 
 | Hvem | Adresse |
 |---|---|
-| Gamemaster på laptopen | `http://localhost:3000/gm` |
-| Storskjerm på TV-en | `http://localhost:3000/tv` |
-| Deltakere på mobilen | QR-koden på TV-en |
+| Alle | `http://localhost:3000`, der du lager eller går inn i et rom |
+| Gamemaster på laptopen | `/gm?rom=ELG7` |
+| Storskjerm på TV-en | `/tv`, og så romkoden |
+| Deltakere på mobilen | QR-koden på TV-en, eller `/ELG7` |
 
 Mobilen kan holdes stående eller liggende. Liggende får svarene to kolonner, som på TV-en.
 Har noen låst rotasjonen på telefonen, trykker de **Snu**.
 
+## Hvor mange kan være med?
+
+Klassisk quiz og Siste spiller står tar opptil 60 spillere eller lag. De andre spillformene tar opptil 30.
+Lobbyen tar imot 60. Er dere for mange til spillformen du har valgt, sier gamemaster-siden fra. Grensene ligger i `public/moduser.js`.
+Kjører du quizen på laptopen, må ruteren også klare så mange mobiler på en gang.
+
 ## Navn og design
+
+Designet **Samling** er nedtonet og laget for jobben. Der ligger nedtellingen langs hele bunnen av storskjermen, og bare de vanlige kategoriene er med.
 
 Gamemaster velger mellom Jul med gutta, Hyttekos, Nyttårsfest, Quizshow og Påskekos før quizen starter.
 Alle skjermene bytter med en gang. Skriver du ikke noe navn, brukes det som hører til designet.
@@ -62,14 +81,22 @@ Poengene på ruta kommer fra `niva` (1 til 5) i `sporsmal.json`. For egne spørs
 
 ## Bondesjakk
 
-Velg **Bondesjakk** hos gamemaster før start. Brettet har ni ruter med hver sin kategori.
+Velg **Bondesjakk** hos gamemaster før start. Hver rute på brettet er en kategori.
+
+Du velger størrelsen på brettet før start:
+
+- **3 × 3** passer best for to.
+- **4 × 4** passer best for tre til fire.
+- **5 × 5** passer best for fem eller flere, og tar gjerne 20 til 30 spørsmål.
+
+På de to største kan du også velge at det må være **fire på rad**. Er dere flere enn tre, blir det da sjelden noen som får det til, og flest ruter avgjør.
 
 1. Turen går på rundgang. Spilleren som har tur, velger rute på mobilen og svarer først.
 2. Riktig svar tar ruta. Feil svar åpner buzzeren for de andre, og den som svarer riktig, stjeler ruta.
 3. Tar ingen ruta, står den ledig med et nytt spørsmål neste gang.
-4. Tre på rad vannrett, loddrett eller på skrå vinner. Blir brettet fullt, vinner den med flest ruter.
+4. Tre på rad (eller fire, hvis du har valgt det) vannrett, loddrett eller på skrå vinner. Blir brettet fullt, vinner den med flest ruter.
 
-Hver rute gir 100 poeng, og tre på rad gir 600 ekstra. Svarformen velges før start, som i Jeopardy.
+Hver rute gir 100 poeng, og den som får nok på rad, får så mye ekstra at ingen kan gå forbi. Svarformen velges før start, som i Jeopardy.
 
 ## Siste spiller står
 
@@ -89,7 +116,7 @@ Påstandene ligger øverst i `lib/hvem.mjs`.
 ## Tegn og gjett
 
 Én spiller velger ett av tre ord og tegner på mobilen. Tegningen vises på TV-en mens den blir til, og de andre gjetter på mobilen.
-Raske gjett gir mest, fra 150 ned til 50 poeng. Tegneren får 50 for hver som klarer det, men høyst 200. Krever to spillere.
+Raske gjett gir mest, fra 150 ned til 50 poeng, etter samme kurve som i vanlig quiz. Tegneren får 50 for hver som klarer det, men høyst 200. Krever to spillere.
 
 - Små skrivefeil og bøyde ord godtas. Du ser alle gjettene og kan trykke **Godkjenn** når et er godt nok.
 - Alle tegner like mange ganger. Før start velger du én, to eller tre.
@@ -104,20 +131,20 @@ Bløffen er tatt ut av valgene og reglene, men koden ligger der. Vil du ha den t
 ## Se gjennom spørsmålene
 
 Trykk **Alle spørsmål** hos gamemaster. Der ligger alle kategoriene med spørsmål, svar og fasit, og du kan søke.
-Siden åpner seg i en egen fane og krever vertskoden, akkurat som gamemaster. Ikke vis den på TV-en.
+Siden åpner seg i en egen fane, og bare gamemaster får se den. Ikke vis den på TV-en.
 
 ## Egne spørsmål
 
 Trykk **Egne spørsmål** hos gamemaster. Du kan lage spørsmål med fire svar, eller slider der spillerne gjetter et tall.
 Nye spørsmål kommer med først i neste runde, så lenge kategorien passer til designet.
-På Cloudflare ligger de trygt også når du legger ut en ny versjon. På laptopen ligger de i `egne-sporsmal.json`.
+På Cloudflare hører de til nettleseren du lagde dem i, og følger med til neste rom du lager der. Andre ser dem ikke. På laptopen ligger de i `egne-sporsmal.json`.
 De to stedene deler ikke spørsmål, så legg dem inn der du skal spille.
 
 ## Poeng
 
-Riktig svar gir 150 poeng med en gang og synker til 50 når tida er ute. Feil svar gir 0.
+Riktig svar gir alltid 50 poeng, og opptil 100 tidspoeng oppå. Tidspoengene faller fort de første sekundene og flater så ut: med 20 sekunder svartid er et riktig svar verdt 150 med en gang, rundt 95 etter fire sekunder og 65 etter åtte. Feil svar gir 0.
 
-Streak: Etter tre riktige på rad gir hvert nye riktige svar 25 ekstra poeng, helt til spilleren svarer feil eller ikke svarer. Gjelder bare klassisk quiz.
+Streak: Det tredje riktige svaret på rad gir 10 ekstra poeng, det fjerde 20 og så videre, opp til 100 per spørsmål. Rekka ryker når spilleren svarer feil eller ikke svarer. Gjelder bare klassisk quiz.
 På slider-spørsmål får de nærmeste mest, og den som er mer enn en femdel av skalaen unna, får 0.
 Poengene vises først når fasiten kommer. Gamemaster kan gi eller ta 50 poeng.
 
@@ -134,11 +161,9 @@ Da når mobilene quizen over internett, og brannmuren på laptopen spiller ingen
 
 1. Gå til Workers på dash.cloudflare.com, opprett en ny Worker og velg å importere git-repoet.
 2. Byggekommando: `node bygg.mjs`. Deploy-kommando: `npx wrangler deploy`. Navn: `quizapp-gutta`.
-3. Når den er lagt ut: Settings → Variables and Secrets → legg til en **Secret** som heter `VERTSKODE`, med minst 10 tegn.
-   Uten den kommer ingen inn som gamemaster. Ikke del den, for den gir tilgang til fasiten.
-4. Åpne `/gm` på adressen du får, og skriv koden. Storskjermen ligger på `/tv`.
+3. Når den er lagt ut, åpner du adressen du får, og trykker **Lag et rom**. Du trenger ingen Secret. Ligger det en `VERTSKODE` der fra før, kan den slettes.
 
-- Hver gang du pusher til git, legges en ny versjon ut. Ikke gjør det midt i quizen, for da forsvinner spillerne og poengene.
+- Hver gang du pusher til git, legges en ny versjon ut. Ikke gjør det midt i quizen, for da stenges alle rommene.
 - Alle med adressen kan bli med og laste ned sangene og lydene.
 - Hver sang kan være på høyst 25 MB.
 

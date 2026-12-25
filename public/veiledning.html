@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nb" data-tema="gutta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slik setter du opp en quiz</title>
+<link rel="stylesheet" href="/felles.css">
+<link rel="stylesheet" href="/veiledning.css">
+<link rel="stylesheet" href="/temaer.css">
+</head>
+<body>
+<main class="ramme">
+  <header>
+    <h1>Slik setter du opp en quiz</h1>
+    <p>For deg som er gamemaster. Regn med ti minutter fra laptopen er koblet til og til første spørsmål.</p>
+    <nav aria-label="Deler"><a href="#for">Før gjestene kommer</a><a href="#rom">1. Lag rommet</a><a href="#tv">2. Storskjermen</a><a href="#velg">3. Velg quiz</a><a href="#folk">4. Deltakerne</a><a href="#styr">5. Styr quizen</a><a href="#slutt">6. Avslutt</a><a href="#feil">Hvis noe går galt</a></nav>
+  </header>
+
+  <section id="for">
+    <h2>Før gjestene kommer</h2>
+    <ul class="sjekk">
+      <li>Laptop med lader, og en HDMI-kabel til TV-en eller prosjektoren.</li>
+      <li>Nett til laptopen og til mobilene. Kjører du quizen fra nettsiden, kan mobilene bruke wifi eller mobilnett. Kjører du den fra laptopen, må alle være på samme wifi.</li>
+      <li>Lyden på laptopen går til TV-en, og TV-en står ikke på lydløs.</li>
+      <li>Dvale er slått av på laptopen, eller laderen står i.</li>
+    </ul>
+  </section>
+
+  <section id="rom">
+    <h2><b>1</b>Lag rommet</h2>
+    <ol>
+      <li>Åpne forsiden på laptopen og trykk <strong>Lag et rom</strong>. Du kommer rett til gamemaster-siden.</li>
+      <li>Øverst står romkoden, for eksempel <strong>Rom ELG7</strong>. Alle skjermene som skal være med i din quiz, bruker den.</li>
+    </ol>
+    <p class="merk">Det er nettleseren du laget rommet i, som er gamemaster. Laster du siden på nytt, er du fortsatt det. Ikke bruk et privat vindu, for da mister du rommet når du lukker det.</p>
+  </section>
+
+  <section id="tv">
+    <h2><b>2</b>Få quizen på storskjermen</h2>
+    <p>Du skal se to ulike ting: quizen på TV-en og gamemaster-siden på laptopen. Derfor må skjermen utvides, ikke speiles.</p>
+    <ol>
+      <li>Koble laptopen til TV-en med HDMI, og velg riktig inngang på TV-en.</li>
+      <li>Windows: trykk <kbd>Windows</kbd> + <kbd>P</kbd> og velg <strong>Utvid</strong>. Mac: åpne Systeminnstillinger, Skjermer, og velg å bruke TV-en som utvidet skjerm.</li>
+      <li>Trykk <strong>Åpne storskjermen</strong> øverst på gamemaster-siden. Det kommer et nytt vindu.</li>
+      <li>Dra det nye vinduet over på TV-en.</li>
+      <li>Klikk én gang i vinduet. Da får det fullskjerm og lov til å spille lyd.</li>
+      <li>Gå tilbake til gamemaster-siden på laptopen og trykk <strong>Lyd på TV</strong>, så det står «på».</li>
+    </ol>
+    <figure aria-label="Laptopen viser gamemaster-siden og TV-en viser quizen">
+      <div class="skjerm laptop"><span>Laptopen</span><strong>Gamemaster</strong><em>Fasiten står her</em></div>
+      <div class="kabel" aria-hidden="true"></div>
+      <div class="skjerm fjernsyn"><span>TV-en</span><strong>Storskjermen</strong><em>Dette ser alle</em></div>
+    </figure>
+    <p class="merk"><strong>Har TV-en egen nettleser?</strong> Da trenger du ingen kabel. Åpne adressen til quizen på TV-en med <code>/tv</code> bak, og skriv romkoden.</p>
+    <p class="merk">Klikker du på laptopen, blir TV-en stående i fullskjerm. Hold musa på laptopen, og trykk ikke <kbd>Esc</kbd> i TV-vinduet. Mister du fullskjermen, klikker du bare i vinduet igjen.</p>
+  </section>
+
+  <section id="velg">
+    <h2><b>3</b>Velg quiz</h2>
+    <p>Alt dette gjør du på gamemaster-siden før du starter.</p>
+    <ol>
+      <li>Skriv et navn på quizen, og velg om deltakerne heter <strong>Spillere</strong> eller <strong>Lag</strong>.</li>
+      <li>Velg design. Alle skjermene bytter med en gang. <strong>Samling</strong> er det rolige, som passer på jobben.</li>
+      <li>Velg spillform:
+        <table>
+          <tr><th>Spillform</th><th>Passer når</th><th>Hvor mange</th></tr>
+          <tr><td>Klassisk quiz</td><td>Alle skal svare på alt</td><td>Opptil 60</td></tr>
+          <tr><td>Siste spiller står</td><td>Dere vil ha litt nerver</td><td>2 til 60</td></tr>
+          <tr><td>Jeopardy</td><td>Få, ivrige spillere eller lag</td><td>Opptil 30</td></tr>
+          <tr><td>Bondesjakk</td><td>To lag, eller flere på et større brett</td><td>2 til 30</td></tr>
+          <tr><td>Hvem i rommet?</td><td>Alle kjenner hverandre</td><td>3 til 30</td></tr>
+          <tr><td>Tegn og gjett</td><td>Dere vil ha en pause fra spørsmål</td><td>2 til 30</td></tr>
+        </table>
+      </li>
+      <li>Velg antall spørsmål og kategorier nede til høyre. Med <strong>Vanlig quiz</strong> bestemmer du hvor mange av kategoriene som ikke handler om jul eller påske. 20 spørsmål tar omtrent en halvtime.</li>
+      <li>Se over nedtellingene. Er det mange som ikke kjenner spillet, gi dem litt lengre tid.</li>
+      <li>Vil du ha med egne spørsmål, trykker du <strong>Egne spørsmål</strong>. De blir tatt vare på til neste gang i samme nettleser.</li>
+    </ol>
+  </section>
+
+  <section id="folk">
+    <h2><b>4</b>Få med deltakerne</h2>
+    <ol>
+      <li>Be alle skanne QR-koden på TV-en. Den som ikke får skannet, åpner quizsiden og skriver romkoden.</li>
+      <li>De skriver navn, velger figur og trykker seg inn. Så velger de lyden som spilles på TV-en når de svarer.</li>
+      <li>Følg med på lista til høyre på gamemaster-siden. Antallet står øverst.</li>
+      <li>Står det et navn der som ikke skal være med, trykker du <strong>×</strong> ved navnet. Det virker også midt i quizen.</li>
+      <li>Vent til antallet stemmer med hvor mange dere er, før du starter.</li>
+    </ol>
+    <p class="merk">Er det flere enn 30, velg klassisk quiz eller Siste spiller står. Gamemaster-siden sier fra hvis dere er for mange til spillformen.</p>
+  </section>
+
+  <section id="styr">
+    <h2><b>5</b>Styr quizen</h2>
+    <ol>
+      <li>Trykk <strong>Start quizen</strong> nede til høyre.</li>
+      <li>Les spørsmålet høyt. Svarknappene på mobilen åpner av seg selv, og fasiten kommer når alle har svart eller tida er ute.</li>
+      <li>Trykk <kbd>Mellomrom</kbd> for å gå videre. Under fasiten har du en linje du kan lese opp.</li>
+      <li>I lista til høyre ser du hva hver enkelt svarte. Du kan gi eller ta 50 poeng ved navnet.</li>
+    </ol>
+    <table>
+      <tr><th>Tast</th><th>Hva som skjer</th></tr>
+      <tr><td><kbd>Mellomrom</kbd></td><td>Går videre</td></tr>
+      <tr><td><kbd>M</kbd></td><td>Slår lyden på TV-en av og på</td></tr>
+    </table>
+    <p class="merk">Tastene virker når du sist klikket på gamemaster-siden, ikke i TV-vinduet. Fasiten står på laptopen, så snu den bort fra deltakerne.</p>
+  </section>
+
+  <section id="slutt">
+    <h2><b>6</b>Avslutt</h2>
+    <ol>
+      <li>Etter siste spørsmål trykker du <strong>Se hvem som vant</strong>.</li>
+      <li>Vil dere ta en runde til, går du tilbake til lobbyen. Alle er fortsatt med, og du kan bytte spillform.</li>
+      <li>Er dere ferdige, trykker du <strong>Steng rommet</strong> i lobbyen. Da kobles alle fra.</li>
+    </ol>
+    <p class="merk">Glemmer du det, stenges rommet av seg selv etter 12 timer.</p>
+  </section>
+
+  <section id="feil">
+    <h2>Hvis noe går galt</h2>
+    <table>
+      <tr><th>Problem</th><th>Gjør dette</th></tr>
+      <tr><td>TV-en viser det samme som laptopen</td><td>Skjermen er speilet. Trykk <kbd>Windows</kbd> + <kbd>P</kbd> og velg Utvid.</td></tr>
+      <tr><td>Ingen lyd</td><td>Klikk én gang i TV-vinduet, og se at det står «Lyd på TV: på». Sjekk at Windows sender lyden til TV-en.</td></tr>
+      <tr><td>En mobil kommer ikke inn</td><td>Skriv adressen for hånd. Kjører quizen på laptopen, må mobilen være på samme wifi.</td></tr>
+      <tr><td>En mobil har hengt seg</td><td>Last siden på nytt. Navnet og poengene er der fortsatt.</td></tr>
+      <tr><td>Du lukket gamemaster-siden</td><td>Åpne forsiden i samme nettleser og velg <strong>Fortsett som gamemaster</strong>.</td></tr>
+      <tr><td>Et spørsmål ble ødelagt</td><td>Trykk <strong>Spill på nytt</strong> nede til venstre. Poengene settes tilbake, og alle får et nytt spørsmål.</td></tr>
+      <tr><td>Det står «Rommet er stengt»</td><td>Lag et nytt rom fra forsiden, og be alle skanne den nye koden.</td></tr>
+    </table>
+  </section>
+  <p class="tilbake"><a class="knapp" href="/">Til forsiden</a></p>
+</main>
+</body>
+</html>

@@ -1,5 +1,6 @@
-import { wordart } from '/figurer.js';
+import { FIGUR, wordart } from '/figurer.js';
 import { brukOrd } from '/ord.js';
+import { trygg } from '/strom.js';
 import { TEMAER, FORSTE_TEMA, delNavn } from '/temaer.js';
 
 // Designet og navnet som gjelder nå. Følger med i alt serveren sender.
@@ -16,7 +17,11 @@ export function brukTema(quiz, foran = '', bak = '') {
   return true;
 }
 
-export const tittel = (navn) => wordart(...delNavn(navn.toLocaleUpperCase('nb')));
+const rettfram = (navn) => `<div class="rettfram">${trygg(navn)}</div>`;
+export const tittel = (navn) => (tema.rolig ? rettfram(navn) : wordart(...delNavn(navn.toLocaleUpperCase('nb'))));
+export const skilt = (navn) => (tema.rolig ? rettfram(navn) : wordart(navn));
+// Figuren som passer til designet.
+export const figur = (navn) => FIGUR[tema.bytt?.[navn] ?? navn];
 
 // Siden er skjult til designet er kjent, så den ikke blinker i feil farger. Svarer ikke serveren, vises den likevel.
 setTimeout(() => { rot.dataset.tema ??= FORSTE_TEMA; }, 1500);

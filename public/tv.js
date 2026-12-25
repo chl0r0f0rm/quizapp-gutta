@@ -1,9 +1,11 @@
-import { FIGUR, FLAMME, flamme, wordart } from '/figurer.js';
-import { tema, brukTema, tittel } from '/tema.js';
+import '/kreverrom.js';
+import { rom } from '/rom.js';
+import { FIGUR, FLAMME, flamme } from '/figurer.js';
+import { tema, brukTema, figur, skilt, tittel } from '/tema.js';
 import { tallTekst } from '/poengregel.js';
-import { delbar, lagfarge, lytt, sett, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
+import { delbar, lagfarge, lengst, lytt, sett, smalt, verdtNaa, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 import * as lyd from '/lyd.js';
-import { SPOK, avsloring } from '/moduser.js';
+import { SPOK, avsloring, paaRad } from '/moduser.js';
 import { etterScene, lerret, livEllerPoeng, livslapp, modusMerke, modusScene, modusStripe } from '/tv-moduser.js';
 
 const $ = (id) => document.getElementById(id);
@@ -23,8 +25,8 @@ function lobby() {
     <div class="tittel">${tittel(t.quiz.navn)}</div>
     <section class="bli ramme">
       <h2>Bli med på moroa</h2>
-      ${a ? `<div class="qr">${a.qr}</div><div class="adr">${trygg(a.url.replace(/^https?:\/\//, ''))}</div>` : '<p>Fant ikke noe nettverk. Koble maskinen til wifi og start quizen på nytt.</p>'}
-      <p>Skann koden, eller skriv adressen i nettleseren.${a?.hostet ? '' : ' Mobilen må være på samme nett.'}</p>
+      ${a ? `<div class="qr">${a.qr}</div><div class="adr">${trygg(a.base.replace(/^https?:\/\//, ''))}<b>${trygg(rom)}</b></div>` : '<p>Fant ikke noe nettverk. Koble maskinen til wifi og start quizen på nytt.</p>'}
+      <p>Skann koden, eller skriv adressen og romkoden i nettleseren.${a?.hostet ? '' : ' Mobilen må være på samme nett.'}</p>
     </section>
     <div class="gjester"></div>
   </div>`;
@@ -33,7 +35,8 @@ function lobby() {
 // Tegnes for seg, så ikke hele lobbyen hopper hver gang noen kommer inn. Bare nye lag spretter fram.
 function gjester() {
   const el = scene.querySelector('.gjester');
-  el.classList.toggle('mange', t.tavle.length > 10);
+  el.classList.toggle('mange', t.tavle.length > 10 && t.tavle.length <= 16);
+  el.classList.toggle('fullt', t.tavle.length > 16);
   sett(el, t.tavle.map((s) => `
     <div class="gjest ${s.paa ? '' : 'borte'} ${hort && !hort.has(`med${s.nr}`) ? 'ny' : ''}">${FIGUR[s.figur]}${trygg(s.navn)}<small>♪ Lyd ${s.lydnr + 1}</small></div>`).join('')
     || '<div class="tomt">Ingen gjester ennå. Pinlig stille her.</div>');
@@ -43,8 +46,8 @@ function kategori() {
   const { navn, nr, antall } = t.kategori;
   const start = [...navn].reduce((n, c) => n + c.codePointAt(0), 0);
   const figurer = [...tema.figurer, 'gris'];
-  const fig = (i) => FIGUR[figurer[(start + i) % figurer.length]];
-  return `<div class="kategori"><div class="lapp gul">Kategori ${nr} av ${antall}</div>${wordart(navn)}<div class="par">${fig(0)}${fig(2)}${fig(5)}</div></div>`;
+  const fig = (i) => figur(figurer[(start + i) % figurer.length]);
+  return `<div class="kategori"><div class="lapp gul">Kategori ${nr} av ${antall}</div>${skilt(navn)}<div class="par">${fig(0)}${fig(2)}${fig(5)}</div></div>`;
 }
 
 // ---------- Jeopardy ----------
@@ -61,14 +64,14 @@ function brett() {
 
 // ---------- Bondesjakk ----------
 function sjakk() {
-  const { ruter, velger, linje, ferdig } = t.jeopardy;
-  const lengst = (navn) => Math.max(5, ...delbar(navn).split(/[ \u00AD]/).map((o) => o.length));
+  const { ruter, velger, linje, ferdig, side, rad } = t.jeopardy;
+  const del = side > 3 ? smalt : delbar;
   const celler = ruter.map((r, i) => (r.eier
     ? `<div class="celle eid ${linje?.includes(i) ? 'vinn' : ''}" style="--lag:${lagfarge(r.eier.nr)}">${FIGUR[r.eier.figur]}<span>${trygg(r.eier.navn)}</span></div>`
-    : `<div class="celle ${ferdig ? 'over' : ''}"><span style="--l:${lengst(r.navn)}">${trygg(delbar(r.navn))}</span></div>`)).join('');
+    : `<div class="celle ${ferdig ? 'over' : ''}"><span style="--l:${lengst(del(r.navn))}">${trygg(del(r.navn))}</span></div>`)).join('');
   const vinner = linje && ruter[linje[0]].eier;
-  const tekst = vinner ? `Tre på rad! ${trygg(vinner.navn)} vant` : ferdig ? 'Brettet er fullt. Flest ruter vinner' : velger ? `${trygg(velger.navn)} velger rute på mobilen` : 'Hvem velger?';
-  return `<div class="sjakk"><div class="ramme">${celler}</div>${vinner ? '<div class="sjakkord meme">Bondesjakk!</div>' : ''}<div class="stripe meme">${tekst}</div></div>`;
+  const tekst = vinner ? `${paaRad(rad)}! ${trygg(vinner.navn)} vant` : ferdig ? 'Brettet er fullt. Flest ruter vinner' : velger ? `${trygg(velger.navn)} velger rute på mobilen` : 'Hvem velger?';
+  return `<div class="sjakk"><div class="ramme" style="--side:${side}">${celler}</div>${vinner ? '<div class="sjakkord meme">Bondesjakk!</div>' : ''}<div class="stripe meme">${tekst}</div></div>`;
 }
 
 function sjakkStripe(s) {
@@ -78,7 +81,7 @@ function sjakkStripe(s) {
     case 'les': return `<div class="stripe meme">${velger ? `${trygg(velger.navn)} svarer først` : 'Buzzeren åpner straks'}</div>`;
     case 'buzz': return `<div class="stripe klar meme">${siste ? `Feil av ${trygg(siste.navn)}. Hvem stjeler ruta?` : 'Trykk på buzzeren!'}</div>`;
     case 'prov': return `<div class="stripe meme">${trygg(s.svarer?.navn ?? '')} ${s.bommet.length ? 'prøver å stjele ruta' : 'svarer'}</div>`;
-    case 'dom': return '<div class="stripe meme">Quizmaster dømmer …</div>';
+    case 'dom': return '<div class="stripe meme">Gamemaster dømmer …</div>';
     default: return `<div class="stripe meme">${s.vinner ? `${trygg(s.vinner.navn)} tar ruta` : 'Ruta er fortsatt ledig'}</div>`;
   }
 }
@@ -90,7 +93,7 @@ function jeopardyStripe(s) {
     case 'les': return '<div class="stripe meme">Les først. Buzzeren åpner straks.</div>';
     case 'buzz': return `<div class="stripe klar meme">${siste ? `Feil av ${trygg(siste.navn)}. Hvem tar den?` : 'Trykk på buzzeren!'}</div>`;
     case 'prov': return `<div class="stripe meme">${trygg(s.svarer?.navn ?? '')} svarer</div>`;
-    case 'dom': return '<div class="stripe meme">Quizmaster dømmer …</div>';
+    case 'dom': return '<div class="stripe meme">Gamemaster dømmer …</div>';
     default: return `<div class="stripe meme">${s.vinner ? `${trygg(s.vinner.navn)} +${s.vinner.poeng}` : s.bommet.length ? 'Ingen klarte den' : 'Ingen turte'}</div>`;
   }
 }
@@ -166,13 +169,15 @@ function tavle() {
   const slutt = t.fase === 'slutt';
   const vinnere = t.tavle.filter((s) => s.plass === 1);
   const n = t.tavle.length;
+  const mange = n > 16; // da går plassene nedover i tre eller fire kolonner
+  const kolonner = n > 30 ? 4 : 3;
   const rader = t.tavle.map((s, i) => `
-    <li class="rad ${s.sist ? 'sist' : ''}" style="--i:${i}"><b>${s.plass}.</b>${FIGUR[s.figur]}<span>${trygg(s.navn)}</span>
-      ${s.sist ? `<small>${trygg(t.sistTekst)}</small><span class="sistfigur">${FIGUR[tema.reaksjon.sist]}</span>` : ''}${overlev() ? livEllerPoeng(t, s) : tall(s.poeng)}</li>`).join('');
+    <li class="rad ${s.sist ? 'sist' : ''}" style="--i:${(i * Math.min(1, 16 / n)).toFixed(2)}"><b>${s.plass}.</b>${FIGUR[s.figur]}<span>${trygg(s.navn)}</span>
+      ${s.sist && !mange ? `<small>${trygg(t.sistTekst)}</small><span class="sistfigur">${FIGUR[tema.reaksjon.sist]}</span>` : ''}${overlev() ? livEllerPoeng(t, s) : tall(s.poeng)}</li>`).join('');
   const hode = slutt && vinnere.length
-    ? `<div class="vinner"><div class="midt">${FIGUR.gris}</div><div class="meme">${tema.vinner[vinnere.length > 1 ? 1 : 0]}:<br>${vinnere.map((v) => trygg(v.navn)).join(' og ')}</div></div>`
+    ? `<div class="vinner"><div class="midt">${figur('gris')}</div><div class="meme">${tema.vinner[vinnere.length > 1 ? 1 : 0]}:<br>${vinnere.length > 3 ? `${vinnere.length} {lag|spillere} deler seieren` : vinnere.map((v) => trygg(v.navn)).join(' og ')}</div></div>`
     : `<div class="meme">${tema.tavle}</div>`;
-  return `<div class="tavle ${slutt ? 'slutt' : ''}">${hode}<ol class="ramme ${n > 10 ? 'to' : n > (slutt ? 4 : 6) ? 'tett' : ''}">${rader}</ol></div>`;
+  return `<div class="tavle ${slutt ? 'slutt' : ''}">${hode}<ol class="ramme ${mange ? 'mange' : n > 10 ? 'to' : n > (slutt ? 4 : 6) ? 'tett' : ''}" style="--kolonner:${kolonner};--rader:${Math.ceil(n / kolonner)}">${rader}</ol></div>`;
 }
 
 const overlev = () => t.modus?.form === 'overlev';
@@ -186,10 +191,11 @@ function sidetavle() {
     if (!t.jeopardy) return x.svart ? 'Levert' : '';
     return x.svarer ? 'Svarer' : x.svart ? 'Feil' : t.fase === 'brett' && x.velger ? 'Velger' : '';
   };
-  const vis = t.tavle.slice(0, t.tavle.length > 9 ? 8 : 9);
+  const vis = t.tavle.slice(0, t.tavle.length > 10 ? 9 : 10);
   const rader = vis.map((x) => `<div class="rad ${x.svarer || (t.jeopardy ? t.fase === 'brett' && x.velger : x.svart && !t.modus?.tapte?.some((y) => y.nr === x.nr)) ? 'svart' : ''} ${x.paa ? '' : 'borte'} ${x.liv === 0 ? 'dod' : ''}">${x.liv === 0 ? SPOK : FIGUR[x.figur]}<span>${trygg(x.navn)}</span>${x.rekke >= t.rekkeregel.fra ? flamme(x.rekke, t.rekkeregel.fra) : ''}${merke(x) ? `<small class="${t.jeopardy && (fasit ? x.fikk < 0 : x.svart) ? 'bom' : ''}">${merke(x)}</small>` : ''}${overlev() ? livEllerPoeng(t, x) : tall(x.poeng)}</div>`).join('');
   const rest = t.tavle.length - vis.length;
-  return `<h2>${overlev() ? 'Liv igjen' : 'Poeng'}</h2>${rader}${rest > 0 ? `<p class="flere">… og ${rest} til</p>` : ''}`;
+  const alle = t.tavle.length;
+  return `<h2>${overlev() ? 'Liv igjen' : 'Poeng'}<small>${alle} {lag|${alle === 1 ? 'spiller' : 'spillere'}} er med</small></h2>${rader}${rest > 0 ? `<p class="flere">+${rest}</p>` : ''}`;
 }
 
 // ---------- reaksjoner ----------
@@ -236,7 +242,7 @@ function visLiv(runde) {
   if (!lapp) return;
   const el = $('fyr');
   el.className = 'liv';
-  el.innerHTML = `${lapp.bilde}<div><strong class="meme">${lapp.tittel}</strong>${lapp.linjer.slice(0, 4).map((l) => `<span>${l}</span>`).join('')}</div>`;
+  sett(el, `${lapp.bilde}<div><strong class="meme">${lapp.tittel}</strong>${lapp.linjer.slice(0, 4).map((l) => `<span>${l}</span>`).join('')}</div>`);
   el.hidden = false;
   lyd.spill(lapp.ut ? 'ingen' : 'feil');
   clearTimeout(fyrTimer);
@@ -248,11 +254,11 @@ function visFyr(runde) {
   if (t.fase !== 'fasit' || t.runde !== runde || t.jeopardy || t.modus) return;
   const fra = t.rekkeregel.fra;
   const nye = t.tavle.filter((x) => x.rekke === fra && x.fikk > 0);
-  const brenner = t.tavle.filter((x) => x.bonus);
+  const brenner = t.tavle.filter((x) => x.bonus && x.rekke > fra);
   const slukket = t.tavle.filter((x) => x.brutt);
   if (!nye.length && !brenner.length && !slukket.length) return;
   const linjer = [
-    ...nye.map((x) => `${trygg(x.navn)} har ${fra} riktige på rad`),
+    ...nye.map((x) => `${trygg(x.navn)} har ${fra} riktige på rad, +${x.bonus}`),
     ...brenner.map((x) => `${trygg(x.navn)}: ${x.rekke} på rad, +${x.bonus}`),
     ...slukket.map((x) => `${trygg(x.navn)} mistet rekka på ${x.brutt}`),
   ];
@@ -260,7 +266,7 @@ function visFyr(runde) {
   if (linjer.length > 4) vis[3] = `… og ${linjer.length - 3} til`;
   const bare = !nye.length && !brenner.length;
   el.className = bare ? 'slukket' : '';
-  el.innerHTML = `${FLAMME}<div><strong class="meme">${nye.length ? 'På fyr!' : brenner.length ? 'Det brenner!' : 'Slukket!'}</strong>${vis.map((l) => `<span>${l}</span>`).join('')}</div>`;
+  sett(el, `${FLAMME}<div><strong class="meme">${nye.length ? 'På fyr!' : brenner.length ? 'Det brenner!' : 'Slukket!'}</strong>${vis.map((l) => `<span>${l}</span>`).join('')}</div>`);
   el.hidden = false;
   if (!bare) lyd.spill('bjeller');
   if (nye.length) konfetti(80);
@@ -306,7 +312,7 @@ function tegn() {
     if (t.fase === 'slutt') { lyd.spill('riktig'); konfetti(320); }
     if (t.fase === 'fasit' && iModus) modusLyd();
     else if (t.fase === 'fasit') setTimeout(visFyr, VARER.riktig + 300, t.runde);
-    if (t.fase === 'brett' && t.jeopardy?.linje) { lyd.spill('riktig'); konfetti(320); } // tre på rad i Bondesjakk
+    if (t.fase === 'brett' && t.jeopardy?.linje) { lyd.spill('riktig'); konfetti(320); } // noen vant i Bondesjakk
   }
   forrigeFase = t.fase;
 }
@@ -382,6 +388,7 @@ const k = kc.getContext('2d');
 let biter = [];
 function konfetti(antall) {
   if (ROLIG.matches) return;
+  if (tema.rolig) antall /= 4;
   kc.width = innerWidth;
   kc.height = innerHeight;
   const e = innerHeight / 100;

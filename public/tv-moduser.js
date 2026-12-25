@@ -23,7 +23,7 @@ function bloff(t) {
   const plan = fasit && avsloring(m.svarene);
   const svar = m.svarene.map((x, i) => {
     if (!fasit) return `<li><span class="ord">${trygg(x.tekst)}</span></li>`;
-    const hvem = x.sant ? 'Sant!' : x.av.length ? `Løgn av ${trygg(og(x.av.map((l) => l.navn)))}` : 'Quizmasters løgn';
+    const hvem = x.sant ? 'Sant!' : x.av.length ? `Løgn av ${trygg(og(x.av.map((l) => l.navn)))}` : 'Gamemasters løgn';
     return `<li class="${x.sant ? 'sant' : 'logn'} ${x.valgtAv.length ? '' : 'ingen'}" style="--start:${plan.start[i].toFixed(1)}s"><span class="ord">${trygg(x.tekst)}<span class="hvem">${brikker(x.valgtAv, 3)}</span></span><small>${hvem}</small></li>`;
   }).join('');
   return `<div class="runde modus ${fasit ? 'fasit' : ''}" style="--sant:${fasit ? plan.sant.toFixed(1) : 0}s">${topp(t, lapp)}${tekst(m, '', fasit && m.fakta ? `<p class="fakta">${trygg(m.fakta)}</p>` : '')}
@@ -102,6 +102,7 @@ export function livslapp(t) {
   if (!m.tapte.length) return null;
   const ut = m.tapte.filter((x) => !x.liv);
   const mistet = m.tapte.filter((x) => x.liv);
-  const linjer = [...ut.map((x) => `${trygg(x.navn)} er et spøkelse nå`), ...(mistet.length ? [`${trygg(og(mistet.map((x) => x.navn)))} mistet et liv`] : [])];
+  const nye = ut.length > 3 ? ut.slice(0, 2) : ut; // lappen har plass til fire linjer
+  const linjer = [...nye.map((x) => `${trygg(x.navn)} er et spøkelse nå`), ...(ut.length > 3 ? [`… og ${ut.length - 2} spøkelser til`] : []), ...(mistet.length ? [`${mistet.length > 4 ? `${mistet.length} {lag|spillere}` : trygg(og(mistet.map((x) => x.navn)))} mistet et liv`] : [])];
   return { tittel: ut.length ? 'Røk ut!' : 'Au!', linjer, bilde: ut.length ? SPOK : hjerter(0, 1), ut: ut.length > 0 };
 }

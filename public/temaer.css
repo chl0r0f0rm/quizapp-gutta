@@ -142,6 +142,74 @@ html[data-tema=paske] #reaksjon.ingen { --a: #14493f; --b: #1f6f5f; }
 html[data-tema=paske] :is(#reaksjon .midt .figur, .kategori .par .figur, .slutt .vinner .midt) { animation: sprett .7s cubic-bezier(.3, 0, .4, 1) infinite alternate; }
 @keyframes sprett { from { transform: translateY(6%) scale(1.06, .94); } to { transform: translateY(-9%) scale(.97, 1.04); } }
 
+/* ---------- samling: nedtonet, til jobben. Rolige flater, ingenting som blinker ---------- */
+[data-tema=jobb] {
+  --rod: #1f4b57;
+  --morkrod: #35545c;
+  --gronn: #2f6f73;
+  --neon: #cfe6d8;
+  --gull: #d9a441;
+  --rosa: #35606b;
+  --krem: #fbfaf6;
+  --blekk: #12303a;
+  --meme: 'Segoe UI Variable Display', 'Segoe UI', 'Avenir Next', Roboto, 'Helvetica Neue', sans-serif;
+  --komisk: 'Segoe UI Variable Text', 'Segoe UI', 'Avenir Next', Roboto, 'Helvetica Neue', sans-serif;
+  --brod: 'Segoe UI Variable Text', 'Segoe UI', 'Avenir Next', Roboto, 'Helvetica Neue', sans-serif;
+  --ms: .74;
+  --meme-kant: transparent;
+  --bakgrunn: none;
+  --f0: #9a4036; --f1: #2d6a52; --f2: #2b5c8a; --f3: #6b4a80;
+  --knapp: #d9a441;
+  --knappkant: #d9a441;
+}
+html[data-tema=jobb] .meme { text-transform: none; font-weight: 700; letter-spacing: 0; -webkit-text-stroke: 0; line-height: 1.15; }
+html[data-tema=jobb] :is(h2, .knapp, .bli h2, #stilling h2) { text-transform: none; letter-spacing: 0; font-weight: 700; }
+html[data-tema=jobb] .ramme { border: 0; border-radius: .7em; box-shadow: 0 .15em .7em rgb(0 0 0 / .22); }
+html[data-tema=jobb] .kort { border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgb(0 0 0 / .22); }
+html[data-tema=jobb] .knapp { border-style: solid; }
+html[data-tema=jobb] :is(header, footer) { border-width: 0; }
+html[data-tema=jobb] :is(.stripe, #klikk, .lapp) { border: 0; border-radius: .4em; }
+html[data-tema=jobb] .stripe { background: var(--blekk); }
+html[data-tema=jobb] .stripe.klar { background: var(--gronn); }
+html[data-tema=jobb] :is(.svarene li, .skrevet, .brett .rute, .sjakk .celle) { border-color: transparent; border-style: solid; border-radius: .35em; text-shadow: none; }
+html[data-tema=jobb] .svarene b { border: 0; font-weight: 700; }
+html[data-tema=jobb] .rad { border: 0; border-bottom: 1px solid #d5dcdc; border-radius: 0; background: none; }
+html[data-tema=jobb] .rad.svart { background: #dcebe3; }
+html[data-tema=jobb] .gjest { border: 0; border-radius: .5em; transform: none; background: var(--krem); }
+html[data-tema=jobb] :is(.bli, .tomt, .kategori .lapp, .sjakkord, .tavle .meme) { transform: none; }
+html[data-tema=jobb] .tomt { border: 0; border-radius: .4em; background: var(--blekk); color: #fff; }
+html[data-tema=jobb] .runde.fasit .svarene li:not(.rett) { background: #5b6b70; }
+html[data-tema=jobb] .svarene .rett { color: #10301f; }
+html[data-tema=jobb] #fyr { background: var(--blekk); border: 0; box-shadow: 0 .3em 1.2em rgb(0 0 0 / .4); }
+html[data-tema=jobb] #fyr strong { color: var(--gull); }
+html[data-tema=jobb] :is(.stripe, .tid, .rett, .vinn, #fyr, #fyr .figur, .wordart, .kategori .figur, #reaksjon .figur, #reaksjon .straaler, .vinner .midt, .valg svg, .gjest) { animation: none !important; }
+html[data-tema=jobb] #reaksjon .straaler { background: var(--a); }
+html[data-tema=jobb] #reaksjon.riktig { --a: #2d6a52; }
+html[data-tema=jobb] #reaksjon.feil { --a: #35545c; }
+html[data-tema=jobb] #reaksjon.ingen { --a: #12303a; }
+html[data-tema=jobb] #reaksjon :is(.meme, .midt) { animation: rolig-inn .5s ease-out both; }
+html[data-tema=jobb] #beskjed small { -webkit-text-stroke: 0; font-size: max(.95rem, .6em); }
+html[data-tema=jobb] #navn { border: 2px solid #b9c6c9; border-radius: .4em; }
+html[data-tema=jobb] #figurer label { border: 2px solid #d5dcdc; border-radius: .5em; }
+html[data-tema=jobb] #figurer label:has(:checked) { border-color: var(--rod); transform: none; }
+html[data-tema=jobb] .valg button text { stroke: none; }
+html[data-tema=jobb] #beskjed.ny { animation: rolig-inn .3s ease-out both; }
+@keyframes rolig-inn { from { opacity: 0; transform: translateY(8%); } }
+.rettfram { width: 100%; text-align: center; font: 700 2.3rem/1.1 var(--meme); color: #fff; text-wrap: balance; overflow-wrap: anywhere; }
+#inngang .rettfram { color: var(--blekk); }
+.lobby .rettfram { font-size: calc(var(--u) * 13); }
+.kategori .rettfram { font-size: calc(var(--u) * 16); }
+html[data-tema=jobb] #logo { transform: none; }
+html[data-tema=jobb] :is(.valg button, .lyder button, .valgliste button, .lagvalg button) { border: 2px solid #b9c6c9; border-radius: .5em; background: var(--krem); }
+html[data-tema=jobb] .lyder [aria-pressed=true] { background: var(--neon); transform: none; }
+/* Nedtellingen ligger langs hele bunnen av storskjermen. Plassen er satt av, så bildet står stille mellom fasene. */
+html[data-tema=jobb] body:has(> #scene .tid) { padding-bottom: calc(var(--u) * 9.4); }
+html[data-tema=jobb] #scene .tid { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; height: calc(var(--u) * 7.4); min-height: 0; border: 0; background: var(--blekk); }
+html[data-tema=jobb] #scene .tid i { background: var(--gull); }
+html[data-tema=jobb] #scene .tid b { color: #fff; font-size: calc(var(--u) * 5); text-shadow: 0 0 calc(var(--u) * .8) var(--blekk), 0 0 calc(var(--u) * .8) var(--blekk); }
+html[data-tema=jobb] #scene .tid.snart i { background: #c65a45; }
+html[data-tema=jobb] #scene .topp { flex-wrap: wrap; }
+
 /* Mobilen: disse rammene er faste, ikke skrå Word-effekter */
 html:is([data-tema=hytta], [data-tema=nyttar], [data-tema=show], [data-tema=paske]) :is(.valg button, .lyder button) { border-style: solid; border-color: var(--knappkant); }
 html:is([data-tema=hytta], [data-tema=show], [data-tema=paske]) :is(.valg button, .lyder button) { border-radius: .6em; }

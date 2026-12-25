@@ -11,10 +11,12 @@
 <body>
 <header>
   <h1>Gamemaster</h1>
+  <strong id="rom"></strong>
   <p>Her står fasiten. Ikke vis den til noen.</p>
   <nav id="verktoy" aria-label="Verktøy">
     <button id="aapnealle" class="knapp liten">Alle spørsmål</button>
     <button id="aapneregler" class="knapp liten">Spilleregler</button>
+    <a href="/veiledning" target="quiz-veiledning" class="knapp liten">Hjelp</a>
     <button id="aapneegne" class="knapp liten" hidden>Egne spørsmål</button>
     <button id="aapnetv" class="knapp liten">Åpne storskjermen</button>
     <button id="lyd" class="knapp liten" aria-pressed="false">Lyd på TV: av</button>
@@ -34,6 +36,8 @@
         <!-- Skjult inntil videre: <button type="button" data-form="bloff" aria-pressed="false">Bløffen</button> -->
         <button type="button" data-form="hvem" aria-pressed="false">Hvem i rommet?</button>
         <button type="button" data-form="tegn" aria-pressed="false">Tegn og gjett</button>
+        <label class="brettvalg" hidden>Brett <select id="side"></select></label>
+        <label class="brettvalg" id="radvalg" hidden>For å vinne <select id="rad"><option value="3">Tre på rad</option><option value="4">Fire på rad (vanskelig)</option></select></label>
         <label id="svarform" hidden>Svar <select id="skriv"><option value="">Fire alternativer</option><option value="1" data-tekst="{Lagene|Spillerne} skriver, du dømmer">Spillerne skriver, du dømmer</option></select></label>
       </div>
       <div id="tider" role="group" aria-label="Nedtellinger i sekunder"></div>
@@ -43,14 +47,14 @@
   <section id="folk" class="kort" aria-label="Deltakere"></section>
 </main>
 
-<form id="kode" class="kort" hidden>
-  <label for="kodefelt">Skriv vertskoden:</label>
-  <input id="kodefelt" name="kode" autocapitalize="off" spellcheck="false" autocomplete="off" required>
-  <p id="kodefeil" role="alert"></p>
-  <button class="knapp">Slipp meg inn</button>
-</form>
+<section id="ikkevert" class="kort" hidden>
+  <h2>Denne nettleseren styrer ikke rommet</h2>
+  <p>Åpne gamemaster på maskinen der rommet ble laget, i samme nettleser. Eller lag et nytt rom.</p>
+  <a class="knapp" href="/">Til forsiden</a>
+</section>
 
 <footer id="bunn" hidden>
+  <button id="steng" class="knapp liten" hidden>Steng rommet</button>
   <button id="avbryt" class="knapp liten" hidden>Avslutt quizen</button>
   <button id="aapnepaanytt" class="knapp liten" hidden>Spill på nytt</button>
   <span id="melding" role="status"></span>

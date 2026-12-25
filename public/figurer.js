@@ -222,6 +222,41 @@ export const FIGUR = {
     <g fill="#ffe14d"><ellipse cx="100" cy="34" rx="23" ry="32"/><ellipse cx="146" cy="60" rx="23" ry="32" transform="rotate(62 146 60)"/><ellipse cx="142" cy="106" rx="23" ry="32" transform="rotate(122 142 106)"/><ellipse cx="98" cy="126" rx="23" ry="30"/><ellipse cx="54" cy="104" rx="23" ry="32" transform="rotate(58 54 104)"/><ellipse cx="54" cy="58" rx="23" ry="32" transform="rotate(118 54 58)"/></g>
     <path fill="#ff9420" d="M60 80c-2-10 8-12 12-20 8 0 12-8 22-6 8-6 16 0 24 2 4 8 14 8 16 18 6 6 2 16 0 22-2 10-12 10-18 18-10-2-16 6-26 2-10 2-14-6-22-10 0-10-10-14-8-26z"/>
     ${oye(84, 78, 12, 3, 3)}${oye(114, 75, 15, -4, 3)}<path d="M84 98c8 8 22 8 30-2"/>`),
+
+  // Til det nedtonede designet: uten øyne.
+  kaffe: svg('kaffe', `
+    <path stroke="#8fa3a8" d="M78 44c-8-10 8-16 0-28M104 44c-8-10 8-16 0-28"/>
+    <path d="M144 84h14c30 0 30 48 0 48h-18"/>
+    <path fill="#f7f5ee" d="M38 66h108v66c0 24-16 38-38 38H76c-22 0-38-14-38-38z"/>
+    <path fill="#2f6f73" d="M38 94h108v26H38z"/><path d="M26 184h132"/>`),
+
+  lyspaere: svg('lyspaere', `
+    <path fill="#f0c766" d="M100 20c-36 0-60 26-60 58 0 24 14 38 24 50 6 8 8 14 8 22h56c0-8 2-14 8-22 10-12 24-26 24-50 0-32-24-58-60-58z"/>
+    <path d="M84 148V104l-12-14M116 148V104l12-14M84 104h32"/>
+    <path fill="#8fa3a8" d="M74 150h52v14H74zM80 164h40l-8 18H88z"/>`),
+
+  blyant: svg('blyant', `
+    <g transform="rotate(45 100 100)"><path fill="#d9a441" d="M80 44h40v98H80z"/><path fill="#c96f5a" d="M80 18h40v18H80z"/><path fill="#b9c6c9" d="M80 34h40v14H80z"/><path fill="#f3ddb8" d="M80 142h40l-20 40z"/><path fill="#111" stroke="none" d="M93 168h14l-7 14z"/><path stroke-width="4" d="M93 48v94M107 48v94"/></g>`),
+
+  kompass: svg('kompass', `
+    <path fill="#8fa3a8" d="M88 14h24v18H88z"/><circle cx="100" cy="108" r="76" fill="#2f6f73"/><circle cx="100" cy="108" r="60" fill="#f7f5ee"/>
+    <path stroke-width="4" d="M100 54v10M100 152v10M46 108h10M144 108h10"/>
+    <path fill="#c96f5a" d="M128 72l-18 46-20-20z"/><path fill="#9fb8c8" d="M72 144l18-46 20 20z"/>`),
+
+  plante: svg('plante', `
+    <path stroke="#3d7a5b" stroke-width="7" d="M100 134V64"/>
+    <path fill="#5f9c79" d="M100 104c-4-34-26-50-60-50 0 34 24 52 60 50zM100 84c2-34 24-54 58-56 2 34-20 58-58 56z"/>
+    <path fill="#c98a5a" d="M52 126h96v20H52zM60 146h80l-10 40H70z"/>`),
+
+  paraply: svg('paraply', `
+    <path stroke-width="7" d="M100 98v66c0 24-32 24-32 2"/><path d="M100 18v12"/>
+    <path fill="#3f6d8e" d="M20 102c0-42 36-72 80-72s80 30 80 72c-10-12-30-12-40 0-10-12-30-12-40 0-10-12-30-12-40 0-10-12-30-12-40 0z"/>
+    <path stroke-width="4" d="M100 30c-26 18-40 42-40 72M100 30c26 18 40 42 40 72"/>`),
+
+  pokal: svg('pokal', `
+    <path d="M56 46H28c0 34 12 52 38 54M144 46h28c0 34-12 52-38 54"/>
+    <path fill="#e3b14f" d="M54 26h92v44c0 34-18 54-46 54s-46-20-46-54z"/><path fill="#c98f2e" d="M90 122h20v28H90z"/>
+    <path fill="#2f6f73" d="M62 150h76v30H62z"/><path stroke="#fbeabf" stroke-width="7" d="M72 42v26c0 10 3 18 8 24"/>`),
 };
 
 // Streak-flammen. Tungene blafrer i hver sin takt (se felles.css), og den vokser med rekka.
@@ -241,6 +276,7 @@ export const FIGURNAVN = {
   elg: 'Elg', rev: 'Rev', kakao: 'Kakao', vaffel: 'Vaffel', vedkubbe: 'Vedkubbe', sokk: 'Våt sokk',
   rakett: 'Rakett', ballong: 'Ballong', discokule: 'Discokule', pizza: 'Pizza', robot: 'Robot', kaktus: 'Kaktus',
   hare: 'Påskehare', kylling: 'Kylling', egg: 'Påskeegg', appelsin: 'Appelsin', lam: 'Lam', paskelilje: 'Påskelilje',
+  kaffe: 'Kaffekopp', lyspaere: 'Lyspære', blyant: 'Blyant', kompass: 'Kompass', plante: 'Plante', paraply: 'Paraply',
 };
 
 // Samme ord gir samme tegning, så skjermen ikke tror at noe er endret og starter animasjonen på nytt.

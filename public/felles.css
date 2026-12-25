@@ -75,6 +75,13 @@ button { cursor: pointer; }
 .knapp:active { border-style: inset; }
 .knapp:disabled { filter: grayscale(1); opacity: .6; cursor: not-allowed; }
 
+/* Ligger over alt annet når rommet er stengt */
+#stengt { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 1rem; background: var(--rod) var(--bakgrunn) center top; }
+#stengt .ramme { max-width: 30rem; padding: 1.6rem; display: grid; justify-items: center; gap: 1rem; text-align: center; font-size: 1.1rem; }
+#stengt h1 { margin: 0; font: 900 2.2rem/1.05 var(--meme); color: var(--rod); }
+#stengt p { margin: 0; line-height: 1.45; }
+#stengt .knapp { font-size: 1.4rem; text-decoration: none; }
+
 @keyframes dirr { 0%, 100% { transform: skewX(-5deg) scaleY(1); } 50% { transform: skewX(6deg) scaleY(.95); } }
 .dirr { transform-box: fill-box; transform-origin: 50% 100%; animation: dirr .45s ease-in-out infinite; }
 

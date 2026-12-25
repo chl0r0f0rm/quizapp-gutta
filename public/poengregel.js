@@ -1,9 +1,14 @@
 // Brukes av både serveren (som bestemmer) og skjermene (som viser verdien synke).
+// Riktig svar gir alltid minst. Oppå det kommer tidspoeng, som stuper de første sekundene og så flater ut.
 // bruktMs = tida fra svarknappene åpnet til laget svarte.
+const FALL = 4; // høyere tall straffer trege svar hardere
 export function verdi({ maks, minst, fullMs }, bruktMs) {
-  const igjen = 1 - Math.min(1, Math.max(0, bruktMs) / fullMs);
-  return Math.round((minst + (maks - minst) * igjen) / 5) * 5;
+  const brukt = Math.min(1, Math.max(0, bruktMs) / fullMs);
+  return Math.round((minst + (maks - minst) * Math.exp(-FALL * brukt)) / 5) * 5;
 }
+
+// Streak: litt ekstra fra og med rekke nummer «fra», og mer for hvert nye riktige svar på rad.
+export const rekkebonus = ({ fra, bonus, maks }, rekke) => (rekke < fra ? 0 : Math.min(maks, bonus * (rekke - fra + 1)));
 
 // ---------- slider-spørsmål: riktig svar er et tall, og lagene gjetter på en skala ----------
 const GRENSE = 0.2; // er man mer enn en femdel av skalaen unna, blir det ingen poeng

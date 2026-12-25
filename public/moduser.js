@@ -1,6 +1,14 @@
 // Felles for skjermene i Siste lag står, Bløffen, Hvem i rommet og Tegn og gjett.
 export const MODUSNAVN = { overlev: 'Siste {lag|spiller} står', bloff: 'Bløffen', hvem: 'Hvem i rommet?', tegn: 'Tegn og gjett' };
 
+// Så mange lag eller spillere tar hver spillform. Lobbyen tar imot så mange som den største.
+export const PLASS = { klassisk: 60, overlev: 60, jeopardy: 30, bondesjakk: 30, bloff: 30, hvem: 30, tegn: 30 };
+export const FLEST = Math.max(...Object.values(PLASS));
+
+// Bondesjakk: så mange ruter kan brettet ha bortover. Bare de store brettene kan kreve fire på rad.
+export const BRETT = [3, 4, 5];
+export const paaRad = (rad) => `${rad === 4 ? 'Fire' : 'Tre'} på rad`;
+
 const hjerte = (fullt) => `<svg class="hjerte${fullt ? '' : ' brukt'}" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15 1.500 11 1.500 6.800 1.500 3.500 4 1.500 6.800 1.500c2.200 0 4.200 1.200 5.200 3.300 1-2.100 3-3.300 5.200-3.300 2.800 0 5.300 2 5.300 5.300C22.500 11 19 15 12 21z"/></svg>`;
 // Mer enn fem liv får gamemaster delt ut, og da holder det med et tall.
 export const hjerter = (liv, maks) => `<span class="hjerter" role="img" aria-label="${liv} liv">${liv > 5 ? `${hjerte(true)}<b>${liv}</b>` : Array.from({ length: Math.max(liv, maks) }, (_, i) => hjerte(i < liv)).join('')}</span>`;

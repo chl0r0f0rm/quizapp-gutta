@@ -1,8 +1,9 @@
 // Siden der gamemaster kan bla gjennom alt som finnes av kategorier og spørsmål, med fasit.
+import '/kreverrom.js';
 import { brukTema } from '/tema.js';
 import { erSlider, tallTekst } from '/poengregel.js';
 import { send, sett, trygg } from '/strom.js';
-import { godtaKode, kodehode, sporOmKode } from '/vertskode.js';
+import { medRom, vertshode, visStengt } from '/rom.js';
 
 const $ = (id) => document.getElementById(id);
 const smaa = (t) => String(t).toLocaleLowerCase('nb');
@@ -68,7 +69,7 @@ $('sok').addEventListener('input', tilToppen);
 $('type').addEventListener('change', tilToppen);
 
 async function hent() {
-  const svar = await send('vert/alle-sporsmal', {}, kodehode);
+  const svar = await send('vert/alle-sporsmal', {}, vertshode);
   brukTema(svar.quiz, 'Alle spørsmål – ');
   lagerfeil = svar.lagerfeil;
   kategorier = svar.kategorier.map((k) => ({
@@ -79,10 +80,11 @@ async function hent() {
   tegn();
 }
 
-const info = await fetch('/api/info', { headers: kodehode }).then((r) => r.json());
-if (!info.vert) sporOmKode(info.kodefeil);
+$('tilgm').href = medRom('/gm');
+const info = await fetch(medRom('/api/info'), { headers: vertshode }).then((r) => r.json());
+if (info.borte) visStengt();
+else if (!info.vert) $('ikkevert').hidden = false;
 else {
-  godtaKode();
   await hent();
   $('alle').hidden = false;
   // Nye egne spørsmål og nytt design kommer med når gamemaster går tilbake til fanen.

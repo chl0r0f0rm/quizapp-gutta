@@ -1,18 +1,21 @@
+import '/kreverrom.js';
+import { rom } from '/rom.js';
 import { FIGUR, FIGURNAVN, FLAMME, flamme } from '/figurer.js';
-import { tema, brukTema, tittel } from '/tema.js';
+import { tema, brukTema, figur, tittel } from '/tema.js';
 import * as lyd from '/lyd.js';
 import { avstand, paaSkalaen, tallTekst } from '/poengregel.js';
-import { hjerter } from '/moduser.js';
+import { hjerter, paaRad } from '/moduser.js';
 import { ord } from '/ord.js';
 import * as modus from '/deltaker-moduser.js';
-import { delbar, lagfarge, lytt, send, sett, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
+import { delbar, lagfarge, lengst, lytt, smalt, send, sett, trygg, poeng, BOKSTAV, ROLIG } from '/strom.js';
 
 const $ = (id) => document.getElementById(id);
 const NOKKEL = 'julequiz-for-gutta';
 
 let id = null;
-try { id = localStorage.getItem(NOKKEL); } catch { /* privat modus: da må man logge inn på nytt ved omlasting */ }
-const husk = (v) => { id = v; try { v ? localStorage.setItem(NOKKEL, v) : localStorage.removeItem(NOKKEL); } catch { /* samme */ } };
+// Mobilen husker hvem du er i dette rommet. I et nytt rom begynner du på nytt.
+try { const jeg = JSON.parse(localStorage.getItem(NOKKEL)); if (jeg?.rom === rom) id = jeg.id; } catch { /* privat modus: da må man logge inn på nytt ved omlasting */ }
+const husk = (v) => { id = v; try { v ? localStorage.setItem(NOKKEL, JSON.stringify({ rom, id: v })) : localStorage.removeItem(NOKKEL); } catch { /* samme */ } };
 
 let t = null;
 let stopp = null;
@@ -30,7 +33,7 @@ function tegnInngang(quiz) {
 // Lytter også før laget er med, så navnet og designet følger gamemaster.
 function visInngang() {
   stopp?.();
-  stopp = lytt('/api/strom', { vedTilstand: (ny) => tegnInngang(ny.quiz), vedBrudd: () => {} });
+  stopp = lytt('/api/strom?rolle=inngang', { vedTilstand: (ny) => tegnInngang(ny.quiz), vedBrudd: () => {} });
   husk(null);
   $('spill').hidden = true;
   $('inngang').hidden = false;
@@ -72,6 +75,7 @@ const FORM = {
   hytta: (farge) => `<circle cx="50" cy="68" r="46" fill="#7a4a22" stroke="#2e1a0d" stroke-width="4"/><circle cx="50" cy="68" r="39" fill="#e8bf83"/><circle cx="50" cy="68" r="32" fill="${farge}" stroke="#b07a3e" stroke-width="3"/>`,
   nyttar: (farge) => `<path d="M50 104c-8 4 6 6 0 12" fill="none" stroke="#111" stroke-width="3"/><path d="M50 98l-8 10h16z" fill="${farge}" stroke="#111" stroke-width="4"/><path d="M8 56C8 28 26 14 50 14s42 14 42 42c0 24-22 42-42 44C30 98 8 80 8 56z" fill="${farge}" stroke="#111" stroke-width="4"/><path d="M22 46c2-10 8-16 16-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
   show: (farge) => `<rect x="5" y="23" width="90" height="90" rx="22" fill="#fff0b8" stroke="#33190c" stroke-width="4"/><rect x="15" y="33" width="70" height="70" rx="14" fill="${farge}" stroke="#33190c" stroke-width="4"/>`,
+  jobb: (farge) => `<rect x="10" y="28" width="80" height="80" rx="16" fill="${farge}"/>`,
   paske: (farge) => `<path d="M50 6c24 0 44 36 44 64 0 27-19 43-44 43S6 97 6 70C6 42 26 6 50 6z" fill="${farge}" stroke="#2d1650" stroke-width="5"/><path d="M22 34l9 7 9-7 10 7 10-7 9 7 9-7M14 99q9-8 18 0t18 0 18 0 18 0" fill="none" stroke="#ffe14d" stroke-width="5" stroke-linejoin="round"/>`,
 };
 const kule = (bokstav, i) => {
@@ -80,7 +84,7 @@ const kule = (bokstav, i) => {
 };
 const julekule = (bokstav, i) => `<svg viewBox="0 0 100 116" aria-hidden="true"><circle cx="50" cy="9" r="6" fill="none" stroke="#ffd500" stroke-width="4"/><path d="M38 14h24v12H38z" fill="#ffd500" stroke="#111" stroke-width="4"/><circle cx="50" cy="68" r="43" fill="${['#ff1030', '#00a13a', '#2f6bff', '#d01fc0'][i]}" stroke="#111" stroke-width="5"/><ellipse cx="32" cy="46" rx="11" ry="6" transform="rotate(-38 32 46)" fill="#fff" opacity=".8"/>${bokstavtegn(bokstav)}`;
 const valgknapper = (laast) => `<div class="valg ${laast ? 'laast' : ''}">${t.sporsmal.alternativer.map((a, i) => `<button data-svar="${i}" ${laast || t.sporsmal.feilValg?.includes(i) ? 'disabled' : ''}>${kule(BOKSTAV[i], i)}<span>${trygg(a)}</span></button>`).join('')}</div>`;
-const bilde = (f) => `<div class="stor">${FIGUR[f]}</div>`;
+const bilde = (f) => `<div class="stor">${figur(f)}</div>`;
 const flammebilde = (slukket) => `<div class="stor${slukket ? ' slukket' : ''}">${FLAMME}</div>`;
 
 // ---------- slider: lagene gjetter et tall ----------
@@ -193,10 +197,11 @@ const rutevalg = () => `<div class="ruter">${t.jeopardy.brett.map((k, i) => `<se
 const buzzer = (aapen) => `<button id="buzzer" ${aapen ? '' : 'disabled'}><span class="meme">${aapen ? 'Buzz!' : 'Vent …'}</span></button>`;
 const skjema = () => `<form id="skriv" data-runde="${t.runde}"><label for="skrevet">Svaret {deres|ditt}</label><input id="skrevet" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" required><button class="knapp">Send svaret</button></form>`;
 
-// Bondesjakk: brettet med ni ruter. Bare laget som har tur, kan trykke.
-const sjakkvalg = (kan) => `<div class="sjakkvalg">${t.jeopardy.ruter.map((r, i) => (r.eier
+// Bondesjakk: brettet. Bare laget som har tur, kan trykke.
+const rutenavn = (navn) => (t.jeopardy.side > 3 ? smalt : delbar)(navn);
+const sjakkvalg = (kan) => `<div class="sjakkvalg${t.jeopardy.side > 3 ? ' tett' : ''}" style="--side:${t.jeopardy.side}">${t.jeopardy.ruter.map((r, i) => (r.eier
   ? `<button disabled style="--lag:${lagfarge(r.eier.nr)}" aria-label="${trygg(r.navn)}: tatt av ${trygg(r.eier.navn)}">${FIGUR[r.eier.figur]}</button>`
-  : `<button data-rute="${i}-0" ${kan ? '' : 'disabled'}>${trygg(delbar(r.navn))}</button>`)).join('')}</div>`;
+  : `<button data-rute="${i}-0" ${kan ? '' : 'disabled'}><span style="--l:${lengst(rutenavn(r.navn))}">${trygg(rutenavn(r.navn))}</span></button>`)).join('')}</div>`;
 
 // Det som er annerledes i Bondesjakk. Resten (dommen og resultatet) er som i Jeopardy.
 function sjakkInnhold() {
@@ -204,8 +209,8 @@ function sjakkInnhold() {
   const svar = `Riktig svar: ${trygg(s?.fasitTekst ?? '')}`;
   switch (fase) {
     case 'brett':
-      if (j.ferdig) return [j.linje ? 'Tre på rad!' : 'Brettet er fullt', 'Resultatet kommer straks', sjakkvalg(false)];
-      if (meg.velger) return ['{Deres|Din} tur!', 'Velg rute. {Dere|Du} svarer først', sjakkvalg(true)];
+      if (j.ferdig) return [j.linje ? `${paaRad(j.rad)}!` : 'Brettet er fullt', 'Resultatet kommer straks', sjakkvalg(false)];
+      if (meg.velger) return ['{Deres|Din} tur!', `Velg rute. ${paaRad(j.rad)} vinner`, sjakkvalg(true)];
       return [j.velger ? `${trygg(j.velger.navn)} velger` : 'Venter på neste rute', 'Er svaret feil, kan {dere|du} stjele ruta', sjakkvalg(false)];
     case 'les': return ['Les på TV-en', meg.velger ? '{Dere|Du} svarer først' : `${trygg(j.velger?.navn ?? 'De andre')} svarer først`, meg.velger ? bilde(meg.figur) : buzzer(false)];
     case 'buzz':
@@ -218,7 +223,7 @@ function sjakkInnhold() {
       }
       return [`${trygg(s.svarer?.navn ?? '')} svarer`, meg.brukt ? '{Dere|Du} har brukt forsøket' : 'Er svaret feil, kan {dere|du} stjele ruta', meg.brukt ? bilde(s.svarer?.figur ?? meg.figur) : buzzer(false)];
     case 'fasit':
-      if (meg.riktig) return [trygg(meg.mobil), j.linje ? 'Tre på rad! {Dere|Du} vant' : 'Ruta er {deres|din}', bilde('gris')];
+      if (meg.riktig) return [trygg(meg.mobil), j.linje ? `${paaRad(j.rad)}! {Dere|Du} vant` : 'Ruta er {deres|din}', bilde('gris')];
       if (meg.brukt) return [trygg(meg.mobil), svar, bilde(tema.reaksjon.feil.at(-1))];
       return [s.vinner ? `${trygg(s.vinner.navn)} tok ruta` : 'Ingen tok ruta', svar, bilde(s.vinner ? meg.figur : 'krekel')];
     default: return null;
@@ -240,7 +245,7 @@ function jeopardyInnhold() {
     case 'prov':
       if (meg.svarer) return j.skriv ? ['{Dere|Du} var først!', 'Skriv svaret', skjema()] : ['{Dere|Du} var først!', 'Hva svarer {dere|du}?', valgknapper(false)];
       return [s.svarer ? `${trygg(s.svarer.navn)} svarer` : '', meg.brukt ? '{Dere|Du} har brukt forsøket' : 'Er svaret feil, kan {dere|du} buzze', bilde(s.svarer?.figur ?? meg.figur)];
-    case 'dom': return [meg.svarer ? 'Levert!' : `${trygg(s.svarer?.navn ?? '')} har svart`, `«${trygg(s.skrevet)}». <br>Quizmaster dømmer`, bilde(s.svarer?.figur ?? meg.figur)];
+    case 'dom': return [meg.svarer ? 'Levert!' : `${trygg(s.svarer?.navn ?? '')} har svart`, `«${trygg(s.skrevet)}». <br>Gamemaster dømmer`, bilde(s.svarer?.figur ?? meg.figur)];
     case 'fasit': {
       const svar = `Riktig svar: ${trygg(s.fasitTekst)}`;
       if (meg.riktig) return [trygg(meg.mobil), `+${meg.fikk} poeng. {Dere|Du} velger neste rute`, bilde('gris')];
@@ -288,9 +293,9 @@ function vanligInnhold() {
       return [forst ? trygg(r.mobil) : 'Levert!', s.slider ? `{Dere|Du} gjettet ${trygg(tallTekst(valg, s.slider.enhet))}` : `{Dere|Du} svarte ${BOKSTAV[valg]}: ${trygg(s.alternativer[valg])}`, bilde(meg.figur)];
     }
     case 'fasit': {
-      // Streak: tre riktige på rad, så bonus for hvert riktige svar til laget bommer.
+      // Streak: bonus fra det tredje riktige på rad, og mer for hvert nye til laget bommer.
       const rr = t.rekkeregel;
-      const rekke = meg.bonus ? `. <br>${meg.rekke} på rad: +${meg.bonus} i bonus` : meg.riktig && meg.rekke === rr.fra ? `. <br>${rr.fra} på rad! Neste riktige gir bonus` : '';
+      const rekke = meg.bonus ? `. <br>${meg.rekke} på rad: +${meg.bonus} i bonus` : meg.riktig && meg.rekke === rr.fra - 1 ? `. <br>${meg.rekke} på rad! Neste riktige gir bonus` : '';
       const brutt = meg.brutt ? `. <br>Rekka på ${meg.brutt} er brutt` : '';
       const paaFyr = meg.riktig && meg.rekke >= rr.fra;
       if (s.slider) {

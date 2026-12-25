@@ -4,22 +4,17 @@ import os from 'node:os';
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import { readFile, rename, writeFile } from 'node:fs/promises';
-import { randomBytes, randomInt } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { sjekkSporsmal } from './lib/spill.mjs';
-import { Quiz, STROMHODER, raskeRegler, tolk, tolkKode } from './lib/quiz.mjs';
+import { Quiz, STROMHODER, raskeRegler, tolk } from './lib/quiz.mjs';
+import { BORTE, ROMTID, eierAv, nyNokkel, nyRomkode, rensRom, ventMedStenging } from './lib/rom.mjs';
 import { genserSvg } from './lib/genser.mjs';
 import { lydfiler, lydtype } from './lib/lydfiler.mjs';
 
 const ROT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
-// HOSTET=1 når quizen ligger på nett. Da må gamemaster alltid ha vertskoden, og den må være lang.
+// HOSTET=1 når quizen ligger på nett. Da er serveren bak en mellomtjener, og hver gamemaster har sine egne spørsmål.
 const HOSTET = process.env.HOSTET === '1';
-const VERTSKODE = process.env.VERTSKODE || (HOSTET ? randomBytes(9).toString('base64url') : String(randomInt(1000, 10000)));
-if (HOSTET && VERTSKODE.length < 10) {
-  console.error('Kan ikke starte: VERTSKODE må ha minst 10 tegn når quizen ligger på nett.');
-  process.exit(1);
-}
 
 const hentSporsmal = () => sjekkSporsmal(JSON.parse(readFileSync(path.join(ROT, 'sporsmal.json'), 'utf8').replace(/^\uFEFF/, '')));
 try {
@@ -73,12 +68,37 @@ const lager = {
     skriver = ferdig.catch(() => {});
     return ferdig;
   },
-  leggTil(s) { return this.endre((alle) => [...alle, s]); },
-  slett(id) { return this.endre((alle) => alle.filter((s) => s.id !== id)); },
 };
+// På laptopen deler alle rommene spørsmålene (eier er undefined). På nett ser hver gamemaster bare sine egne.
+const lagerFor = (eier) => ({
+  les: async () => (await lager.les()).filter((s) => s.eier === eier),
+  leggTil: (s) => lager.endre((alle) => [...alle, eier ? { ...s, eier } : s]),
+  slett: (id) => lager.endre((alle) => alle.filter((s) => s.id !== id || s.eier !== eier)),
+});
 
-// QUIZ_FART under 1 gir kortere klokker, til testing.
-const quiz = new Quiz({ hentSporsmal, lager, egneLyder: lydfiler(LYDMAPPER.team_sounds), adresser, hostet: HOSTET, regler: raskeRegler(Number(process.env.QUIZ_FART)) });
+// ---------- rommene ----------
+// QUIZ_FART under 1 gir kortere klokker, og QUIZ_ROMTID (ms) kortere levetid. Begge er til testing.
+const LEVETID = Number(process.env.QUIZ_ROMTID) || ROMTID;
+const MAKS_ROM = 50;
+const rommene = new Map(); // romkode -> { quiz, nokkel, opprettet, klokke }
+
+function lagRom(eier) {
+  if (rommene.size >= MAKS_ROM) throw new Error('Det er for mange åpne rom akkurat nå. Prøv igjen senere.');
+  let kode;
+  do kode = nyRomkode(); while (rommene.has(kode));
+  const rom = { nokkel: nyNokkel(), opprettet: Date.now() };
+  const fjern = () => { clearTimeout(rom.klokke); rommene.delete(kode); };
+  rom.quiz = new Quiz({ hentSporsmal, lager: lagerFor(eier), egneLyder: lydfiler(LYDMAPPER.team_sounds), adresser, hostet: HOSTET, regler: raskeRegler(Number(process.env.QUIZ_FART)), rom: kode, vedSteng: fjern });
+  const utlop = () => {
+    const vent = ventMedStenging(rom.quiz, rom.opprettet, LEVETID);
+    if (vent) { rom.klokke = setTimeout(utlop, vent); return; }
+    fjern();
+    rom.quiz.steng();
+  };
+  rom.klokke = setTimeout(utlop, LEVETID);
+  rommene.set(kode, rom);
+  return { rom: kode, nokkel: rom.nokkel };
+}
 
 const TYPER = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 const GENSER = genserSvg();
@@ -97,39 +117,45 @@ async function lesKropp(req) {
   return tolk(req.headers['content-type'], s);
 }
 
-const erVert = (req, kode = tolkKode(req.headers['x-vertskode'])) => {
-  if (HOSTET) return kode === VERTSKODE;
-  // Bak en mellomtjener ser alle ut som denne maskinen. Da slipper ingen inn som gamemaster uten HOSTET.
-  if (req.headers['x-forwarded-for'] || req.headers.forwarded) return false;
-  const fra = req.socket.remoteAddress ?? '';
-  return fra === '::1' || fra === '127.0.0.1' || fra === '::ffff:127.0.0.1' || kode === VERTSKODE;
-};
+// Alt under /api/ som gjelder ett rom.
+async function api(req, res, url, quiz, erVert) {
+  const sti = url.pathname.slice('/api/'.length);
+  if (req.method === 'POST') {
+    const [kode, svar] = await quiz.trykk(sti, erVert, () => lesKropp(req));
+    return json(res, kode, svar);
+  }
+  if (req.method !== 'GET') return json(res, 405, { feil: 'Nei asså.' });
+  if (sti === 'info') return json(res, 200, await quiz.info(erVert, req.headers.host));
+  if (sti !== 'strom' && sti !== 'tilstand') return json(res, 404, { feil: 'Finnes ikke.' });
+  const rolle = url.searchParams.get('rolle');
+  if (rolle === 'gm' && !erVert) return json(res, 403, { feil: 'Bare gamemaster kan se dette.' });
+  const skjerm = { id: url.searchParams.get('id') || undefined, gm: rolle === 'gm', vert: req.headers.host, side: url.searchParams.get('side'), inngang: rolle === 'inngang' };
+  if (sti === 'tilstand') return json(res, 200, quiz.tilstand(skjerm));
+  res.writeHead(200, { ...STROMHODER, connection: 'keep-alive' });
+  req.socket.setNoDelay(true);
+  req.socket.setKeepAlive(true, 10000); // så vi merker det når en mobil er borte
+  // Hoper det seg opp, er skjermen borte selv om nettet ikke har sagt fra.
+  const skriv = (s) => { if (res.writableLength > 1e6) res.destroy(); else res.write(s); };
+  res.on('close', quiz.koble({ ...skjerm, skriv, lukk: () => res.end() }));
+}
 
+const SIDER = { '/': 'forside.html', '/tv': 'tv.html', '/gm': 'gm.html', '/sporsmal': 'sporsmal.html', '/regler': 'regler.html', '/veiledning': 'veiledning.html' };
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const sti = url.pathname;
   try {
-    if (req.method === 'POST' && sti.startsWith('/api/')) {
-      const [kode, svar] = await quiz.trykk(sti.slice('/api/'.length), erVert(req), () => lesKropp(req));
-      return json(res, kode, svar);
+    if (sti === '/api/rom' && req.method === 'POST') {
+      const { vertsid } = await lesKropp(req);
+      return json(res, 200, lagRom(HOSTET ? await eierAv(vertsid) : undefined));
+    }
+    if (sti.startsWith('/api/')) {
+      const rom = rommene.get(rensRom(url.searchParams.get('rom')));
+      if (!rom) return json(res, 404, BORTE);
+      // Strømmen kan ikke sende hoder, så der står nøkkelen i adressen.
+      return await api(req, res, url, rom.quiz, (req.headers['x-romnokkel'] ?? url.searchParams.get('nokkel')) === rom.nokkel);
     }
     if (req.method !== 'GET') return json(res, 405, { feil: 'Nei asså.' });
 
-    if (sti === '/api/strom' || sti === '/api/tilstand') {
-      const id = url.searchParams.get('id') || undefined;
-      const gm = url.searchParams.get('rolle') === 'gm';
-      if (gm && !erVert(req, url.searchParams.get('kode'))) return json(res, 403, { feil: 'Feil vertskode.' });
-      const skjerm = { id, gm, vert: req.headers.host, side: url.searchParams.get('side') };
-      if (sti === '/api/tilstand') return json(res, 200, quiz.tilstand(skjerm));
-      res.writeHead(200, { ...STROMHODER, connection: 'keep-alive' });
-      req.socket.setNoDelay(true);
-      req.socket.setKeepAlive(true, 10000); // så vi merker det når en mobil er borte
-      // Hoper det seg opp, er skjermen borte selv om nettet ikke har sagt fra.
-      const skriv = (s) => { if (res.writableLength > 1e6) res.destroy(); else res.write(s); };
-      res.on('close', quiz.koble({ ...skjerm, skriv }));
-      return;
-    }
-    if (sti === '/api/info') return json(res, 200, await quiz.info(erVert(req), req.headers.host));
     if (sti === '/genser.svg') {
       res.writeHead(200, { 'content-type': 'image/svg+xml', 'cache-control': 'max-age=3600' });
       return res.end(GENSER);
@@ -143,7 +169,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': lydtype(lyd), 'cache-control': HOSTET ? 'private, max-age=86400' : 'no-cache' });
       return res.end(innhold);
     }
-    const fil = { '/': 'deltaker.html', '/tv': 'tv.html', '/gm': 'gm.html', '/sporsmal': 'sporsmal.html', '/regler': 'regler.html' }[sti] ?? sti.slice(1);
+    const fil = rensRom(sti.slice(1)) ? 'deltaker.html' : SIDER[sti] ?? sti.slice(1); // /ELG7 er mobilsiden til rommet
     const full = path.join(ROT, 'public', path.normalize(decodeURIComponent(fil)));
     const type = TYPER[path.extname(full)];
     if (!full.startsWith(path.join(ROT, 'public') + path.sep) || !type) return json(res, 404, { feil: 'Finnes ikke.' });
@@ -162,16 +188,15 @@ server.on('error', (e) => {
 });
 server.listen(PORT, () => {
   if (HOSTET) {
-    console.log(`Quizen kjører på port ${PORT}. Gamemaster: /gm${process.env.VERTSKODE ? '' : ` med vertskoden ${VERTSKODE}`}`);
+    console.log(`Quizen kjører på port ${PORT}. Lag et rom på forsiden.`);
     return;
   }
   const mobil = adresser();
   console.log(`
   JULEQUIZ FOR GUTTA
-  1. Gamemaster (denne maskinen):  http://localhost:${PORT}/gm
-     Gamemaster (annen maskin):    ${mobil[0] ?? 'http://<ip>:' + PORT}/gm?kode=${VERTSKODE}
-  2. Storskjerm (TV-en):           ${mobil[0] ?? 'http://localhost:' + PORT}/tv
-  3. Deltakere (samme nett):       ${mobil.join('  eller  ') || 'fant ikke noe nettverk'}
+  1. Åpne http://localhost:${PORT} og trykk «Lag et rom». Da er du gamemaster.
+  2. Åpne storskjermen derfra og dra den over på TV-en.
+  3. Deltakerne skanner koden på TV-en, eller går til ${mobil.join('  eller  ') || '(fant ikke noe nettverk)'}
 
   Avslutt med Ctrl+C.
 `);

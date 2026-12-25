@@ -1,0 +1,39 @@
+/* Veiledningen for gamemaster. Skal være lett å lese på laptop og mobil, og kunne skrives ut. */
+html { scroll-behavior: smooth; }
+body { height: auto; min-height: 100dvh; background-size: 320px; padding: 1.4rem .8rem; }
+main { width: min(100%, 54rem); margin: 0 auto; padding: 1.4rem clamp(1rem, 4vw, 2.4rem) 2rem; line-height: 1.55; }
+h1 { margin: 0 0 .4rem; font: 900 clamp(1.9rem, 6vw, 3rem)/1.05 var(--meme); text-transform: uppercase; color: var(--rod); }
+header p { margin: 0 0 1rem; font-size: 1.1rem; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+nav a { padding: .35rem .7rem; background: var(--blekk); color: #fff; text-decoration: none; font-size: .92rem; }
+section { margin-top: 1.8rem; padding-top: 1.2rem; border-top: 4px dotted var(--gull); scroll-margin-top: .5rem; }
+h2 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .6rem; font: 900 1.6rem/1.1 var(--meme); text-transform: uppercase; color: var(--blekk); }
+h2 b { flex: none; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; background: var(--rod); color: #fff; font-size: 1.2rem; }
+p { margin: 0 0 .8rem; }
+ol, ul { margin: 0 0 .9rem; padding-left: 1.5rem; }
+li { margin-bottom: .5rem; }
+li::marker { font-weight: 700; color: var(--rod); }
+.sjekk { list-style: none; padding: 0; }
+.sjekk li { position: relative; padding-left: 1.9rem; }
+.sjekk li::before { content: ''; position: absolute; left: 0; top: .22em; width: 1.1rem; height: 1.1rem; background: #fff; border: 2px solid #111; }
+.merk { padding: .7rem .9rem; background: #fff; border-left: 6px solid var(--gronn); }
+kbd { padding: .1rem .45rem; background: #fff; border: 2px solid #111; border-bottom-width: 4px; border-radius: .3rem; font: 700 .9em/1.2 var(--brod); white-space: nowrap; }
+code { padding: 0 .3rem; background: #fff; }
+table { width: 100%; margin: .6rem 0 .9rem; border-collapse: collapse; background: #fff; }
+th, td { padding: .5rem .7rem; border: 2px solid #111; text-align: left; vertical-align: top; }
+th { background: var(--blekk); color: #fff; }
+figure { margin: 1.2rem 0; display: grid; grid-template-columns: 1fr 3rem 1.6fr; align-items: center; }
+.skjerm { display: grid; justify-items: center; gap: .1rem; padding: 1.4rem .5rem; border: 6px solid #111; border-radius: .4rem; text-align: center; }
+.skjerm span { font-size: .85rem; } .skjerm strong { font: 900 1.3rem/1.2 var(--meme); } .skjerm em { font-size: .9rem; }
+.laptop { background: #fff; color: #111; border-bottom-width: 16px; }
+.fjernsyn { background: var(--rod); color: #fff; padding-block: 2.2rem; }
+.kabel { height: 6px; background: #111; }
+.tilbake { margin: 2rem 0 0; text-align: center; }
+.tilbake a { display: inline-block; font-size: 1.3rem; text-decoration: none; }
+@media (max-width: 34rem) { th, td { padding: .4rem .45rem; font-size: .92rem; } .skjerm strong { font-size: 1.05rem; } }
+@media print {
+  body { background: #fff; padding: 0; }
+  main { width: 100%; border: 0; box-shadow: none; padding: 0; }
+  nav, .tilbake { display: none; }
+  section { break-inside: avoid; }
+}

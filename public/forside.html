@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nb" data-tema="gutta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julequiz for gutta</title>
+<link rel="stylesheet" href="/felles.css">
+<link rel="stylesheet" href="/forside.css">
+<link rel="stylesheet" href="/temaer.css">
+</head>
+<body>
+<main>
+  <h1 id="logo" aria-label="Julequiz for gutta"></h1>
+  <section id="bli" class="ramme">
+    <h2 id="blitittel">Bli med i et rom</h2>
+    <form id="tilrom" autocomplete="off">
+      <label for="romkode" id="romhjelp">Romkoden står på storskjermen</label>
+      <input id="romkode" maxlength="4" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="ELG7" required>
+      <button class="knapp" id="blimed">Bli med</button>
+    </form>
+    <p id="romfeil" class="feil" role="alert"></p>
+    <p><a href="/?til=tv" id="tiltv">Skal denne skjermen være storskjermen?</a></p>
+  </section>
+  <section id="nytt" class="ramme">
+    <h2>Lag et rom</h2>
+    <p>Du blir gamemaster og styrer quizen fra denne maskinen. Du trenger ingen kode eller konto.</p>
+    <button class="knapp" id="lag">Lag et rom</button>
+    <p id="lagfeil" class="feil" role="alert"></p>
+    <ul id="mine" aria-label="Rom du har åpne"></ul>
+    <p class="smaatt">Rommet stenges når du avslutter det, eller av seg selv etter 12 timer.</p>
+  </section>
+  <nav aria-label="Hjelp"><a href="/veiledning">Slik setter du opp en quiz</a><a href="/regler">Spilleregler</a></nav>
+</main>
+<script type="module" src="/forside.js"></script>
+</body>
+</html>

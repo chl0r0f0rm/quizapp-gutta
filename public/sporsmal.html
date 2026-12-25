@@ -13,7 +13,7 @@
 <header>
   <h1>Alle spørsmål</h1>
   <p>Her står fasiten på alt. Ikke vis den til noen.</p>
-  <a href="/gm" class="knapp liten">Til gamemaster</a>
+  <a id="tilgm" href="/gm" class="knapp liten">Til gamemaster</a>
 </header>
 
 <main id="alle" hidden>
@@ -34,12 +34,11 @@
   </section>
 </main>
 
-<form id="kode" class="kort" hidden>
-  <label for="kodefelt">Skriv vertskoden:</label>
-  <input id="kodefelt" name="kode" autocapitalize="off" spellcheck="false" autocomplete="off" required>
-  <p id="kodefeil" role="alert"></p>
-  <button class="knapp">Slipp meg inn</button>
-</form>
+<section id="ikkevert" class="kort" hidden>
+  <h2>Denne nettleseren styrer ikke rommet</h2>
+  <p>Åpne gamemaster på maskinen der rommet ble laget, i samme nettleser. Eller lag et nytt rom.</p>
+  <a class="knapp" href="/">Til forsiden</a>
+</section>
 <script type="module" src="/sporsmal.js"></script>
 </body>
 </html>

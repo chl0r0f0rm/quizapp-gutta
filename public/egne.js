@@ -1,4 +1,5 @@
 import { trygg, send } from '/strom.js';
+import { medRom } from '/rom.js';
 import { erSlider, tallTekst } from '/poengregel.js';
 
 // Vinduet der gamemaster legger til og sletter egne spørsmål.
@@ -20,7 +21,7 @@ export function egneSporsmal({ info, hode, sett }) {
   }
 
   async function oppdater() {
-    info = await fetch('/api/info', { headers: hode }).then((r) => r.json());
+    info = await fetch(medRom('/api/info'), { headers: hode }).then((r) => r.json());
     sett(info);
     tegn();
   }

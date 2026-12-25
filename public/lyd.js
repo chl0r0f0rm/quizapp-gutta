@@ -274,6 +274,7 @@ export const ANTALL_LAGLYDER = LAGLYD.length * 2;
 const EGEN_MAKS = 4; // sekunder, så en lang fil ikke kjører over resten av quizen
 const egne = new Map();
 const spiller = new Set();
+const SAMTIDIG = 6; // svarer mange på en gang, viker den eldste lyden for den nye, så alle får høre sin
 let runde = 0;
 // Stanser egne laglyder, også de som ikke er ferdig hentet, så de ikke spilles oppå hverandre når lagene prøver seg fram.
 export function stans() {
@@ -325,6 +326,7 @@ async function spillEgen(fil) {
   g.gain.setValueAtTime(lyd.volum, t + varighet * 0.9);
   g.gain.linearRampToValueAtTime(0, t + varighet);
   k.connect(g).connect(ut);
+  if (spiller.size >= SAMTIDIG) { const eldst = spiller.values().next().value; spiller.delete(eldst); eldst.stop(); }
   k.start(t, lyd.start, varighet);
   spiller.add(k);
   k.onended = () => spiller.delete(k);
