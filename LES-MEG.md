@@ -186,6 +186,7 @@ Da når mobilene quizen over internett, og brannmuren på laptopen spiller ingen
 - **Egne svarlyder:** legg lydfiler (wav, mp3, m4a, ogg, flac) i `team_sounds`.
   De blir Lyd 1, Lyd 2 og så videre, før de innebygde. Bare de fire første sekundene spilles.
 - **Innebygde svarlyder:** `public/lyd.js`
+- **Versjonsnummeret på forsiden:** `public/forside.html`. Øk det før hver opplasting.
 - **Tid og poeng:** `REGLER` øverst i `lib/spill.mjs`
 
 Start quizen på nytt etter at du har endret lyder, spørsmål, tekster eller regler. På Cloudflare: push endringen.
