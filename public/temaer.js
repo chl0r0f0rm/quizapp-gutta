@@ -7,7 +7,7 @@ const FEST = ['rakett', 'ballong', 'discokule', 'pizza', 'robot', 'kaktus'];
 export const TEMAER = {
   gutta: {
     navn: 'Jul med gutta',
-    quiz: 'Julequiz for gutta', // navnet på quizen når gamemaster ikke har skrevet noe eget
+    quiz: 'Julequizen', // navnet på quizen når gamemaster ikke har skrevet noe eget
     figurer: ['nisse', 'rein', 'juletre', 'lutefisk', 'pinnekjott', 'akevitt'],
     reaksjon: { feil: ['juletre', 'rein', 'lutefisk'], riktig: ['gris', 'nisse'], ingen: ['krekel'], sist: 'kull' },
     vinner: ['Julens geni', 'Julens genier'],

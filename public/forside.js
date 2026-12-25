@@ -5,7 +5,7 @@ import { glemRom, huskRom, medRom, mineRom, nokkelTil, vertsid } from '/rom.js';
 
 const $ = (id) => document.getElementById(id);
 const UTEN_NETT = 'Får ikke kontakt med quizen. Prøv igjen.';
-$('logo').innerHTML = tittel('Julequiz for gutta');
+$('logo').innerHTML = tittel('Julequizen');
 
 const tv = new URLSearchParams(location.search).get('til') === 'tv';
 if (tv) {

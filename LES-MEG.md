@@ -1,4 +1,4 @@
-# Julequiz for gutta
+# Julequizen
 
 Trenger bare Node.js (nodejs.org). Ingenting annet skal installeres.
 

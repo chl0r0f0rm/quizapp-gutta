@@ -1,4 +1,4 @@
-// Julequiz for gutta: alle lag svarer på mobilen, TV-en viser showet. Start med: node server.mjs
+// Julequizen: alle lag svarer på mobilen, TV-en viser showet. Start med: node server.mjs
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -193,7 +193,7 @@ server.listen(PORT, () => {
   }
   const mobil = adresser();
   console.log(`
-  JULEQUIZ FOR GUTTA
+  JULEQUIZEN
   1. Åpne http://localhost:${PORT} og trykk «Lag et rom». Da er du gamemaster.
   2. Åpne storskjermen derfra og dra den over på TV-en.
   3. Deltakerne skanner koden på TV-en, eller går til ${mobil.join('  eller  ') || '(fant ikke noe nettverk)'}
