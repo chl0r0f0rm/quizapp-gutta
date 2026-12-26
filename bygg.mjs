@@ -32,5 +32,6 @@ function kopierLyder(fra, navn) {
 const sanger = kopierLyder(path.join(ROT, 'musikk'), 'musikk');
 const laglyder = kopierLyder(path.join(ROT, 'team_sounds'), 'team_sounds');
 // Sangene er store, så TV-en skal slippe å laste dem på nytt for hver runde i ringen.
-writeFileSync(path.join(DIST, '_headers'), ['musikk', 'team_sounds'].map((n) => `/${n}/*\n  Cache-Control: private, max-age=86400\n`).join(''));
+// Bakgrunnene er like på alle sidene, og skal ligge klare når neste side åpnes.
+writeFileSync(path.join(DIST, '_headers'), `${['musikk', 'team_sounds'].map((n) => `/${n}/*\n  Cache-Control: private, max-age=86400\n`).join('')}/*.svg\n  Cache-Control: public, max-age=3600, stale-while-revalidate=604800\n`);
 console.log(`dist/ er klar med ${sanger} sanger og ${laglyder} egne laglyder.`);

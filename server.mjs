@@ -103,6 +103,7 @@ function lagRom(eier, utseende) {
 
 const TYPER = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 const GENSER = genserSvg();
+const MONSTER = 'public, max-age=3600, stale-while-revalidate=604800'; // bakgrunnene er like på alle sidene, og skal ligge klare. Samme som i bygg.mjs
 
 const json = (res, kode, data) => {
   res.writeHead(kode, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
@@ -158,7 +159,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== 'GET') return json(res, 405, { feil: 'Nei asså.' });
 
     if (sti === '/genser.svg') {
-      res.writeHead(200, { 'content-type': 'image/svg+xml', 'cache-control': 'max-age=3600' });
+      res.writeHead(200, { 'content-type': 'image/svg+xml', 'cache-control': MONSTER });
       return res.end(GENSER);
     }
     if (sti === '/musikk.json') return json(res, 200, lydfiler(LYDMAPPER.musikk));
@@ -175,7 +176,7 @@ const server = http.createServer(async (req, res) => {
     const type = TYPER[path.extname(full)];
     if (!full.startsWith(path.join(ROT, 'public') + path.sep) || !type) return json(res, 404, { feil: 'Finnes ikke.' });
     const innhold = await readFile(full);
-    res.writeHead(200, { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-cache' });
+    res.writeHead(200, { 'content-type': `${type}; charset=utf-8`, 'cache-control': type === TYPER['.svg'] ? MONSTER : 'no-cache' });
     res.end(innhold);
   } catch (e) {
     if (res.headersSent) return res.end();

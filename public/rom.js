@@ -37,6 +37,7 @@ export function visStengt() {
   if (document.getElementById('stengt')) return;
   for (const d of document.querySelectorAll('dialog[open]')) d.close();
   document.documentElement.dataset.tema ??= valgtTema;
+  document.documentElement.dataset.klar = '';
   document.body.insertAdjacentHTML('beforeend', `<div id="stengt" role="alert"><div class="ramme">
     <h1>Rommet er stengt</h1><p>${rom ? `Rom ${rom} er avsluttet, eller så er koden feil.` : 'Du mangler en romkode.'}</p><a class="knapp" href="/">Til forsiden</a></div></div>`);
 }

@@ -71,6 +71,7 @@ $('type').addEventListener('change', tilToppen);
 async function hent() {
   const svar = await send('vert/alle-sporsmal', {}, vertshode);
   brukTema(svar.quiz, 'Alle spørsmål – ');
+  $('tilgm').href = medRom(`/gm?tema=${svar.quiz.tema}`);
   lagerfeil = svar.lagerfeil;
   kategorier = svar.kategorier.map((k) => ({
     ...k,
@@ -83,7 +84,7 @@ async function hent() {
 $('tilgm').href = medRom('/gm');
 const info = await fetch(medRom('/api/info'), { headers: vertshode }).then((r) => r.json());
 if (info.borte) visStengt();
-else if (!info.vert) $('ikkevert').hidden = false;
+else if (!info.vert) { brukTema(info.quiz, 'Alle spørsmål – '); $('ikkevert').hidden = false; }
 else {
   await hent();
   $('alle').hidden = false;

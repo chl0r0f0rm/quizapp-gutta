@@ -13,6 +13,7 @@
   --ms: 1; /* bredere skrifter enn Impact må ned i størrelse */
   --meme-kant: #000;
   --bakgrunn: url(/genser.svg);
+  --bunn: #a3000f; /* vises til mønsteret er lastet */
   --wa0: #fff200; --wa1: #ff9d00; --wa2: #ff0033; --wa3: #39ff14; --wa4: #00a13a;
   --wa-skygge: #6b0012; --wa-dyp: #2b0005; --wa-glo: #fff;
   --f0: #c40018; --f1: #00712a; --f2: #0a3fc2; --f3: #8a1080;
@@ -29,7 +30,7 @@ body {
   font-family: var(--brod);
   line-height: 1.25; /* fast, ellers bestemmer skriften i temaet hvor høy hver linje blir */
   color: var(--blekk);
-  background: var(--rod) var(--bakgrunn) center top;
+  background: var(--bunn) var(--bakgrunn) center top;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -84,7 +85,7 @@ button { cursor: pointer; }
 #temaer button[aria-pressed=true]::after { content: '✓'; position: absolute; top: .2rem; right: .2rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; background: #00457a; color: #fff; font: 700 1rem/1 Arial, sans-serif; }
 
 /* Ligger over alt annet når rommet er stengt */
-#stengt { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 1rem; background: var(--rod) var(--bakgrunn) center top; }
+#stengt { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 1rem; background: var(--bunn) var(--bakgrunn) center top; }
 #stengt .ramme { max-width: 30rem; padding: 1.6rem; display: grid; justify-items: center; gap: 1rem; text-align: center; font-size: 1.1rem; }
 #stengt h1 { margin: 0; font: 900 2.2rem/1.05 var(--meme); color: var(--rod); }
 #stengt p { margin: 0; line-height: 1.45; }

@@ -46,6 +46,8 @@ Kjører du quizen på laptopen, må ruteren også klare så mange mobiler på en
 
 Temaet velges på forsiden, før du lager rommet. Rommet, storskjermen, mobilene, spillereglene og veiledningen følger det. Nettleseren husker temaet til neste gang når du har sagt ja til lagring. Uten et ja følger det med så lenge siden er åpen.
 
+Mens en side lastes, vises bare bakgrunnen i temaet. Derfor står temaet i adressen til sidene, for eksempel `/gm?rom=ELG7&tema=hytta`, og `public/forst.js` leser det før noe tegnes. Den som skanner QR-koden, ser en mørk skjerm til temaet er hentet.
+
 Temaet **Samling** er nedtonet og laget for jobben. Der ligger nedtellingen langs hele bunnen av storskjermen, og bare de vanlige kategoriene er med.
 
 Du velger mellom Jul med gutta, Hyttekos, Nyttårsfest, Quizshow, Påskekos og Samling.

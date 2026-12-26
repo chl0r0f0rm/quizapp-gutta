@@ -52,7 +52,7 @@ $('lag').addEventListener('click', async () => {
     const svar = await r.json();
     if (!r.ok) throw new Error(svar.feil);
     huskRom(svar.rom, svar.nokkel);
-    location.href = `/gm?rom=${svar.rom}`;
+    location.href = `/gm?rom=${svar.rom}&tema=${tema}`;
   } catch (e) {
     $('lagfeil').textContent = e.name === 'SecurityError' || e.name === 'QuotaExceededError' ? 'Nettleseren får ikke lagre noe. Åpne siden i et vanlig vindu, ikke et privat.' : e instanceof TypeError || e instanceof SyntaxError ? UTEN_NETT : e.message;
     $('lag').disabled = false;
@@ -61,7 +61,11 @@ $('lag').addEventListener('click', async () => {
 // Går man tilbake hit, kan både temaet og rommene være endret i mellomtida.
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); else $('lag').disabled = false; });
 
-const finnes = async (kode) => (await fetch(medRom('/api/tilstand?rolle=inngang', kode), { cache: 'no-store' })).ok;
+// Gir temaet til rommet, så neste side starter i det. Uten svar finnes ikke rommet.
+const temaIRom = async (kode) => {
+  const r = await fetch(medRom('/api/tilstand?rolle=inngang', kode), { cache: 'no-store' });
+  return r.ok && (await r.json()).quiz.tema;
+};
 
 $('tilrom').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -70,8 +74,9 @@ $('tilrom').addEventListener('submit', async (e) => {
   if (!kode) return feil('En romkode er tre bokstaver og et tall, for eksempel ELG7.');
   $('romfeil').textContent = '';
   try {
-    if (!await finnes(kode)) return feil(`Fant ikke rom ${kode}. Se om koden er riktig.`);
-    location.href = tv ? `/tv?rom=${kode}` : `/${kode}`;
+    const romtema = await temaIRom(kode);
+    if (!romtema) return feil(`Fant ikke rom ${kode}. Se om koden er riktig.`);
+    location.href = `${tv ? medRom('/tv', kode) : `/${kode}`}${tv ? '&' : '?'}tema=${romtema}`;
   } catch { feil(UTEN_NETT); }
 });
 
@@ -79,6 +84,6 @@ $('tilrom').addEventListener('submit', async (e) => {
 for (const kode of mineRom()) {
   fetch(medRom('/api/info', kode), { headers: { 'x-romnokkel': nokkelTil(kode) }, cache: 'no-store' }).then(async (r) => {
     if (r.status === 404 && (await r.json()).borte) return glemRom(kode);
-    if (r.ok) $('mine').insertAdjacentHTML('beforeend', `<li><a href="/gm?rom=${kode}">Fortsett som gamemaster i ${kode}</a></li>`);
+    if (r.ok) $('mine').insertAdjacentHTML('beforeend', `<li><a href="/gm?rom=${kode}&tema=${(await r.json()).quiz.tema}">Fortsett som gamemaster i ${kode}</a></li>`);
   }).catch(() => {});
 }

@@ -1,8 +1,10 @@
 /* Designene. «gutta» er utgangspunktet i felles.css, de andre bytter farger, skrifter, rammer og bakgrunn.
    Blokkene virker også på enkeltelementer, så gamemaster kan vise en smakebit av hvert design. */
-html:not([data-tema]) body { visibility: hidden; }
+/* Mens siden lastes, vises bare bakgrunnen. Temaet settes i forst.js, og er det ukjent, er bakgrunnen nøytral. */
+html:not([data-klar]) body { visibility: hidden; }
+html:not([data-tema]) body { background: #17181c; }
 
-[data-tema] { background: var(--rod) var(--bakgrunn) center top; }
+[data-tema] { background: var(--bunn) var(--bakgrunn) center top; }
 html[data-tema] { background: none; }
 
 /* ---------- hyttekos: laftevegg, rutete duk og brente skilt ---------- */
@@ -21,6 +23,7 @@ html[data-tema] { background: none; }
   --ms: .78;
   --meme-kant: #2e1a0d;
   --bakgrunn: url(/tema-hytta.svg);
+  --bunn: #9c632f;
   --wa0: #fff3cf; --wa1: #f2c063; --wa2: #d98a2b; --wa3: #c26a1d; --wa4: #8f3f17;
   --wa-skygge: #4a2a14; --wa-dyp: #24130a; --wa-glo: #fdf6e3;
   --f0: #a3271b; --f1: #3f6b2f; --f2: #245a86; --f3: #6d3a6b;
@@ -59,6 +62,7 @@ html[data-tema=hytta] #reaksjon .straaler { animation-duration: 40s; }
   --ms: .68;
   --meme-kant: #0b1030;
   --bakgrunn: url(/tema-nyttar.svg);
+  --bunn: #0f1642;
   --wa0: #fffbe6; --wa1: #ffe596; --wa2: #f2c14e; --wa3: #c98a1e; --wa4: #fff1c4;
   --wa-skygge: #5a3c0a; --wa-dyp: #0b1030; --wa-glo: #0b1030;
   --f0: #b0123b; --f1: #0b6b57; --f2: #2446b8; --f3: #7a2a8f;
@@ -89,6 +93,7 @@ html[data-tema=nyttar] #reaksjon.ingen { --a: #0b1030; --b: #1a2360; }
   --ms: .74;
   --meme-kant: #33190c;
   --bakgrunn: url(/tema-show.svg);
+  --bunn: #5a2c14;
   --wa0: #fff3d6; --wa1: #f7c548; --wa2: #f4772e; --wa3: #c0390f; --wa4: #8a260a;
   --wa-skygge: #1d9a94; --wa-dyp: #33190c; --wa-glo: #fff3d6;
   --f0: #b8380c; --f1: #0b6b6b; --f2: #2c3e9e; --f3: #8a1f66;
@@ -122,6 +127,7 @@ html[data-tema=show] #reaksjon.ingen { --a: #0b4a4a; --b: #0b6b6b; }
   --ms: .7;
   --meme-kant: #2d1650;
   --bakgrunn: url(/tema-paske.svg);
+  --bunn: #5b2f91;
   --wa0: #ffffff; --wa1: #fff38a; --wa2: #ffd21f; --wa3: #ff9a1f; --wa4: #ffe14d;
   --wa-skygge: #1f8f78; --wa-dyp: #2d1650; --wa-glo: #fffbe0;
   --f0: #a3286a; --f1: #1b6b5a; --f2: #3a4fb5; --f3: #7a35b0;
@@ -159,6 +165,7 @@ html[data-tema=paske] :is(#reaksjon .midt .figur, .kategori .par .figur, .slutt 
   --ms: .74;
   --meme-kant: transparent;
   --bakgrunn: none;
+  --bunn: #1f4b57;
   --f0: #9a4036; --f1: #2d6a52; --f2: #2b5c8a; --f3: #6b4a80;
   --knapp: #d9a441;
   --knappkant: #d9a441;

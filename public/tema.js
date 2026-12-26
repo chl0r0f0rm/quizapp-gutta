@@ -2,17 +2,19 @@ import { FIGUR, wordart } from '/figurer.js';
 import { brukOrd } from '/ord.js';
 import { trygg } from '/strom.js';
 import { TEMAER, FORSTE_TEMA, delNavn } from '/temaer.js';
-import { valgtTema } from '/valgttema.js';
 
 // Designet og navnet som gjelder nå. Følger med i alt serveren sender.
 export let tema = TEMAER[FORSTE_TEMA];
 const rot = document.documentElement;
 
-// Gir true når temaet ble byttet, så siden kan tegne det som ikke styres av CSS på nytt.
+// Gir true første gang og når temaet ble byttet, så siden kan tegne det som ikke styres av CSS på nytt.
+let satt = null; // forst.js kan ha satt temaet på siden før vi kom hit
 export function settTema(id) {
-  if (rot.dataset.tema === id) return false;
+  if (satt === id) return false;
+  satt = id;
   tema = TEMAER[id];
   rot.dataset.tema = id;
+  rot.dataset.klar = '';
   const linje = document.querySelector('meta[name=theme-color]'); // adresselinja på mobilen
   if (linje) linje.content = getComputedStyle(rot).getPropertyValue('--morkrod').trim();
   return true;
@@ -20,7 +22,12 @@ export function settTema(id) {
 export function brukTema(quiz, foran = '', bak = '') {
   document.title = `${foran}${quiz.navn}${bak}`;
   brukOrd(quiz.ord);
-  return settTema(quiz.tema);
+  if (!settTema(quiz.tema)) return false;
+  // Temaet til rommet står i adressen, så siden starter i det neste gang den lastes. Se forst.js.
+  const adresse = new URL(location.href);
+  adresse.searchParams.set('tema', quiz.tema);
+  history.replaceState(history.state, '', adresse);
+  return true;
 }
 
 // Smakebitene man velger tema med, på forsiden og i lobbyen.
@@ -58,5 +65,5 @@ export function holdPlass(bredde, hoyde = 'x-ingen') {
   }
 }
 
-// Siden er skjult til designet er kjent, så den ikke blinker i feil farger. Svarer ikke serveren, vises den likevel.
-setTimeout(() => { if (!rot.dataset.tema) settTema(valgtTema); }, 1500);
+// Innholdet er skjult til serveren har svart, så ingen ser en halvferdig side. Drøyer svaret, vises siden likevel.
+setTimeout(() => { rot.dataset.klar = ''; }, 1500);

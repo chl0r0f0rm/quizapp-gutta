@@ -369,9 +369,10 @@ $('paanyttvalg').addEventListener('click', (e) => {
 $('videre').addEventListener('click', gaaVidere);
 $('lyd').addEventListener('click', () => gm('lyd', { paa: !t?.lyd }));
 $('auto').addEventListener('change', (e) => { gm('automatisk', { paa: !!e.target.value }); e.target.blur(); }); // så mellomrom styrer quizen igjen
-$('aapnetv').addEventListener('click', () => window.open(`/tv?rom=${rom}`, `quiz-tv-${rom}`, 'popup,width=1280,height=720'));
+const medTema = (sti) => `${sti}&tema=${document.documentElement.dataset.tema ?? ''}`; // så siden starter i riktig tema
+$('aapnetv').addEventListener('click', () => window.open(medTema(`/tv?rom=${rom}`), `quiz-tv-${rom}`, 'popup,width=1280,height=720'));
 // Egen fane, så quizen står klar i denne.
-$('aapnealle').addEventListener('click', () => window.open(`/sporsmal?rom=${rom}`, `quiz-sporsmal-${rom}`));
+$('aapnealle').addEventListener('click', () => window.open(medTema(`/sporsmal?rom=${rom}`), `quiz-sporsmal-${rom}`));
 // Reglene i samme design, åpnet på spillformen som er valgt.
 $('aapneregler').addEventListener('click', () => window.open(`/regler?tema=${document.documentElement.dataset.tema ?? ''}&ord=${t?.quiz.ord ?? ''}#${form}`, 'quiz-regler'));
 $('avbryt').addEventListener('click', () => { if (confirm('Avslutte quizen og gå tilbake til lobbyen? Poengene forsvinner.')) gm('avbryt'); });
@@ -411,7 +412,7 @@ addEventListener('click', (e) => { if (e.detail) document.activeElement?.closest
 $('rom').textContent = `Rom ${rom}`;
 info = await fetch(medRom('/api/info'), { headers: vertshode }).then((r) => r.json());
 if (info.borte) visStengt();
-else if (!info.vert) $('ikkevert').hidden = false;
+else if (!info.vert) { brukTema(info.quiz, 'Gamemaster – '); $('ikkevert').hidden = false; }
 else {
   $('gm').hidden = $('bunn').hidden = false;
   const vedLagring = (svar) => {

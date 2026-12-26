@@ -4,7 +4,7 @@ import { FIGUR, FLAMME } from '/figurer.js';
 import { SPOK, hjerter } from '/moduser.js';
 import { brukOrd } from '/ord.js';
 import { lagfarge, sett } from '/strom.js';
-import { holdPlass } from '/tema.js';
+import { holdPlass, settTema } from '/tema.js';
 import { TEMAER } from '/temaer.js';
 import { valgtTema } from '/valgttema.js';
 
@@ -13,7 +13,7 @@ const $ = (id) => document.getElementById(id);
 // Gamemaster sender med temaet og ordvalget, så siden er som resten av kvelden.
 const onsker = new URLSearchParams(location.search);
 brukOrd(onsker.get('ord'));
-document.documentElement.dataset.tema = valgtTema;
+settTema(valgtTema);
 const FIG = TEMAER[valgtTema].figurer;
 const figur = (i) => FIGUR[FIG[i % FIG.length]];
 
