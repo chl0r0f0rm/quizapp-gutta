@@ -15,11 +15,6 @@ main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr
 .navnefelt input::placeholder { color: #666; font-weight: 400; }
 .navnefelt select { font-size: 1.05rem; font-weight: 700; color: #111; background: #fff; border: 2px solid #111; padding: .3rem; }
 #temaer { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; }
-#temaer button { display: grid; grid-template-rows: 3.1rem auto; padding: 0; border: 3px solid #111; background-size: 130px; overflow: hidden; }
-#temaer .figur { height: 2.8rem; margin: .15rem 0; }
-#temaer span { align-self: end; background: var(--krem); color: var(--blekk); font: 700 .98rem/1.2 var(--meme); padding: .25rem .2rem; }
-#temaer button[aria-pressed=true] { outline: 5px solid #00a3ff; outline-offset: 1px; }
-#temaer button[aria-pressed=true] span::before { content: '✓ '; }
 #spillform { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 #spillform button { border: 3px solid #111; background: #fff; color: #111; padding: .3rem .6rem; font-weight: 700; }
 #spillform button[aria-pressed=true] { background: var(--blekk); color: #fff; }

@@ -75,6 +75,13 @@ button { cursor: pointer; }
 .knapp:active { border-style: inset; }
 .knapp:disabled { filter: grayscale(1); opacity: .6; cursor: not-allowed; }
 
+/* Smakebitene man velger tema med, på forsiden og i lobbyen */
+#temaer button { display: grid; grid-template-rows: 3.1rem auto; padding: 0; border: 3px solid #111; background-size: 130px; overflow: hidden; }
+#temaer .figur { height: 2.8rem; margin: .15rem 0; }
+#temaer span { align-self: end; background: var(--krem); color: var(--blekk); font: 700 .98rem/1.2 var(--meme); padding: .25rem .2rem; }
+#temaer button[aria-pressed=true] { outline: 5px solid #00a3ff; outline-offset: 1px; }
+#temaer button[aria-pressed=true] span::before { content: '✓ '; }
+
 /* Ligger over alt annet når rommet er stengt */
 #stengt { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 1rem; background: var(--rod) var(--bakgrunn) center top; }
 #stengt .ramme { max-width: 30rem; padding: 1.6rem; display: grid; justify-items: center; gap: 1rem; text-align: center; font-size: 1.1rem; }

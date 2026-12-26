@@ -1,4 +1,5 @@
 import { rensRom } from '/romkode.js';
+import { valgtTema } from '/valgttema.js';
 
 // Rommet siden hører til. Koden står i adressen: /ELG7 for deltakerne, ?rom=ELG7 for de andre skjermene.
 export const rom = rensRom(new URLSearchParams(location.search).get('rom') ?? location.pathname.slice(1));
@@ -35,7 +36,7 @@ export function visStengt() {
   if (rom) glemRom(rom);
   if (document.getElementById('stengt')) return;
   for (const d of document.querySelectorAll('dialog[open]')) d.close();
-  document.documentElement.dataset.tema ??= 'gutta';
+  document.documentElement.dataset.tema ??= valgtTema;
   document.body.insertAdjacentHTML('beforeend', `<div id="stengt" role="alert"><div class="ramme">
     <h1>Rommet er stengt</h1><p>${rom ? `Rom ${rom} er avsluttet, eller så er koden feil.` : 'Du mangler en romkode.'}</p><a class="knapp" href="/">Til forsiden</a></div></div>`);
 }

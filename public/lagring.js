@@ -1,4 +1,4 @@
-// Gamemaster bestemmer om nettleseren kan huske navn, design, tider og egne quizer til neste gang.
+// Gamemaster bestemmer om nettleseren kan huske navn, tema, tider og egne quizer til neste gang.
 // Uten et ja lagres bare det som må til for å styre rommet: nøklene i rom.js og dette svaret.
 const SVAR = 'quiz-lagring';
 const VALGFRITT = ['quiz-utseende', 'quiz-tider', 'quiz-egne-quizer'];
@@ -18,9 +18,9 @@ export function lagre(navn, verdi) {
   try { localStorage.setItem(navn, JSON.stringify(verdi)); return true; } catch { return false; }
 }
 
-const vindu = document.getElementById('lagring');
+const vindu = document.getElementById('lagring'); // finnes bare hos gamemaster
 let vedSvar = () => {};
-vindu.addEventListener('click', (e) => {
+vindu?.addEventListener('click', (e) => {
   const valg = e.target.closest('[data-lagring]')?.dataset.lagring;
   if (!valg) return;
   svaret = valg;

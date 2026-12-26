@@ -4,12 +4,12 @@ Trenger bare Node.js (nodejs.org). Ingenting annet skal installeres.
 
 ## Sånn starter du
 
-1. Dobbeltklikk `start.cmd`. Forsiden åpner seg. Trykk **Lag et rom**, så er du gamemaster. La det svarte vinduet stå åpent hele kvelden.
+1. Dobbeltklikk `start.cmd`. Forsiden åpner seg. Velg tema og trykk **Lag et rom**, så er du gamemaster. La det svarte vinduet stå åpent hele kvelden.
 2. Koble laptopen til TV-en med HDMI, og velg «Utvid» (Windows + P).
 3. Trykk **Åpne storskjermen**, dra vinduet over på TV-en og klikk én gang i det. Da får du fullskjerm og lov til å spille lyd.
 4. Trykk **Lyd på TV** i gamemaster. Lyden og musikken er av til du gjør det.
 5. Spillerne skanner QR-koden på TV-en, skriver navn og velger lyd på mobilen. Lyden kan byttes helt til quizen starter.
-6. Skriv navnet på quizen og velg design.
+6. Skriv navnet på quizen.
 7. Trykk start. `Mellomrom` går videre, `M` slår lyden av og på.
 
 Hold gamemaster-vinduet for deg selv, for der står fasiten.
@@ -42,12 +42,14 @@ Klassisk quiz og Siste spiller står tar opptil 60 spillere eller lag. De andre 
 Lobbyen tar imot 60. Er dere for mange til spillformen du har valgt, sier gamemaster-siden fra. Grensene ligger i `public/moduser.js`.
 Kjører du quizen på laptopen, må ruteren også klare så mange mobiler på en gang.
 
-## Navn og design
+## Navn og tema
 
-Designet **Samling** er nedtonet og laget for jobben. Der ligger nedtellingen langs hele bunnen av storskjermen, og bare de vanlige kategoriene er med.
+Temaet velges på forsiden, før du lager rommet. Rommet, storskjermen, mobilene, spillereglene og veiledningen følger det. Nettleseren husker temaet til neste gang når du har sagt ja til lagring. Uten et ja følger det med så lenge siden er åpen.
 
-Gamemaster velger mellom Jul med gutta, Hyttekos, Nyttårsfest, Quizshow og Påskekos før quizen starter.
-Alle skjermene bytter med en gang. Skriver du ikke noe navn, brukes det som hører til designet.
+Temaet **Samling** er nedtonet og laget for jobben. Der ligger nedtellingen langs hele bunnen av storskjermen, og bare de vanlige kategoriene er med.
+
+Du velger mellom Jul med gutta, Hyttekos, Nyttårsfest, Quizshow, Påskekos og Samling.
+Bytter du i lobbyen, bytter alle skjermene med en gang. Skriver du ikke noe navn, brukes det som hører til temaet.
 Påskekos trekker påskespørsmål, de andre trekker julespørsmål. De vanlige quizkategoriene er med i alle.
 Ved siden av navnet velger du om deltakerne er **Spillere** eller **Lag**. Det styrer ordene på alle skjermene og i spillereglene.
 Nede til høyre velger du hvor mange av kategoriene som skal være **Vanlig quiz**, fra ingen til alle.
@@ -143,7 +145,7 @@ Siden åpner seg i en egen fane, og bare gamemaster får se den. Ikke vis den p�
 ## Egne spørsmål
 
 Trykk **Egne spørsmål** hos gamemaster. Du kan lage spørsmål med fire svar, eller slider der spillerne gjetter et tall.
-Nye spørsmål kommer med først i neste runde, så lenge kategorien passer til designet.
+Nye spørsmål kommer med først i neste runde, så lenge kategorien passer til temaet.
 På Cloudflare hører de til nettleseren du lagde dem i, og følger med til neste rom du lager der. Andre ser dem ikke. På laptopen ligger de i `egne-sporsmal.json`.
 De to stedene deler ikke spørsmål, så legg dem inn der du skal spille.
 
@@ -160,7 +162,7 @@ Quizene ligger bare i nettleseren du lagde dem i.
 
 ## Lagring i nettleseren
 
-Første gang noen åpner gamemaster, spør siden om den kan lagre i nettleseren (samme regler som for cookies). Et ja gjelder egne quizer, tider og innstillinger. Et nei sletter dem, og da gjelder valgene til siden lukkes. Svaret endres nederst i vinduet der du lager egne quizer.
+Første gang noen åpner gamemaster, spør siden om den kan lagre i nettleseren (samme regler som for cookies). Et ja gjelder temaet, egne quizer, tider og innstillinger. Et nei sletter dem, og da gjelder valgene til siden lukkes. Svaret endres nederst i vinduet der du lager egne quizer.
 Nøklene til rommene lagres uansett, for uten dem kan ingen styre quizen. Deltakerne får ikke spørsmålet. Mobilen husker bare det som trengs for å komme inn igjen, og om skjermen skal snus.
 
 ## Poeng
@@ -198,7 +200,7 @@ Da når mobilene quizen over internett, og brannmuren på laptopen spiller ingen
   Slider-spørsmål har et tall som `riktig`, og `min`, `maks` og `enhet` i stedet for `feil`. `steg` bestemmer hvor store hoppene er.
 - **Meme-tekster:** `lib/reaksjoner.mjs`
 - **Hvem i rommet og tegneord:** `lib/hvem.mjs` og `lib/tegneord.mjs`
-- **Design:** navn, figurer og tekster i `public/temaer.js`, farger og skrifter i `public/temaer.css`
+- **Temaer:** navn, figurer og tekster i `public/temaer.js`, farger og skrifter i `public/temaer.css`
 - **Egne svarlyder:** legg lydfiler (wav, mp3, m4a, ogg, flac) i `team_sounds`.
   De blir Lyd 1, Lyd 2 og så videre, før de innebygde. Bare de fire første sekundene spilles.
 - **Innebygde svarlyder:** `public/lyd.js`

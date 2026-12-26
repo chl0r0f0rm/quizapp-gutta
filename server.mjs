@@ -82,13 +82,14 @@ const LEVETID = Number(process.env.QUIZ_ROMTID) || ROMTID;
 const MAKS_ROM = 50;
 const rommene = new Map(); // romkode -> { quiz, nokkel, opprettet, klokke }
 
-function lagRom(eier) {
+function lagRom(eier, utseende) {
   if (rommene.size >= MAKS_ROM) throw new Error('Det er for mange åpne rom akkurat nå. Prøv igjen senere.');
   let kode;
   do kode = nyRomkode(); while (rommene.has(kode));
   const rom = { nokkel: nyNokkel(), opprettet: Date.now() };
   const fjern = () => { clearTimeout(rom.klokke); rommene.delete(kode); };
   rom.quiz = new Quiz({ hentSporsmal, lager: lagerFor(eier), egneLyder: lydfiler(LYDMAPPER.team_sounds), adresser, hostet: HOSTET, regler: raskeRegler(Number(process.env.QUIZ_FART)), rom: kode, vedSteng: fjern });
+  if (utseende) rom.quiz.spill.settUtseende(utseende); // valgt på forsiden
   const utlop = () => {
     const vent = ventMedStenging(rom.quiz, rom.opprettet, LEVETID);
     if (vent) { rom.klokke = setTimeout(utlop, vent); return; }
@@ -145,8 +146,8 @@ const server = http.createServer(async (req, res) => {
   const sti = url.pathname;
   try {
     if (sti === '/api/rom' && req.method === 'POST') {
-      const { vertsid } = await lesKropp(req);
-      return json(res, 200, lagRom(HOSTET ? await eierAv(vertsid) : undefined));
+      const { vertsid, utseende } = await lesKropp(req);
+      return json(res, 200, lagRom(HOSTET ? await eierAv(vertsid) : undefined, utseende));
     }
     if (sti.startsWith('/api/')) {
       const rom = rommene.get(rensRom(url.searchParams.get('rom')));

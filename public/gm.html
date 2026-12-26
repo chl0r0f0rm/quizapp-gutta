@@ -25,9 +25,9 @@
 
 <main id="gm" hidden>
   <div id="venstre">
-    <section id="utseende" class="kort" aria-label="Navn og design">
+    <section id="utseende" class="kort" aria-label="Navn og tema">
       <div class="navnefelt"><label for="quiznavn">Navn på quizen</label><input id="quiznavn" maxlength="30" autocomplete="off" enterkeyhint="done"><label for="ordvalg">Deltakerne er</label><select id="ordvalg"><option value="spiller">Spillere</option><option value="lag">Lag</option></select></div>
-      <div id="temaer" role="group" aria-label="Design"></div>
+      <div id="temaer" role="group" aria-label="Tema"></div>
       <div id="spillform" role="group" aria-label="Spillform">
         <button type="button" data-form="klassisk" aria-pressed="true">Klassisk quiz</button>
         <button type="button" data-form="jeopardy" aria-pressed="false">Jeopardy</button>
@@ -131,7 +131,7 @@
 </dialog>
 <dialog id="lagring" class="kort" aria-labelledby="lagringtittel">
   <h2 id="lagringtittel">Kan vi lagre i nettleseren?</h2>
-  <p>Da husker denne nettleseren egne quizer, tider og innstillinger til neste gang. Det fungerer som informasjonskapsler (cookies). Vi bruker det ikke til sporing eller reklame.</p>
+  <p>Da husker denne nettleseren temaet, egne quizer, tider og innstillinger til neste gang. Det fungerer som informasjonskapsler (cookies). Vi bruker det ikke til sporing eller reklame.</p>
   <p>Sier du nei, slettes slikt som er lagret fra før. Nøkkelen til rommene og de egne spørsmålene dine lagres uansett, for uten den kan du ikke styre quizen.</p>
   <div class="lagringsvalg"><button type="button" class="knapp" data-lagring="ja">Ja, lagre</button><button type="button" class="knapp" data-lagring="nei">Nei, bare det nødvendige</button></div>
 </dialog>

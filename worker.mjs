@@ -4,6 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import alleSporsmal from './sporsmal.json';
 import egneLyder from './dist/team_sounds.json'; // lages av bygg.mjs
 import { Quiz, STROMHODER, raskeRegler, tolk } from './lib/quiz.mjs';
+import { rensUtseende } from './lib/spill.mjs';
 import { BORTE, ROMTID, eierAv, nyNokkel, nyRomkode, rensRom, ventMedStenging } from './lib/rom.mjs';
 
 const json = (kode, data) => Response.json(data, { status: kode, headers: { 'cache-control': 'no-store' } });
@@ -11,16 +12,16 @@ const json = (kode, data) => Response.json(data, { status: kode, headers: { 'cac
 export class QuizRom extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    this.rom = null; // { kode, nokkel, eier, opprettet }: ligger også i lageret, så rommet overlever at objektet startes på nytt
+    this.rom = null; // { kode, nokkel, eier, utseende, opprettet }: ligger også i lageret, så rommet overlever at objektet startes på nytt
     this.quiz = null;
     this.stengt = false;
     this.levetid = Number(env.QUIZ_ROMTID) || ROMTID; // kortere til testing
   }
 
   // Gir false når koden er i bruk.
-  async lagRom(kode, nokkel, eier) {
+  async lagRom(kode, nokkel, eier, utseende) {
     if (await this.ctx.storage.get('rom')) return false;
-    const rom = { kode, nokkel, eier, opprettet: Date.now() };
+    const rom = { kode, nokkel, eier, utseende, opprettet: Date.now() };
     await this.ctx.storage.put('rom', rom);
     await this.ctx.storage.setAlarm(rom.opprettet + this.levetid);
     this.stengt = false;
@@ -33,7 +34,8 @@ export class QuizRom extends DurableObject {
     this.rom = rom;
     // Egne spørsmål ligger i et fast objekt for hver gamemaster, så de er der også i neste rom og neste versjon.
     const bank = () => this.env.QUIZ.get(this.env.QUIZ.idFromName(`bank:${rom.eier}`));
-    this.quiz ??= new Quiz({
+    if (this.quiz) return rom;
+    this.quiz = new Quiz({
       hentSporsmal: () => alleSporsmal, // sjekket av bygg.mjs
       lager: { les: () => bank().bankLes(), leggTil: (s) => bank().bankLeggTil(s), slett: (id) => bank().bankSlett(id) },
       egneLyder,
@@ -43,6 +45,7 @@ export class QuizRom extends DurableObject {
       rom: rom.kode,
       vedSteng: () => this.slettRom(),
     });
+    if (rom.utseende) this.quiz.spill.settUtseende(rom.utseende); // valgt på forsiden
     return rom;
   }
 
@@ -137,12 +140,13 @@ export class QuizRom extends DurableObject {
 const romobjekt = (env, kode) => env.QUIZ.get(env.QUIZ.idFromName(`rom:${env.VERSJON.id}:${kode}`));
 
 async function lagRom(req, env) {
-  const { vertsid } = tolk(req.headers.get('content-type'), await req.text());
+  const { vertsid, utseende } = tolk(req.headers.get('content-type'), await req.text());
+  const rent = utseende && rensUtseende(utseende);
   const eier = await eierAv(vertsid);
   const nokkel = nyNokkel();
   for (let i = 0; i < 8; i++) {
     const rom = nyRomkode();
-    if (await romobjekt(env, rom).lagRom(rom, nokkel, eier)) return { rom, nokkel };
+    if (await romobjekt(env, rom).lagRom(rom, nokkel, eier, rent)) return { rom, nokkel };
   }
   throw new Error('Fant ingen ledig romkode. Prøv igjen.');
 }

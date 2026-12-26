@@ -4,17 +4,16 @@ import { FIGUR, FLAMME } from '/figurer.js';
 import { SPOK, hjerter } from '/moduser.js';
 import { brukOrd } from '/ord.js';
 import { lagfarge, sett } from '/strom.js';
-import { FORSTE_TEMA, TEMAER } from '/temaer.js';
+import { TEMAER } from '/temaer.js';
+import { valgtTema } from '/valgttema.js';
 
 const $ = (id) => document.getElementById(id);
 
-// Gamemaster sender med designet og ordvalget, så siden er som resten av kvelden.
+// Gamemaster sender med temaet og ordvalget, så siden er som resten av kvelden.
 const onsker = new URLSearchParams(location.search);
-const onsket = onsker.get('tema');
 brukOrd(onsker.get('ord'));
-const temaId = Object.hasOwn(TEMAER, onsket ?? '') ? onsket : FORSTE_TEMA;
-document.documentElement.dataset.tema = temaId;
-const FIG = TEMAER[temaId].figurer;
+document.documentElement.dataset.tema = valgtTema;
+const FIG = TEMAER[valgtTema].figurer;
 const figur = (i) => FIGUR[FIG[i % FIG.length]];
 
 // ---------- tegningene ----------

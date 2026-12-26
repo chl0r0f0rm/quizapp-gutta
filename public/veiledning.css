@@ -37,3 +37,7 @@ figure { margin: 1.2rem 0; display: grid; grid-template-columns: 1fr 3rem 1.6fr;
   nav, .tilbake { display: none; }
   section { break-inside: avoid; }
 }
+
+/* Temaene setter ramme på toppfeltet i de andre sidene. Her er det bare en overskrift. */
+main > header { border: 0 !important; }
+[data-tema=jobb] h1 { text-transform: none; }

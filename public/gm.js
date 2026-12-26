@@ -1,6 +1,6 @@
 import '/kreverrom.js';
 import { FIGUR, flamme } from '/figurer.js';
-import { brukTema, tema } from '/tema.js';
+import { brukTema, merkTema, tema, temaknapper } from '/tema.js';
 import { egneSporsmal } from '/egne.js';
 import { egneQuizer } from '/egnequizer.js';
 import { hent, lagre, lagringsvar, sporOmLagring } from '/lagring.js';
@@ -135,17 +135,19 @@ function folk() {
     <p class="hjelp"><kbd>Mellomrom</kbd> går videre. <kbd>M</kbd> slår lyden på TV-en av og på.</p>`;
 }
 
-// ---------- navn og design ----------
-// Nettleseren husker valget, for serveren glemmer det når den starter på nytt.
+// ---------- navn og tema ----------
+// Rommet lages med temaet fra forsiden. Endres det her, husker nettleseren det til neste rom.
 const HUSK = 'quiz-utseende';
-$('temaer').innerHTML = Object.entries(TEMAER).map(([id, x]) => `<button type="button" data-tema="${id}">${FIGUR[x.figurer[0]]}<span>${x.navn}</span></button>`).join('');
+$('temaer').innerHTML = temaknapper();
+let sist = null; // det som gjelder i rommet, med valg serveren ikke har svart på ennå
 function velgUtseende(valg) {
   gm('utseende', valg);
-  lagre(HUSK, { tema: t.quiz.tema, navn: t.quiz.eget, ord: t.quiz.ord, ...valg });
+  sist = { ...sist, ...valg };
+  lagre(HUSK, sist);
 }
+// Serveren er ny for siden. Har den startet på nytt, får rommet tilbake det som gjaldt.
 function hentUtseende() {
-  if (t.quiz.valgt) return;
-  const valg = hent(HUSK);
+  const valg = sist ?? (t.quiz.valgt ? null : hent(HUSK));
   if (valg) gm('utseende', valg);
 }
 $('temaer').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) velgUtseende({ tema: b.dataset.tema }); });
@@ -156,7 +158,7 @@ function tegnUtseende() {
   const nyttDesign = brukTema(t.quiz, 'Gamemaster – ');
   if (nyttDesign || $('ordvalg').value !== t.quiz.ord) { $('ordvalg').value = t.quiz.ord; fyllValg(); }
   $('utseende').hidden = $('egnekort').hidden = t.fase !== 'lobby';
-  for (const b of $('temaer').children) b.setAttribute('aria-pressed', b.dataset.tema === t.quiz.tema);
+  merkTema($('temaer'), t.quiz.tema);
   $('quiznavn').placeholder = tema.quiz;
   if (document.activeElement !== $('quiznavn')) $('quiznavn').value = t.quiz.eget;
 }
@@ -407,7 +409,7 @@ else {
   $('gm').hidden = $('bunn').hidden = false;
   const vedLagring = (svar) => {
     if (svar === 'ja') { // ta vare på det som alt er valgt
-      if (t?.quiz.valgt) lagre(HUSK, { tema: t.quiz.tema, navn: t.quiz.eget, ord: t.quiz.ord });
+      if (t?.quiz.valgt) lagre(HUSK, sist);
       lagre(HUSK_TIDER, egneTider);
     }
     quizer.lagreAlt();
@@ -426,7 +428,7 @@ else {
   if (!lagringsvar()) sporOmLagring(vedLagring);
   egneSporsmal({ sett: (ny) => { info = ny; quizer.nyInfo(ny); fyllValg(); tegn(); }, hode: vertshode, info });
   lytt(`/api/strom?rolle=gm&nokkel=${encodeURIComponent(nokkel)}`, {
-    vedTilstand: (ny) => { const nyServer = t?.okt !== ny.okt; ny.historikk ??= t?.historikk ?? {}; t = ny; tegn(); if (nyServer) hentUtseende(); },
+    vedTilstand: (ny) => { const nyServer = t?.okt !== ny.okt; ny.historikk ??= t?.historikk ?? {}; t = ny; tegn(); if (nyServer) hentUtseende(); sist = { tema: t.quiz.tema, navn: t.quiz.eget, ord: t.quiz.ord }; },
     vedStrek: (d) => modus.lerret.motta(d),
     vedBrudd: (brutt) => melding(brutt ? 'Mistet kontakten med quizen. Prøver igjen …' : ''),
   });
