@@ -197,6 +197,23 @@ const rutevalg = () => `<div class="ruter">${t.jeopardy.brett.map((k, i) => `<se
 const buzzer = (aapen) => `<button id="buzzer" ${aapen ? '' : 'disabled'}><span class="meme">${aapen ? 'Buzz!' : 'Vent …'}</span></button>`;
 const skjema = () => `<form id="skriv" data-runde="${t.runde}"><label for="skrevet">Svaret {deres|ditt}</label><input id="skrevet" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" required><button class="knapp">Send svaret</button></form>`;
 
+// Mange hamrer på buzzeren, og svarene kommer på samme sted. Etter et buzz er de derfor låst til fingeren har vært rolig litt.
+// Ellers velger neste trykk et svar av seg selv.
+const RO = { minst: 600, stille: 450 }; // ms etter at svarene kom, og etter det siste trykket
+let laas = null; // { runde, til, ur }. til er null fra buzzet til svarene kommer
+let gammeltTrykk = false; // fingeren traff skjermen før svarene åpnet
+// naar er tida fingeren traff skjermen. En treg mobil kan behandle trykket lenge etterpå, når låsen alt har åpnet.
+const svarLaast = (naar = performance.now()) => laas?.runde === t.runde && laas.til !== null && naar < laas.til;
+function hold(til) {
+  laas.til = Math.max(laas.til ?? 0, til);
+  clearTimeout(laas.ur);
+  laas.ur = setTimeout(tegn, laas.til - performance.now() + 5);
+}
+function svarvalg() {
+  if (laas?.runde === t.runde && laas.til === null) hold(performance.now() + RO.minst);
+  return svarLaast() ? ['Løft fingeren, så åpner svarene', valgknapper(true)] : ['Hva svarer {dere|du}?', valgknapper(false)];
+}
+
 // Bondesjakk: brettet. Bare laget som har tur, kan trykke.
 const rutenavn = (navn) => (t.jeopardy.side > 3 ? smalt : delbar)(navn);
 const sjakkvalg = (kan) => `<div class="sjakkvalg${t.jeopardy.side > 3 ? ' tett' : ''}" style="--side:${t.jeopardy.side}">${t.jeopardy.ruter.map((r, i) => (r.eier
@@ -219,7 +236,7 @@ function sjakkInnhold() {
     case 'prov':
       if (meg.svarer) {
         const topp = s.bommet.length ? '{Dere|Du} var først!' : '{Deres|Din} tur!';
-        return j.skriv ? [topp, 'Skriv svaret', skjema()] : [topp, 'Hva svarer {dere|du}?', valgknapper(false)];
+        return j.skriv ? [topp, 'Skriv svaret', skjema()] : [topp, ...svarvalg()];
       }
       return [`${trygg(s.svarer?.navn ?? '')} svarer`, meg.brukt ? '{Dere|Du} har brukt forsøket' : 'Er svaret feil, kan {dere|du} stjele ruta', meg.brukt ? bilde(s.svarer?.figur ?? meg.figur) : buzzer(false)];
     case 'fasit':
@@ -243,7 +260,7 @@ function jeopardyInnhold() {
       if (meg.brukt) return ['Feil svar', `${deres}. Nå får de andre prøve`, bilde(tema.reaksjon.feil.at(-1))];
       return ['Kan {dere|du} den?', `Riktig gir +${s.verdi}, feil gir −${s.verdi}`, buzzer(buzzet !== t.runde)];
     case 'prov':
-      if (meg.svarer) return j.skriv ? ['{Dere|Du} var først!', 'Skriv svaret', skjema()] : ['{Dere|Du} var først!', 'Hva svarer {dere|du}?', valgknapper(false)];
+      if (meg.svarer) return j.skriv ? ['{Dere|Du} var først!', 'Skriv svaret', skjema()] : ['{Dere|Du} var først!', ...svarvalg()];
       return [s.svarer ? `${trygg(s.svarer.navn)} svarer` : '', meg.brukt ? '{Dere|Du} har brukt forsøket' : 'Er svaret feil, kan {dere|du} buzze', bilde(s.svarer?.figur ?? meg.figur)];
     case 'dom': return [meg.svarer ? 'Levert!' : `${trygg(s.svarer?.navn ?? '')} har svart`, `«${trygg(s.skrevet)}». <br>Gamemaster dømmer`, bilde(s.svarer?.figur ?? meg.figur)];
     case 'fasit': {
@@ -260,11 +277,17 @@ function buzz() {
   if (t?.fase !== 'buzz' || t.meg.brukt || buzzet === t.runde) return;
   const { nr, runde } = t;
   buzzet = runde;
+  laas = { runde, til: null };
   if (!ROLIG.matches) navigator.vibrate?.(40);
   send('buzz', { id, nr, runde }, {}, 3).catch(() => {}).finally(() => setTimeout(() => { if (buzzet === runde) { buzzet = null; tegn(); } }, 400));
 }
 // Trykket teller idet fingeren treffer, ikke når den slippes.
-$('flate').addEventListener('pointerdown', (e) => { if (e.target.closest('#buzzer')) buzz(); });
+$('flate').addEventListener('pointerdown', (e) => {
+  const paaBuzzer = !!e.target.closest('#buzzer');
+  gammeltTrykk = paaBuzzer || svarLaast(e.timeStamp);
+  if (paaBuzzer) buzz();
+  else if (gammeltTrykk) { hold(e.timeStamp + RO.stille); tegn(); }
+});
 
 function sendSkrevet() {
   const tekst = $('skrevet')?.value.trim();
@@ -377,7 +400,7 @@ $('flate').addEventListener('click', (e) => {
   }
   if (e.target.closest('#buzzer')) return buzz(); // for tastatur og skjermleser
   const knapp = e.target.closest('[data-svar]');
-  if (knapp) lever(Number(knapp.dataset.svar));
+  if (knapp && !svarLaast() && !(e.detail && gammeltTrykk)) lever(Number(knapp.dataset.svar));
 });
 
 function lever(valg) {

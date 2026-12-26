@@ -185,3 +185,70 @@ a.knapp { text-decoration: none; }
 #gjettene .riktig { background: #c9ffbd; }
 #gjettene .nesten { background: #ffeaa0; }
 #gjettene button { flex: none; border: 2px solid #111; background: #0a5c00; color: #fff; font-weight: 700; padding: .2rem .5rem; }
+
+/* Egne quizer: kategoriene til venstre, rekka til høyre. Bare listene ruller. */
+#quizer { width: min(66rem, 94vw); height: min(50rem, 92dvh); max-height: 92dvh; overflow: hidden; }
+#quizskjema { height: 100%; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; gap: .7rem; }
+#quizskjema p { margin: 0; line-height: 1.4; }
+#quizliste { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 5.6rem; overflow: auto; }
+.quiznavn { display: flex; align-items: center; gap: .7rem; }
+.quiznavn input { flex: 1; min-width: 0; font-size: 1.1rem; }
+.quizdeler { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.quizdeler section { min-height: 0; display: flex; flex-direction: column; gap: .5rem; }
+.delhode { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 2.3rem; }
+.delhode h3 { margin: 0; }
+.delhode input { width: 11rem; min-width: 0; }
+#alleliste, #quizrekke { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 0 .3rem 0 0; display: grid; gap: .3rem; align-content: start; user-select: none; }
+#alleliste button { width: 100%; display: flex; align-items: center; gap: .5rem; text-align: left; cursor: grab; }
+#alleliste button:disabled { cursor: default; }
+#alleliste small { flex: none; font-weight: 400; }
+#quizrekke > li { display: flex; align-items: center; gap: .4rem; }
+#quizrekke > li:not(.plass) { cursor: grab; }
+#quizrekke b { min-width: 1.6em; text-align: right; font-variant-numeric: tabular-nums; }
+#quizrekke button { flex: none; width: 2rem; height: 2rem; padding: 0; line-height: 1; }
+#quizrekke button:disabled { visibility: hidden; }
+#quizskjema .navn { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#quizskjema .navn small { display: block; }
+.tak { flex: none; touch-action: none; cursor: grab; font-size: 1.15rem; line-height: 1; }
+#quizer.drar, #quizer.drar * { cursor: grabbing !important; }
+.dras { opacity: .35; }
+#quizrekke .plass { height: 2.6rem; }
+.skygge { position: fixed; z-index: 5; left: 0; top: 0; pointer-events: none; }
+.quizbunn { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; }
+.quizbunn p:first-child { font-size: .92rem; }
+#quizsvar { flex: 1; min-width: 12rem; text-align: right; }
+#endrelagring { border: 0; background: none; padding: 0; color: inherit; text-decoration: underline; }
+#lagring { width: min(36rem, 94vw); }
+#lagring p { line-height: 1.5; }
+.lagringsvalg { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.2rem; }
+.lagringsvalg button { font-size: 1.15rem; }
+#egenquiz { max-width: 13rem; }
+@media (max-width: 800px) {
+  #quizer { height: auto; overflow: auto; }
+  #quizskjema { height: auto; grid-template-rows: none; }
+  .quizdeler { grid-template-columns: minmax(0, 1fr); }
+  #alleliste, #quizrekke { flex: none; max-height: 40dvh; }
+  .quiznavn { flex-wrap: wrap; }
+  .quiznavn input { flex-basis: 14rem; }
+  #quizsvar { text-align: left; }
+  .lagringsvalg { grid-template-columns: 1fr; }
+}
+#quizer, #lagring { color: var(--blekk); font-family: var(--brod); }
+#quizer::backdrop, #lagring::backdrop { background: rgb(0 0 0 / .7); }
+#quizskjema input { color: #111; background: #fff; border: 2px solid #111; padding: .35rem .6rem; }
+#quizskjema ::placeholder { color: #666; }
+.quiznavn { font-weight: 700; }
+.delhode h3 { font: 900 1.15rem/1.1 var(--meme); text-transform: uppercase; }
+#quizliste button { border: 3px solid #111; background: #fff; color: #111; padding: .3rem .6rem; font-weight: 700; }
+#quizliste button[aria-pressed=true] { background: var(--blekk); color: #fff; }
+#alleliste button, #quizrekke > li, .skygge { min-height: 2.6rem; background: #fff; color: #111; border: 2px solid #111; padding: .25rem .6rem; font-weight: 700; }
+#alleliste button:disabled { background: #ddd; color: #555; border-color: #999; }
+#alleliste .gruppe { margin-top: .4rem; font-weight: 700; }
+#quizrekke > li.borte { background: #ffd3d8; }
+#quizrekke button { border: 2px outset #bbb; background: #eee; color: #111; font-weight: 700; }
+#quizrekke button.ut { background: var(--rod); color: #fff; }
+#quizrekke > li.plass { background: none; border: 3px dashed #00a3ff; }
+#quizdel { background: #fff3b8; border: 2px solid #111; padding: .5rem; }
+.skygge { display: flex; align-items: center; padding-left: 2.2rem; box-shadow: 6px 6px 0 rgb(0 0 0 / .4); }
+#quizsvar { font-weight: 700; color: #0a5c00; }
+#quizsvar.feil { color: #b00015; }

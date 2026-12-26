@@ -41,6 +41,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .valg button:nth-child(even) svg { animation-delay: -.3s; }
 .valg button:active { border-style: inset; background: var(--neon); }
 .valg.laast button { opacity: .75; filter: grayscale(.7); }
+.valg.laast button { pointer-events: none; } /* trykket går til flaten bak, så deltaker.js merker at noen fortsatt hamrer */
 @keyframes dingle { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 
 .lyder { width: 100%; height: 100%; max-width: 34rem; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); grid-auto-rows: minmax(3.2rem, auto); align-content: start; gap: .5rem; padding: .3rem; }

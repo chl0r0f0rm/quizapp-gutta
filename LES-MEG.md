@@ -147,6 +147,22 @@ Nye spørsmål kommer med først i neste runde, så lenge kategorien passer til 
 På Cloudflare hører de til nettleseren du lagde dem i, og følger med til neste rom du lager der. Andre ser dem ikke. På laptopen ligger de i `egne-sporsmal.json`.
 De to stedene deler ikke spørsmål, så legg dem inn der du skal spille.
 
+## Egne quizer
+
+Trykk **Egne quizer** hos gamemaster for å velge kategoriene selv. Dra dem over til høyre i den rekkefølgen du vil ha dem, gi quizen et navn og lagre. Du kan også trykke på kategoriene og flytte dem med pilene.
+Før start velger du quizen under **Quiz** nede til høyre. Velger du **Tilfeldige kategorier**, trekkes de som før.
+
+- **Klassisk quiz:** Alle kategoriene er med, i din rekkefølge. Spørsmålene i hver kategori trekkes fortsatt tilfeldig.
+- **Jeopardy:** De 6 første kategoriene kommer på brettet. Quizen trenger minst 2.
+- **Bondesjakk:** Ruta øverst til venstre får den første kategorien. Quizen trenger minst 9, eller 16 og 25 for de større brettene.
+
+Quizene ligger bare i nettleseren du lagde dem i.
+
+## Lagring i nettleseren
+
+Første gang noen åpner gamemaster, spør siden om den kan lagre i nettleseren (samme regler som for cookies). Et ja gjelder egne quizer, tider og innstillinger. Et nei sletter dem, og da gjelder valgene til siden lukkes. Svaret endres under **Egne quizer**.
+Nøklene til rommene lagres uansett, for uten dem kan ingen styre quizen. Deltakerne får ikke spørsmålet. Mobilen husker bare det som trengs for å komme inn igjen, og om skjermen skal snus.
+
 ## Poeng
 
 Riktig svar gir alltid 50 poeng, og opptil 100 tidspoeng oppå. Tidspoengene faller fort de første sekundene og flater så ut: med 20 sekunder svartid er et riktig svar verdt 150 med en gang, rundt 95 etter fire sekunder og 65 etter åtte. Feil svar gir 0.

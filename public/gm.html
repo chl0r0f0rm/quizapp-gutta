@@ -18,6 +18,7 @@
     <button id="aapneregler" class="knapp liten">Spilleregler</button>
     <a href="/veiledning" target="quiz-veiledning" class="knapp liten">Hjelp</a>
     <button id="aapneegne" class="knapp liten" hidden>Egne spørsmål</button>
+    <button id="aapnequizer" class="knapp liten" hidden>Egne quizer</button>
     <button id="aapnetv" class="knapp liten">Åpne storskjermen</button>
     <button id="lyd" class="knapp liten" aria-pressed="false">Lyd på TV: av</button>
   </nav>
@@ -60,6 +61,7 @@
   <button id="aapnepaanytt" class="knapp liten" hidden>Spill på nytt</button>
   <span id="melding" role="status"></span>
   <span id="valgene">
+    <label id="egenvalg" hidden>Quiz <select id="egenquiz"></select></label>
     <label id="antallvalg"><span id="antallnavn">Spørsmål</span> <select id="antall"></select></label>
     <label>Kategorier <select id="kategorier"></select></label>
     <label>Vanlig quiz <select id="vanlige"></select></label>
@@ -101,6 +103,32 @@
     </form>
     <section aria-label="Lagrede spørsmål"><p id="egneantall"></p><ul id="egneliste"></ul></section>
   </div>
+</dialog>
+<dialog id="quizer" class="kort" aria-labelledby="quizertittel">
+  <form id="quizskjema" autocomplete="off">
+    <div class="dialoghode"><h2 id="quizertittel">Egne quizer</h2><button type="button" id="lukkquizer" class="knapp liten">Lukk</button></div>
+    <div id="quizliste" role="group" aria-label="Lagrede quizer"></div>
+    <label class="quiznavn">Hva skal quizen hete? <input id="quizsettnavn" maxlength="30" enterkeyhint="done"></label>
+    <div class="quizdeler">
+      <section id="alledel" aria-labelledby="alletittel">
+        <div class="delhode"><h3 id="alletittel">Kategorier</h3><input type="search" id="kategorisok" placeholder="Søk" aria-label="Søk i kategoriene"></div>
+        <ul id="alleliste"></ul>
+      </section>
+      <section id="quizdel" aria-labelledby="rekketittel">
+        <div class="delhode"><h3 id="rekketittel">I quizen <span id="quizantall"></span></h3></div>
+        <p id="quiztom">Dra kategorier hit, eller trykk på dem. De kommer i den rekkefølgen du legger dem.</p>
+        <ol id="quizrekke"></ol>
+      </section>
+    </div>
+    <p id="quizpasser"></p>
+    <div class="quizbunn"><p><span id="lagringsstatus"></span> <button type="button" id="endrelagring">Endre</button></p><p id="quizsvar" role="status"></p><button type="button" id="slettquiz" class="knapp liten" hidden>Slett</button><button class="knapp">Lagre quizen</button></div>
+  </form>
+</dialog>
+<dialog id="lagring" class="kort" aria-labelledby="lagringtittel">
+  <h2 id="lagringtittel">Kan vi lagre i nettleseren?</h2>
+  <p>Da husker denne nettleseren egne quizer, tider og innstillinger til neste gang. Det fungerer som informasjonskapsler (cookies). Vi bruker det ikke til sporing eller reklame.</p>
+  <p>Sier du nei, slettes slikt som er lagret fra før. Nøkkelen til rommene og de egne spørsmålene dine lagres uansett, for uten den kan du ikke styre quizen.</p>
+  <div class="lagringsvalg"><button type="button" class="knapp" data-lagring="ja">Ja, lagre</button><button type="button" class="knapp" data-lagring="nei">Nei, bare det nødvendige</button></div>
 </dialog>
 <script type="module" src="/gm.js"></script>
 </body>
