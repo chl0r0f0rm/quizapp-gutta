@@ -4,6 +4,7 @@ import { FIGUR, FLAMME } from '/figurer.js';
 import { SPOK, hjerter } from '/moduser.js';
 import { brukOrd } from '/ord.js';
 import { lagfarge, sett } from '/strom.js';
+import { holdPlass } from '/tema.js';
 import { TEMAER } from '/temaer.js';
 import { valgtTema } from '/valgttema.js';
 
@@ -179,6 +180,10 @@ sett($('regler'), FORMER.filter((f) => !f.skjult).map((f) => `<section id="${f.i
   <ol class="steg">${f.steg.map(([bilde, tittel, tekst]) => `<li><div class="bilde" aria-hidden="true">${BILDE[bilde]()}</div><h3>${tittel}</h3><p>${tekst}</p></li>`).join('')}</ol>
   ${f.poeng ? `<p class="poengsum">${f.poeng}</p>` : ''}
 </section>`).join(''));
+
+const hold = () => holdPlass('header h1, #meny a', 'header p, #regler h2, .inn, .steg h3, .steg p, .poengsum');
+hold();
+addEventListener('resize', hold);
 
 // Spillformen man leser om, er markert i menyen.
 const lenker = [...document.querySelectorAll('#meny a')];

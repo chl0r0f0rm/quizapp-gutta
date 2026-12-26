@@ -1,4 +1,4 @@
-# Julequizen
+# Kvisster
 
 Trenger bare Node.js (nodejs.org). Ingenting annet skal installeres.
 
@@ -201,6 +201,7 @@ Da når mobilene quizen over internett, og brannmuren på laptopen spiller ingen
 - **Meme-tekster:** `lib/reaksjoner.mjs`
 - **Hvem i rommet og tegneord:** `lib/hvem.mjs` og `lib/tegneord.mjs`
 - **Temaer:** navn, figurer og tekster i `public/temaer.js`, farger og skrifter i `public/temaer.css`
+- **Like mål i alle temaene:** et tema bytter farger, skrifter, hjørner og typen kant, men ikke kantbredder, linjehøyder eller avstander. `--ms` gjør brede skrifter mindre, og `holdPlass` i `public/tema.js` gir tekster og knapper plassen de trenger i det bredeste temaet. Da ligger siden stille når temaet byttes
 - **Egne svarlyder:** legg lydfiler (wav, mp3, m4a, ogg, flac) i `team_sounds`.
   De blir Lyd 1, Lyd 2 og så videre, før de innebygde. Bare de fire første sekundene spilles.
 - **Innebygde svarlyder:** `public/lyd.js`

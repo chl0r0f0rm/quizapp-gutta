@@ -1,5 +1,5 @@
 // Forsiden: lag et rom og bli gamemaster, eller gå inn i et rom som finnes.
-import { merkTema, settTema, temaknapper, tittel } from '/tema.js';
+import { holdPlass, merkTema, settTema, temaknapper, tittel } from '/tema.js';
 import { valgtTema } from '/valgttema.js';
 import { hent, lagre } from '/lagring.js';
 import { rensRom } from '/romkode.js';
@@ -14,7 +14,7 @@ const HUSK = 'quiz-utseende'; // samme lager som gamemaster bruker, så navnet p
 let tema = valgtTema;
 function visTema() {
   settTema(tema);
-  $('logo').innerHTML = tittel('Julequizen');
+  $('logo').innerHTML = tittel('Kvisster');
   merkTema($('temaer'), tema);
 }
 $('temaer').innerHTML = temaknapper();
@@ -40,6 +40,9 @@ if (tv) {
   $('tiltv').textContent = 'Skal du heller spille eller lage et rom?';
   $('tiltv').href = '/';
 }
+const hold = () => holdPlass('nav a, #versjon', 'section label, section h3, section p:not(.feil)');
+hold();
+addEventListener('resize', hold);
 
 $('lag').addEventListener('click', async () => {
   $('lagfeil').textContent = '';

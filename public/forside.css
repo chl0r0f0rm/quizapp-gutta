@@ -1,12 +1,14 @@
 /* Forsiden der man lager eller går inn i et rom. */
 body { height: auto; min-height: 100dvh; background-size: 320px; }
 main { width: min(100%, 62rem); margin: 0 auto; padding: .8rem 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem 1.6rem; align-items: start; }
-#topp { grid-column: 1 / -1; position: relative; width: min(100%, 34rem); margin: 0 auto; transform: rotate(-2deg); }
+#topp { grid-column: 1 / -1; position: relative; width: min(100%, 34rem); margin: 1.1rem auto 0; transform: rotate(-2deg); }
 #logo { margin: 0; }
 #versjon { position: absolute; right: 0; bottom: -1rem; padding: .15rem .5rem; background: var(--gull); color: var(--blekk); border: 2px solid #111; font: 700 1rem/1.2 var(--komisk); }
 section { padding: 1rem 1.3rem; display: grid; gap: .7rem; }
 section p { margin: 0; line-height: 1.45; }
-h2 { margin: 0; font: 900 1.9rem/1.05 var(--meme); text-transform: uppercase; color: var(--rod); }
+/* Alltid én linje: på smale skjermer må de brede skriftene ned i størrelse. */
+section { container-type: inline-size; }
+h2 { margin: 0; font: 900 min(1.9rem, 11.5cqi * var(--ms))/2rem var(--meme); white-space: nowrap; text-transform: uppercase; color: var(--rod); }
 h3 { margin: .2rem 0 -.3rem; font: 700 1.1rem/1.3 var(--komisk); }
 /* Tre i bredden, og to der navnene ellers blir kuttet */
 #temaer { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(6.8rem, 30%), 1fr)); gap: .6rem; margin-bottom: .3rem; }

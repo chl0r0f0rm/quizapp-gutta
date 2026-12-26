@@ -26,12 +26,13 @@ html[data-tema] { background: none; }
   --f0: #a3271b; --f1: #3f6b2f; --f2: #245a86; --f3: #6d3a6b;
   --knapp: linear-gradient(#e9b674, #cf8f46 45%, #b97732);
   --knappkant: #8a5426;
-  --duk: repeating-linear-gradient(0deg, rgb(156 47 31 / .6) 0 .35em, transparent 0 .7em) border-box, repeating-linear-gradient(90deg, rgb(156 47 31 / .6) 0 .35em, transparent 0 .7em) border-box, #fff border-box;
+  --duk: repeating-linear-gradient(0deg, rgb(156 47 31 / .6) 0 .25em, transparent 0 .5em) border-box, repeating-linear-gradient(90deg, rgb(156 47 31 / .6) 0 .25em, transparent 0 .5em) border-box, #fff border-box;
 }
 html[data-tema=hytta] body { font-variant-numeric: lining-nums; }
-html[data-tema=hytta] .ramme { border: .7em solid transparent; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--duk); box-shadow: 0 0 0 .15em var(--morkrod), .3em .5em .6em rgb(0 0 0 / .5); }
-html[data-tema=hytta] .kort { border: 11px solid transparent; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--duk); }
-html[data-tema=hytta] .meme { text-transform: none; line-height: 1.1; }
+html[data-tema=hytta] .ramme { border-style: solid; border-color: transparent; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--duk); box-shadow: 0 0 0 .15em var(--morkrod), .3em .5em .6em rgb(0 0 0 / .5); }
+html[data-tema=hytta] .bli h2 { font-size: calc(var(--u) * 3.7); }
+html[data-tema=hytta] .kort { border-style: solid; border-color: transparent; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--duk); }
+html[data-tema=hytta] .meme { text-transform: none; }
 html[data-tema=hytta] :is(header, footer, #klikk, .stripe, #scene .tid) { border-style: solid; border-color: #8a5426; }
 html[data-tema=hytta] .lapp { border-style: solid; border-color: #f0dcae; border-radius: .25em; }
 html[data-tema=hytta] .knapp { text-shadow: 0 1px 0 rgb(255 255 255 / .45); }
@@ -64,8 +65,8 @@ html[data-tema=hytta] #reaksjon .straaler { animation-duration: 40s; }
   --knapp: linear-gradient(#fff1c4, #f2c14e 50%, #d39a2a);
   --knappkant: #a87417;
 }
-html[data-tema=nyttar] .ramme { border: .5em double #b8831f; box-shadow: 0 0 0 .25em var(--blekk), 0 0 0 .4em var(--gull), 0 .5em 1.2em rgb(0 0 0 / .6); }
-html[data-tema=nyttar] .kort { border: 6px double #b8831f; }
+html[data-tema=nyttar] .ramme { border-style: double; border-color: #b8831f; box-shadow: 0 0 0 .25em var(--blekk), 0 0 0 .4em var(--gull), 0 .5em 1.2em rgb(0 0 0 / .6); }
+html[data-tema=nyttar] .kort { border-style: double; border-color: #b8831f; }
 html[data-tema=nyttar] :is(header, footer, #klikk, .stripe, #scene .tid) { border-style: double; }
 html[data-tema=nyttar] .lapp { border-style: solid; border-color: var(--gull); }
 html[data-tema=nyttar] #reaksjon.riktig { --a: #1a2360; --b: #c98a1e; }
@@ -94,8 +95,8 @@ html[data-tema=nyttar] #reaksjon.ingen { --a: #0b1030; --b: #1a2360; }
   --knapp: linear-gradient(#f9d26c, #f7b23b);
   --knappkant: #c0390f;
 }
-html[data-tema=show] .ramme { border: .55em dotted #fff0b8; border-radius: 1.4em; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--rod) border-box; box-shadow: 0 0 0 .25em var(--blekk), 0 .5em 0 .25em rgb(0 0 0 / .4); }
-html[data-tema=show] .kort { border: 8px dotted #fff0b8; border-radius: 18px; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--rod) border-box; box-shadow: 0 0 0 3px var(--blekk); }
+html[data-tema=show] .ramme { border-style: dotted; border-color: #fff0b8; border-radius: 1.4em; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--rod) border-box; box-shadow: 0 0 0 .25em var(--blekk), 0 .5em 0 .25em rgb(0 0 0 / .4); }
+html[data-tema=show] .kort { border-style: dotted; border-color: #fff0b8; border-radius: 18px; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--rod) border-box; box-shadow: 0 0 0 3px var(--blekk); }
 html[data-tema=show] .meme { text-transform: none; }
 html[data-tema=show] :is(header, footer, #klikk, .stripe, #scene .tid) { border-style: solid; }
 html[data-tema=show] .lapp { border-style: solid; border-color: #fff3d6; border-radius: 1em; }
@@ -128,10 +129,10 @@ html[data-tema=show] #reaksjon.ingen { --a: #0b4a4a; --b: #0b6b6b; }
   --knappkant: #a3286a;
   --stripet: repeating-linear-gradient(115deg, #ffd21f 0 .7em, #a3286a 0 1.4em, #7fe0c3 0 2.1em, #6b2fa0 0 2.8em);
 }
-html[data-tema=paske] .ramme { border: .6em solid transparent; border-radius: 2.2em 2.2em 1.4em 1.4em; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--stripet) border-box; box-shadow: 0 0 0 .25em var(--blekk), 0 .5em 0 .25em rgb(0 0 0 / .4); }
-html[data-tema=paske] .kort { border: 9px solid transparent; border-radius: 22px; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--stripet) border-box; box-shadow: 0 0 0 3px var(--blekk); }
+html[data-tema=paske] .ramme { border-style: solid; border-color: transparent; border-radius: 2.2em 2.2em 1.4em 1.4em; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--stripet) border-box; box-shadow: 0 0 0 .25em var(--blekk), 0 .5em 0 .25em rgb(0 0 0 / .4); }
+html[data-tema=paske] .kort { border-style: solid; border-color: transparent; border-radius: 22px; background: linear-gradient(var(--krem), var(--krem)) padding-box, var(--stripet) border-box; box-shadow: 0 0 0 3px var(--blekk); }
 html[data-tema=paske] .meme { text-transform: none; }
-html[data-tema=paske] #beskjed small { font: 700 max(1rem, .62em)/1.2 var(--brod); }
+html[data-tema=paske] #beskjed small { font-family: var(--brod); font-weight: 700; }
 html[data-tema=paske] :is(header, footer, #klikk, .stripe, #scene .tid) { border-style: solid; }
 html[data-tema=paske] .lapp { border-style: solid; border-color: #fffbe0; border-radius: 1em; }
 html[data-tema=paske] .svarene li { border-radius: 1.6em; border-style: solid; }
@@ -162,25 +163,26 @@ html[data-tema=paske] :is(#reaksjon .midt .figur, .kategori .par .figur, .slutt 
   --knapp: #d9a441;
   --knappkant: #d9a441;
 }
-html[data-tema=jobb] .meme { text-transform: none; font-weight: 700; letter-spacing: 0; -webkit-text-stroke: 0; line-height: 1.15; }
+html[data-tema=jobb] .meme { text-transform: none; font-weight: 700; letter-spacing: 0; -webkit-text-stroke: 0; }
 html[data-tema=jobb] :is(h2, .knapp, .bli h2, #stilling h2) { text-transform: none; letter-spacing: 0; font-weight: 700; }
-html[data-tema=jobb] .ramme { border: 0; border-radius: .7em; box-shadow: 0 .15em .7em rgb(0 0 0 / .22); }
-html[data-tema=jobb] .kort { border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgb(0 0 0 / .22); }
+/* Kantene er usynlige, men tar like mye plass som i de andre temaene. */
+html[data-tema=jobb] .ramme { border-style: solid; border-color: transparent; border-radius: .7em; box-shadow: 0 .15em .7em rgb(0 0 0 / .22); }
+html[data-tema=jobb] .kort { border-style: solid; border-color: transparent; border-radius: 12px; box-shadow: 0 2px 10px rgb(0 0 0 / .22); }
 html[data-tema=jobb] .knapp { border-style: solid; }
-html[data-tema=jobb] :is(header, footer) { border-width: 0; }
-html[data-tema=jobb] :is(.stripe, #klikk, .lapp) { border: 0; border-radius: .4em; }
+html[data-tema=jobb] :is(header, footer) { border-style: solid; border-color: transparent; }
+html[data-tema=jobb] :is(.stripe, #klikk, .lapp) { border-style: solid; border-color: transparent; border-radius: .4em; }
 html[data-tema=jobb] .stripe { background: var(--blekk); }
 html[data-tema=jobb] .stripe.klar { background: var(--gronn); }
 html[data-tema=jobb] :is(.svarene li, .skrevet, .brett .rute, .sjakk .celle) { border-color: transparent; border-style: solid; border-radius: .35em; text-shadow: none; }
-html[data-tema=jobb] .svarene b { border: 0; font-weight: 700; }
-html[data-tema=jobb] .rad { border: 0; border-bottom: 1px solid #d5dcdc; border-radius: 0; background: none; }
+html[data-tema=jobb] .svarene b { border-color: transparent; font-weight: 700; }
+html[data-tema=jobb] .rad { border-color: transparent; box-shadow: 0 1px #d5dcdc; border-radius: 0; background: none; }
 html[data-tema=jobb] .rad.svart { background: #dcebe3; }
-html[data-tema=jobb] .gjest { border: 0; border-radius: .5em; transform: none; background: var(--krem); }
+html[data-tema=jobb] .gjest { border-color: transparent; border-radius: .5em; transform: none; background: var(--krem); }
 html[data-tema=jobb] :is(.bli, .tomt, .kategori .lapp, .sjakkord, .tavle .meme) { transform: none; }
-html[data-tema=jobb] .tomt { border: 0; border-radius: .4em; background: var(--blekk); color: #fff; }
+html[data-tema=jobb] .tomt { border-style: solid; border-color: transparent; border-radius: .4em; background: var(--blekk); color: #fff; }
 html[data-tema=jobb] .runde.fasit .svarene li:not(.rett) { background: #5b6b70; }
 html[data-tema=jobb] .svarene .rett { color: #10301f; }
-html[data-tema=jobb] #fyr { background: var(--blekk); border: 0; box-shadow: 0 .3em 1.2em rgb(0 0 0 / .4); }
+html[data-tema=jobb] #fyr { background: var(--blekk); border-color: transparent; box-shadow: 0 .3em 1.2em rgb(0 0 0 / .4); }
 html[data-tema=jobb] #fyr strong { color: var(--gull); }
 html[data-tema=jobb] :is(.stripe, .tid, .rett, .vinn, #fyr, #fyr .figur, .wordart, .kategori .figur, #reaksjon .figur, #reaksjon .straaler, .vinner .midt, .valg svg, .gjest) { animation: none !important; }
 html[data-tema=jobb] #reaksjon .straaler { background: var(--a); }
@@ -188,19 +190,18 @@ html[data-tema=jobb] #reaksjon.riktig { --a: #2d6a52; }
 html[data-tema=jobb] #reaksjon.feil { --a: #35545c; }
 html[data-tema=jobb] #reaksjon.ingen { --a: #12303a; }
 html[data-tema=jobb] #reaksjon :is(.meme, .midt) { animation: rolig-inn .5s ease-out both; }
-html[data-tema=jobb] #beskjed small { -webkit-text-stroke: 0; font-size: max(.95rem, .6em); }
-html[data-tema=jobb] #navn { border: 2px solid #b9c6c9; border-radius: .4em; }
-html[data-tema=jobb] #figurer label { border: 2px solid #d5dcdc; border-radius: .5em; }
+html[data-tema=jobb] #beskjed small { -webkit-text-stroke: 0; }
+html[data-tema=jobb] #navn { border: 2px solid #b9c6c9; border-radius: .4em; padding: calc(.5rem + 2px) calc(.7rem + 2px); }
+html[data-tema=jobb] #figurer label { border: 2px solid #d5dcdc; border-radius: .5em; padding: calc(.4rem + 2px); }
 html[data-tema=jobb] #figurer label:has(:checked) { border-color: var(--rod); transform: none; }
 html[data-tema=jobb] .valg button text { stroke: none; }
 html[data-tema=jobb] #beskjed.ny { animation: rolig-inn .3s ease-out both; }
 @keyframes rolig-inn { from { opacity: 0; transform: translateY(8%); } }
-.rettfram { width: 100%; text-align: center; font: 700 2.3rem/1.1 var(--meme); color: #fff; text-wrap: balance; overflow-wrap: anywhere; }
+.rettfram { width: 100%; container-type: inline-size; display: grid; align-content: center; text-align: center; font: 700 1em/1.15 var(--meme); color: #fff; text-wrap: balance; overflow-wrap: anywhere; }
+.rettfram span { font-size: min(11.5cqi, 150cqi / var(--l)); }
 #inngang .rettfram { color: var(--blekk); }
-.lobby .rettfram { font-size: calc(var(--u) * 13); }
-.kategori .rettfram { font-size: calc(var(--u) * 16); }
 html[data-tema=jobb] #logo { transform: none; }
-html[data-tema=jobb] :is(.valg button, .lyder button, .valgliste button, .lagvalg button) { border: 2px solid #b9c6c9; border-radius: .5em; background: var(--krem); }
+html[data-tema=jobb] :is(.valg button, .lyder button, .valgliste button, .lagvalg button) { border-style: solid; border-color: #d5dcdc; border-radius: .5em; background: var(--krem); }
 html[data-tema=jobb] .lyder [aria-pressed=true] { background: var(--neon); transform: none; }
 /* Nedtellingen ligger langs hele bunnen av storskjermen. Plassen er satt av, så bildet står stille mellom fasene. */
 html[data-tema=jobb] body:has(> #scene .tid) { padding-bottom: calc(var(--u) * 9.4); }

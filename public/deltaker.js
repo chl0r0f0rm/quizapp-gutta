@@ -1,7 +1,7 @@
 import '/kreverrom.js';
 import { rom } from '/rom.js';
 import { FIGUR, FIGURNAVN, FLAMME, flamme } from '/figurer.js';
-import { tema, brukTema, figur, tittel } from '/tema.js';
+import { tema, brukTema, figur, holdPlass, tittel } from '/tema.js';
 import * as lyd from '/lyd.js';
 import { avstand, paaSkalaen, tallTekst } from '/poengregel.js';
 import { hjerter, paaRad } from '/moduser.js';
@@ -28,6 +28,7 @@ function tegnInngang(quiz) {
   sett($('logo'), tittel(quiz.navn));
   sett($('figurer'), tema.figurer.map((k, i) =>
     `<label><input type="radio" name="figur" value="${k}" aria-label="${FIGURNAVN[k]}" ${i === start ? 'checked' : ''}>${FIGUR[k]}</label>`).join(''));
+  holdPlass('#inngang legend', '#inngang > label, #inngang legend');
 }
 
 // Lytter også før laget er med, så navnet og designet følger gamemaster.
@@ -381,7 +382,7 @@ function tegn() {
     b.classList.add('ny');
   }
   const nyFlate = sett($('flate'), flate);
-  if (t.fase === 'lobby') merkLyder(nyFlate);
+  if (t.fase === 'lobby') { merkLyder(nyFlate); holdPlass('#snu, #poeng'); }
   if (nyFlate) { snu(); $('skrevet')?.focus(); }
   modus.etterTegning();
   visGjett();

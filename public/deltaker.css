@@ -19,7 +19,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 
 /* ---------- spillet ---------- */
 #spill { height: 100dvh; display: grid; grid-template-rows: auto minmax(min(5.4rem, calc(var(--vh) * 12)), auto) minmax(0, 1fr); padding-bottom: env(safe-area-inset-bottom); }
-header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; background: var(--blekk); color: #fff; padding: .4rem .9rem; padding-top: max(.4rem, env(safe-area-inset-top)); border-bottom: 5px ridge var(--gull); }
+header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; background: var(--blekk); color: #fff; padding: .4rem .9rem; padding-top: max(.4rem, env(safe-area-inset-top)); border: 0 ridge var(--gull); border-bottom-width: 5px; }
 #meg { display: flex; align-items: center; gap: .5rem; font: 700 1.2rem/1.1 var(--komisk); min-width: 0; overflow-wrap: anywhere; }
 #meg .figur { width: 2.6rem; height: 2.6rem; flex: none; background: #fff; border-radius: 50%; }
 #poeng { font: 900 1.9rem/1 var(--meme); color: var(--gull); white-space: nowrap; }
@@ -28,7 +28,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 #rekke .rekke { font-size: 1.5rem; width: calc(1.7em + var(--n) * .15em); height: calc(1.7em + var(--n) * .15em); }
 #snu { flex: none; margin-left: auto; color: #fff; background: none; border: 2px solid currentColor; border-radius: .4em; font: 700 .95rem/1 var(--brod); padding: .5rem .6rem; }
 #beskjed { font-size: calc(clamp(1.6rem, 8vw, 2.6rem) * var(--ms)); padding: .6rem .8rem; display: grid; place-content: center; }
-#beskjed small { display: block; font-size: .56em; margin-top: .3em; -webkit-text-stroke-width: .2em; }
+#beskjed small { display: block; font-size: max(1rem, .56em); line-height: 1.3rem; margin-top: .4rem; -webkit-text-stroke-width: .2em; }
 #beskjed.ny { animation: smell .4s cubic-bezier(.2, 1.8, .4, 1); }
 @keyframes smell { from { transform: scale(2.4) rotate(-10deg); } }
 #flate { min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: .5rem; }

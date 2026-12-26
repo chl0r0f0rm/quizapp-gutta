@@ -1,6 +1,6 @@
 import '/kreverrom.js';
 import { FIGUR, flamme } from '/figurer.js';
-import { brukTema, merkTema, tema, temaknapper } from '/tema.js';
+import { brukTema, holdPlass, merkTema, tema, temaknapper } from '/tema.js';
 import { egneSporsmal } from '/egne.js';
 import { egneQuizer } from '/egnequizer.js';
 import { hent, lagre, lagringsvar, sporOmLagring } from '/lagring.js';
@@ -57,7 +57,7 @@ function naa() {
         <div><dt>1. Storskjermen</dt><dd><small>Åpne den, dra vinduet over på TV-en og klikk i det.${a ? ` Har TV-en egen nettleser: gå til <strong>${kort(a.base)}/tv</strong> og skriv <strong>${rom}</strong>.` : ''}</small></dd></div>
         <div><dt>2. {Lagene|Spillerne}</dt><dd>${a ? `<strong>${kort(a.url)}</strong>` : 'Fant ikke noe nettverk. Koble til wifi og start quizen på nytt.'}<small>{Ett lag|Én spiller} per mobil. De skanner koden på TV-en.${a?.hostet ? '' : ' Mobilene må være på samme nett som denne maskinen.'}</small></dd></div>
         ${info.adresser.length > 1 ? `<div><dt><label for="adr">Virker ikke koden? Prøv en annen adresse</label></dt><dd><select id="adr">${valg}</select></dd></div>` : ''}
-        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>${modus.HJELP[form] ?? (form === 'bondesjakk' ? `${side() ** 2} ruter med hver sin kategori. Er dere flere enn to, passer et større brett bedre. {Laget|Spilleren} som har tur, velger rute og svarer først. Feil svar gir de andre sjansen til å stjele ruta med buzzeren. ${paaRad(rad())} vinner, og blir brettet fullt, vinner {laget|den} med flest ruter. ` : form === 'jeopardy' ? `Det blir fem spørsmål i hver kategori, ${5 * antallKategorier()} til sammen. Spørsmålet kommer ord for ord, og buzzeren er åpen hele tida. Riktig svar gir poengene på ruta, feil svar trekker like mange. ` : `Tre riktige på rad gir ${t.rekkeregel.bonus} ekstra poeng, og bonusen øker med ${t.rekkeregel.bonus} for hvert nye, opp til ${t.rekkeregel.maks}. ${t.auto ? 'Automatisk gamemaster: Quizen går videre av seg selv etter start, og du kan være med og spille. ' : ''}`)}Høyst ${PLASS[form]} {lag|spillere}. ${egenNaa() ? egenTekst() : modus.FORMER[form].kategorier ? delt()[1].length ? `Kategoriene trekkes blant ${delt()[0].length} vanlige og ${delt()[1].length} med ${sesong()}. Du velger hvor mange som skal være vanlig quiz.` : `Kategoriene trekkes blant ${delt()[0].length} vanlige, uten jul og påske.` : ''}</small></dd></div>
+        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>${modus.HJELP[form] ?? (form === 'bondesjakk' ? `${side() ** 2} ruter med hver sin kategori. Er dere flere enn to, passer et større brett bedre. {Laget|Spilleren} som har tur, velger rute og svarer først. Feil svar gir de andre sjansen til å stjele ruta med buzzeren. ${paaRad(rad())} vinner, og blir brettet fullt, vinner {laget|den} med flest ruter. ` : form === 'jeopardy' ? `Det blir fem spørsmål i hver kategori, ${5 * antallKategorier()} til sammen. Spørsmålet kommer ord for ord, og buzzeren er åpen hele tida. Riktig svar gir poengene på ruta, feil svar trekker like mange. ` : `Tre riktige på rad gir ${t.rekkeregel.bonus} ekstra poeng, og bonusen øker med ${t.rekkeregel.bonus} for hvert nye, opp til ${t.rekkeregel.maks}. ${t.auto ? 'Automatisk gamemaster: Quizen går videre av seg selv etter start, og du kan være med og spille. ' : ''}`)}Høyst ${PLASS[form]} {lag|spillere}. ${egenNaa() ? egenTekst() : modus.FORMER[form].kategorier ? delt()[1].length ? `Kategoriene trekkes blant ${delt()[0].length} vanlige og ${delt()[1].length} med ${sesong()}. Du velger hvor mange som skal være vanlig quiz.` : `Kategoriene trekkes blant ${delt()[0].length} vanlige. Kategorier som handler om jul eller påske, er ikke med i dette temaet.` : ''}</small></dd></div>
       </dl></div>`;
   }
   if (t.modus && !t.sporsmal && t.fase !== 'slutt') return status + modus.naa(t);
@@ -216,7 +216,8 @@ function fyllValg() {
   $('antallvalg').hidden = !f.tall;
   $('antallnavn').textContent = ord(f.tall ?? '');
   $('kategorier').parentElement.hidden = form === 'bondesjakk' || !f.kategorier || !!egen;
-  $('vanlige').parentElement.hidden = !f.kategorier || !delt()[1].length || !!egen;
+  $('vanlige').parentElement.hidden = !f.kategorier || !!egen;
+  $('vanlige').parentElement.style.visibility = delt()[1].length ? '' : 'hidden'; // jobbtemaet har bare vanlige, men feltet holder plassen så bunnlinja står stille
   valgliste($('kategorier'), (form === 'jeopardy' ? [2, 3, 4, 5, 6] : [2, 3, 4, 5, 6, 8, 10]).filter((n) => n <= aktuelle().length), 4);
   if (form === 'bondesjakk') {
     const mulige = BRETT.filter((x) => x * x <= (egen ?? aktuelle()).length);
@@ -317,8 +318,14 @@ function tegn() {
   if (autoVist !== t.auto) { autoVist = t.auto; tegnTider(); } // fasiten og poengtavla har bare tider når quizen går av seg selv
   $('lyd').textContent = `Lyd på TV: ${t.lyd ? 'på' : 'av'}`;
   $('lyd').setAttribute('aria-pressed', t.lyd);
+  hold();
   tikk();
 }
+// Temaet byttes bare i lobbyen.
+function hold() {
+  if (t?.fase === 'lobby') holdPlass('header h1, #rom, #verktoy > *, .navnefelt label, #ordvalg, #spillform > *, #spillform select, #tider > *, #egnekorttittel, #lagquiz, #bunn .knapp, #valgene > *', 'header p, #naa dt, #naa dd, #folk p, #egnehjelp');
+}
+addEventListener('resize', hold);
 
 function tikk() {
   const el = document.querySelector('#naa .tid');

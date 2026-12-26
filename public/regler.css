@@ -37,7 +37,7 @@ body { height: auto; min-height: 100dvh; grid-template-rows: auto 1fr; }
 .tv { width: 15rem; }
 .tv .skjerm { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; padding: .9rem .6rem .6rem; background: var(--blekk); border: 6px solid #111; border-radius: .4rem; color: #fff; text-align: center; }
 .tv .skjerm b { font: 700 1rem/1.2 var(--brod); }
-.tv .lapp { position: absolute; top: .3rem; left: .3rem; padding: .15rem .3rem; background: var(--gull); color: #111; font: 700 .55rem/1 var(--komisk); }
+.tv .lapp { border-width: 0; position: absolute; top: .3rem; left: .3rem; padding: .15rem .3rem; background: var(--gull); color: #111; font: 700 .55rem/1 var(--komisk); }
 .tv .klokke { position: absolute; right: .35rem; bottom: .35rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--rod); border: 2px solid #fff; font: 900 .85rem/1 var(--meme); }
 .tv .fot { width: 30%; height: .7rem; margin: 0 auto; background: #111; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
 .gmbilde { display: grid; justify-items: center; gap: .7rem; }

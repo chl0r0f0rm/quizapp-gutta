@@ -2,14 +2,16 @@
 body { min-height: 100dvh; height: auto; display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; padding: 1rem; background-size: 320px; font-size: 1rem; }
 
 header { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; background: var(--blekk); color: #fff; border: 4px ridge var(--gull); padding: .6rem 1rem; }
-header h1 { margin: 0; font: 900 1.9rem/1 var(--meme); text-transform: uppercase; color: var(--gull); }
+/* De brede skriftene ned i størrelse, så topplinja får like mange rader i alle temaene. */
+header h1 { margin: 0; font: 900 calc(1.9rem * (.3 + .7 * var(--ms)))/1.9rem var(--meme); text-transform: uppercase; color: var(--gull); }
 header p { margin: 0; flex: 1; min-width: 16rem; font-family: var(--komisk); }
-.liten { font-size: 1.05rem; padding-inline: .8rem; }
+.liten { font-size: calc(1.05rem * (.5 + .5 * var(--ms))); line-height: 1.35rem; padding: .35rem .8rem; border-width: .2rem; }
+select { height: 2.1rem; } /* ellers følger høyden skriften i temaet */
 
 main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr); gap: 1rem; align-items: start; }
-.kort { background: var(--krem); border: 5px ridge var(--gull); box-shadow: 0 0 0 3px var(--morkrod); padding: 1rem 1.2rem; }
-#venstre { display: grid; gap: 1rem; min-width: 0; }
-#utseende { display: grid; gap: .6rem; padding: .7rem 1rem; }
+.kort { background: var(--krem); border: 8px ridge var(--gull); box-shadow: 0 0 0 3px var(--morkrod); padding: 1rem 1.2rem; }
+#venstre { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+#utseende { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: .7rem 1rem; }
 .navnefelt { display: flex; align-items: center; gap: .8rem; font-weight: 700; }
 .navnefelt input { flex: 1; min-width: 0; font-size: 1.2rem; font-weight: 700; color: #111; background: #fff; border: 2px solid #111; padding: .3rem .6rem; }
 .navnefelt input::placeholder { color: #666; font-weight: 400; }
@@ -43,7 +45,7 @@ main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr
 .knapper button { border: 3px solid #111; padding: .5rem 1.2rem; font-weight: 700; background: #fff; color: #111; }
 .knapper .ja { background: #0a5c00; color: #fff; }
 .knapper .nei { background: #b00015; color: #fff; }
-#egetskjema select { width: 100%; font-weight: 400; color: #111; background: #fff; border: 2px solid #111; padding: .45rem .6rem; }
+#egetskjema select { width: 100%; height: 2.6rem; font-weight: 400; color: #111; background: #fff; border: 2px solid #111; padding: .45rem .6rem; }
 #egetskjema label.alene { grid-template-columns: 1fr; }
 #egne { width: min(66rem, 94vw); max-height: 92dvh; color: var(--blekk); font-family: var(--brod); }
 #egne::backdrop, #paanytt::backdrop { background: rgb(0 0 0 / .7); }
@@ -128,6 +130,10 @@ footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap
 #valgene { display: flex; gap: 1rem; flex-wrap: wrap; }
 #styring { white-space: nowrap; }
 #valgene select, #styring select { color: #111; background: #fff; padding: .3rem; }
+#antall, #kategorier { width: 4.4rem; }
+#vanlige { width: 12rem; }
+#valgene label { display: flex; align-items: center; gap: .4rem; }
+#valgene select, #spillform select { margin-left: auto; }
 #videre { font-size: 1.8rem; min-width: 14rem; }
 
 #ikkevert { place-self: center; max-width: 34rem; display: grid; justify-items: center; gap: 1rem; text-align: center; }

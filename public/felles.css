@@ -27,6 +27,7 @@ html, body { height: 100%; margin: 0; }
 
 body {
   font-family: var(--brod);
+  line-height: 1.25; /* fast, ellers bestemmer skriften i temaet hvor høy hver linje blir */
   color: var(--blekk);
   background: var(--rod) var(--bakgrunn) center top;
   -webkit-text-size-adjust: 100%;
@@ -46,7 +47,7 @@ button { cursor: pointer; }
   color: #fff;
   text-transform: uppercase;
   text-align: center;
-  line-height: 1.04;
+  line-height: calc(1.04 / var(--ms)); /* skriften er mindre i noen temaer, men linja er like høy */
   letter-spacing: .01em;
   -webkit-text-stroke: .16em var(--meme-kant);
   paint-order: stroke fill;
@@ -76,11 +77,11 @@ button { cursor: pointer; }
 .knapp:disabled { filter: grayscale(1); opacity: .6; cursor: not-allowed; }
 
 /* Smakebitene man velger tema med, på forsiden og i lobbyen */
-#temaer button { display: grid; grid-template-rows: 3.1rem auto; padding: 0; border: 3px solid #111; background-size: 130px; overflow: hidden; }
+#temaer button { position: relative; display: grid; grid-template-rows: 3.1rem auto; padding: 0; border: 3px solid #111; background-size: 130px; overflow: hidden; }
 #temaer .figur { height: 2.8rem; margin: .15rem 0; }
 #temaer span { align-self: end; background: var(--krem); color: var(--blekk); font: 700 .98rem/1.2 var(--meme); padding: .25rem .2rem; }
 #temaer button[aria-pressed=true] { outline: 5px solid #00a3ff; outline-offset: 1px; }
-#temaer button[aria-pressed=true] span::before { content: '✓ '; }
+#temaer button[aria-pressed=true]::after { content: '✓'; position: absolute; top: .2rem; right: .2rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; background: #00457a; color: #fff; font: 700 1rem/1 Arial, sans-serif; }
 
 /* Ligger over alt annet når rommet er stengt */
 #stengt { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 1rem; background: var(--rod) var(--bakgrunn) center top; }
