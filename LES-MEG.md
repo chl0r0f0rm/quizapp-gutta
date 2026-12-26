@@ -55,7 +55,7 @@ Nede til høyre velger du hvor mange av kategoriene som skal være **Vanlig quiz
 ## Nedtellinger
 
 Under spillformene hos gamemaster står nedtellingene for den formen du har valgt, i sekunder.
-Du kan for eksempel bestemme når svarknappene eller buzzeren åpner, og hvor lang tid spillerne får til å svare, buzze, skrive og tegne.
+Du kan for eksempel bestemme når svarknappene åpner, hvor fort ordene kommer i Jeopardy, og hvor lang tid spillerne får til å svare, buzze, skrive og tegne.
 Tidene gjelder fra neste start. Nettleseren husker dem for hver spillform, og **Vanlige tider** setter dem tilbake.
 Grensene og de vanlige tidene ligger i `public/tider.js`.
 
@@ -79,7 +79,7 @@ Poeng, liv og ruter settes tilbake til slik de var før spørsmålet, og alle f�
 Velg **Jeopardy** hos gamemaster før start. Da spiller dere på et brett med fem spørsmål i hver kategori, fra 100 til 500 poeng.
 
 1. Spilleren som har tur, velger rute på mobilen. Hvem som begynner, trekkes.
-2. Alle får en buzzer. Den åpner etter noen sekunder, og førstemann får svare.
+2. Spørsmålet kommer ord for ord på storskjermen, og buzzeren er åpen fra første ord. Buzzer noen, stopper spørsmålet, og førstemann får svare. Er svaret feil eller tida ute, fortsetter det der det stoppet. Svaralternativene kommer på storskjermen når hele spørsmålet er vist.
 3. Riktig svar gir poengene på ruta, og spilleren velger neste. Feil svar trekker like mange, og de andre får prøve.
 
 Før start velger du om spillerne skal få **fire alternativer** eller **skrive svaret selv**. Skriver de selv, godkjenner du svaret.
@@ -149,8 +149,8 @@ De to stedene deler ikke spørsmål, så legg dem inn der du skal spille.
 
 ## Egne quizer
 
-Trykk **Egne quizer** hos gamemaster for å velge kategoriene selv. Dra dem over til høyre i den rekkefølgen du vil ha dem, gi quizen et navn og lagre. Du kan også trykke på kategoriene og flytte dem med pilene.
-Før start velger du quizen under **Quiz** nede til høyre. Velger du **Tilfeldige kategorier**, trekkes de som før.
+I lobbyen hos gamemaster står ruta **Egne quizer** under deltakerlisten. Trykk **Lag egen quiz** for å velge kategoriene selv. Dra dem over til høyre i den rekkefølgen du vil ha dem, gi quizen et navn og lagre. Du kan også trykke på kategoriene og flytte dem med pilene.
+Før start trykker du på quizen dere skal spille, i den samme ruta. Trykker du på den en gang til, eller velger ingen, trekkes kategoriene tilfeldig. Du endrer og sletter quizene i vinduet bak **Lag egen quiz**.
 
 - **Klassisk quiz:** Alle kategoriene er med, i din rekkefølge. Spørsmålene i hver kategori trekkes fortsatt tilfeldig.
 - **Jeopardy:** De 6 første kategoriene kommer på brettet. Quizen trenger minst 2.
@@ -160,7 +160,7 @@ Quizene ligger bare i nettleseren du lagde dem i.
 
 ## Lagring i nettleseren
 
-Første gang noen åpner gamemaster, spør siden om den kan lagre i nettleseren (samme regler som for cookies). Et ja gjelder egne quizer, tider og innstillinger. Et nei sletter dem, og da gjelder valgene til siden lukkes. Svaret endres under **Egne quizer**.
+Første gang noen åpner gamemaster, spør siden om den kan lagre i nettleseren (samme regler som for cookies). Et ja gjelder egne quizer, tider og innstillinger. Et nei sletter dem, og da gjelder valgene til siden lukkes. Svaret endres nederst i vinduet der du lager egne quizer.
 Nøklene til rommene lagres uansett, for uten dem kan ingen styre quizen. Deltakerne får ikke spørsmålet. Mobilen husker bare det som trengs for å komme inn igjen, og om skjermen skal snus.
 
 ## Poeng

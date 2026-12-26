@@ -43,7 +43,6 @@ export function egneQuizer({ info, vedEndring, endreLagring }) {
     $('quizpasser').textContent = !n ? '' : `Klassisk: ${n === 1 ? 'kategorien' : `alle ${n}`}. Jeopardy: ${paaBrett > 6 ? 'de 6 første' : paaBrett > 1 ? `${paaBrett} kategorier` : 'trenger minst 2'}. Bondesjakk: ${side ? (side * side === paaBrett ? `brett på ${side} × ${side}` : `de ${side * side} første`) : `trenger minst 9`}.`;
   }
   function tegnListe() {
-    $('aapnequizer').textContent = `Egne quizer${quizer.length ? ` (${quizer.length})` : ''}`;
     $('quizliste').innerHTML = quizer.map((q) => `<button type="button" data-quiz="${trygg(q.id)}" aria-pressed="${q.id === utkast.id}">${trygg(q.navn)}</button>`).join('') + `<button type="button" data-quiz="" aria-pressed="${!utkast.id}">+ Ny quiz</button>`;
     $('slettquiz').hidden = !utkast.id;
     $('lagringsstatus').textContent = lagringsvar() === 'ja' ? 'Quizene lagres i denne nettleseren.' : 'Lagring er ikke godtatt, så quizene forsvinner når du lukker siden.';
@@ -203,12 +202,11 @@ export function egneQuizer({ info, vedEndring, endreLagring }) {
   });
   $('lukkquizer').addEventListener('click', () => { if (kanForlate()) { endret = false; vindu.close(); } });
   $('endrelagring').addEventListener('click', endreLagring);
-  $('aapnequizer').hidden = false;
   tegnListe();
 
   return {
     alle: () => quizer,
-    // id er quizen som er valgt til neste runde. Den åpnes først.
+    // id er quizen som åpnes, eller tom for å lage en ny.
     vis: (id) => { $('kategorisok').value = ''; aapne(id); vindu.showModal(); },
     nyInfo: (ny) => { info = ny; if (vindu.open) tegn(); },
     // Kalles når gamemaster har svart på om nettleseren kan lagre. Det som er laget til nå, blir med.

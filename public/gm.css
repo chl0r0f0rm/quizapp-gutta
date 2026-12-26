@@ -3,7 +3,7 @@ body { min-height: 100dvh; height: auto; display: grid; grid-template-rows: auto
 
 header { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; background: var(--blekk); color: #fff; border: 4px ridge var(--gull); padding: .6rem 1rem; }
 header h1 { margin: 0; font: 900 1.9rem/1 var(--meme); text-transform: uppercase; color: var(--gull); }
-header p { margin: 0; flex: 1; min-width: 7rem; font-family: var(--komisk); }
+header p { margin: 0; flex: 1; min-width: 16rem; font-family: var(--komisk); }
 .liten { font-size: 1.05rem; padding-inline: .8rem; }
 
 main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr); gap: 1rem; align-items: start; }
@@ -222,7 +222,6 @@ a.knapp { text-decoration: none; }
 #lagring p { line-height: 1.5; }
 .lagringsvalg { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.2rem; }
 .lagringsvalg button { font-size: 1.15rem; }
-#egenquiz { max-width: 13rem; }
 @media (max-width: 800px) {
   #quizer { height: auto; overflow: auto; }
   #quizskjema { height: auto; grid-template-rows: none; }
@@ -252,3 +251,23 @@ a.knapp { text-decoration: none; }
 .skygge { display: flex; align-items: center; padding-left: 2.2rem; box-shadow: 6px 6px 0 rgb(0 0 0 / .4); }
 #quizsvar { font-weight: 700; color: #0a5c00; }
 #quizsvar.feil { color: #b00015; }
+
+/* Ruta for egne quizer står under deltakerlisten i lobbyen. Er det mange deltakere, ruller listen, så ruta alltid synes. */
+#hoyre { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+#egnekort p { margin: 0; line-height: 1.4; }
+.korthode { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .5rem; }
+#egnekort .korthode h2 { margin: 0; }
+#egenliste { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+#egenliste:empty { display: none; }
+#egenliste button { width: 100%; text-align: left; }
+#egenliste span { display: block; overflow-wrap: anywhere; }
+#egenliste small { display: block; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#egenliste button:disabled { cursor: not-allowed; }
+@media (min-width: 801px) {
+  #hoyre { height: 100%; min-height: 0; }
+  #folk { flex: 0 1 auto; min-height: 7rem; }
+  #egnekort { flex: 0 0 auto; max-height: 55%; }
+}
+#egenliste button { border: 3px solid #111; background: #fff; color: #111; padding: .35rem .7rem; font-weight: 700; }
+#egenliste button[aria-pressed=true] { background: var(--blekk); color: #fff; }
+#egenliste button:disabled { background: #ddd; color: #555; border-color: #999; }

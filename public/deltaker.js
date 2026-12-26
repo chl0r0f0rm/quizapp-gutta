@@ -193,6 +193,21 @@ setInterval(() => {
 
 // ---------- Jeopardy: velg rute, trykk på buzzeren, svar ----------
 let buzzet = null; // spørsmålet vi nettopp trykket på, før serveren har svart
+// Buzzeren kommer på samme sted som ruta man nettopp valgte. Ekstra trykk på ruta skal ikke telle som et buzz,
+// så hos den som valgte, åpner den når fingeren har vært rolig litt.
+const EKSTRATRYKK = { minst: 500, stille: 350, maks: 1000 }; // ms
+let valgteRute = false;
+let buzzFra = 0; // trykk før dette teller ikke
+let buzzSenest = 0;
+function stengBuzzer(til) {
+  buzzFra = Math.min(buzzSenest, Math.max(buzzFra, til));
+  setTimeout(tegn, buzzFra - performance.now() + 5);
+}
+function nyligValgt() {
+  if (valgteRute) { valgteRute = false; buzzSenest = performance.now() + EKSTRATRYKK.maks; stengBuzzer(performance.now() + EKSTRATRYKK.minst); }
+  return performance.now() < buzzFra;
+}
+const buzzerAapen = () => t?.fase === 'buzz' || (t?.fase === 'les' && !!t.jeopardy && t.sporsmal.ord.vist < t.sporsmal.ord.antall);
 const rutevalg = () => `<div class="ruter">${t.jeopardy.brett.map((k, i) => `<section><h2>${trygg(k.navn)}</h2><div>${k.ruter.map((v, r) => `<button data-rute="${i}-${r}" ${v ? '' : 'disabled'} aria-label="${trygg(k.navn)} for ${(r + 1) * 100}">${v ?? ''}</button>`).join('')}</div></section>`).join('')}</div>`;
 const buzzer = (aapen) => `<button id="buzzer" ${aapen ? '' : 'disabled'}><span class="meme">${aapen ? 'Buzz!' : 'Vent …'}</span></button>`;
 const skjema = () => `<form id="skriv" data-runde="${t.runde}"><label for="skrevet">Svaret {deres|ditt}</label><input id="skrevet" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" required><button class="knapp">Send svaret</button></form>`;
@@ -255,10 +270,10 @@ function jeopardyInnhold() {
     case 'brett':
       if (meg.velger) return ['{Deres|Din} tur!', 'Velg kategori og poeng', rutevalg()];
       return [j.velger ? `${trygg(j.velger.navn)} velger` : 'Venter på neste rute', 'Gjør buzzerfingeren klar', bilde(meg.figur)];
-    case 'les': return ['Les på TV-en', `${s.verdi} poeng. Buzzeren åpner straks`, buzzer(false)];
+    case 'les': // spørsmålet kommer ord for ord på TV-en
     case 'buzz':
       if (meg.brukt) return ['Feil svar', `${deres}. Nå får de andre prøve`, bilde(tema.reaksjon.feil.at(-1))];
-      return ['Kan {dere|du} den?', `Riktig gir +${s.verdi}, feil gir −${s.verdi}`, buzzer(buzzet !== t.runde)];
+      return ['Kan {dere|du} den?', `Riktig gir +${s.verdi}, feil gir −${s.verdi}`, buzzer(buzzet !== t.runde && !nyligValgt())];
     case 'prov':
       if (meg.svarer) return j.skriv ? ['{Dere|Du} var først!', 'Skriv svaret', skjema()] : ['{Dere|Du} var først!', ...svarvalg()];
       return [s.svarer ? `${trygg(s.svarer.navn)} svarer` : '', meg.brukt ? '{Dere|Du} har brukt forsøket' : 'Er svaret feil, kan {dere|du} buzze', bilde(s.svarer?.figur ?? meg.figur)];
@@ -273,8 +288,8 @@ function jeopardyInnhold() {
   }
 }
 
-function buzz() {
-  if (t?.fase !== 'buzz' || t.meg.brukt || buzzet === t.runde) return;
+function buzz(naar = performance.now()) {
+  if (!buzzerAapen() || t.meg.brukt || buzzet === t.runde || naar < buzzFra) return;
   const { nr, runde } = t;
   buzzet = runde;
   laas = { runde, til: null };
@@ -283,9 +298,10 @@ function buzz() {
 }
 // Trykket teller idet fingeren treffer, ikke når den slippes.
 $('flate').addEventListener('pointerdown', (e) => {
+  if (e.timeStamp < buzzFra) return stengBuzzer(e.timeStamp + EKSTRATRYKK.stille);
   const paaBuzzer = !!e.target.closest('#buzzer');
   gammeltTrykk = paaBuzzer || svarLaast(e.timeStamp);
-  if (paaBuzzer) buzz();
+  if (paaBuzzer) buzz(e.timeStamp);
   else if (gammeltTrykk) { hold(e.timeStamp + RO.stille); tegn(); }
 });
 
@@ -396,6 +412,7 @@ $('flate').addEventListener('click', (e) => {
   const rute = e.target.closest('[data-rute]');
   if (rute) {
     const [kategori, rad] = rute.dataset.rute.split('-').map(Number);
+    valgteRute = true;
     return void send('velg-rute', { id, kategori, rad, runde: t.runde }, {}, 3).catch(() => {});
   }
   if (e.target.closest('#buzzer')) return buzz(); // for tastatur og skjermleser

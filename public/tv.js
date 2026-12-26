@@ -90,9 +90,9 @@ function jeopardyStripe(s) {
   if (t.jeopardy.form === 'bondesjakk') return sjakkStripe(s);
   const siste = s.bommet.at(-1);
   switch (t.fase) {
-    case 'les': return '<div class="stripe meme">Les først. Buzzeren åpner straks.</div>';
+    case 'les': // spørsmålet kommer ord for ord
     case 'buzz': return `<div class="stripe klar meme">${siste ? `Feil av ${trygg(siste.navn)}. Hvem tar den?` : 'Trykk på buzzeren!'}</div>`;
-    case 'prov': return `<div class="stripe meme">${trygg(s.svarer?.navn ?? '')} svarer</div>`;
+    case 'prov': return `<div class="stripe meme">${trygg(s.svarer?.navn ?? '')} svarer${s.ord.vist < s.ord.antall ? '. Spørsmålet venter' : ''}</div>`;
     case 'dom': return '<div class="stripe meme">Gamemaster dømmer …</div>';
     default: return `<div class="stripe meme">${s.vinner ? `${trygg(s.vinner.navn)} +${s.vinner.poeng}` : s.bommet.length ? 'Ingen klarte den' : 'Ingen turte'}</div>`;
   }
@@ -143,6 +143,21 @@ function skala(s) {
   return `<div class="skala ramme"><div class="bane">${fasit}${lapper}</div><div class="ender"><span>${trygg(tallTekst(min, enhet))}</span><span>${trygg(tallTekst(maks, enhet))}</span></div></div>`;
 }
 
+// Jeopardy viser spørsmålet ord for ord. Alle ordene ligger der hele tida, så teksten ikke flytter på seg mens den kommer.
+const ordvis = () => !!t.jeopardy && t.jeopardy.form !== 'bondesjakk' && !!t.sporsmal && t.fase !== 'fasit';
+const enkeltord = (tekst) => tekst.trim().split(/\s+/).map((o) => `<span class="o">${trygg(o)}</span>`).join(' ');
+// Så mange ord er vist. Mens spørsmålet kommer, telles det ut fra tida som er igjen, likt som på serveren.
+function visOrd() {
+  if (!t || !ordvis()) return;
+  const { vist, antall, ms } = t.sporsmal.ord;
+  const n = t.fase === 'les' ? Math.min(antall, Math.max(vist, antall - Math.ceil((t.frist - performance.now()) / ms))) : vist;
+  const stopp = n < antall && t.fase !== 'les'; // noen svarer, så resten venter
+  scene.querySelectorAll('.o').forEach((el, i) => { el.classList.toggle('skjult', i >= n); el.classList.toggle('siste', stopp && i === n - 1); });
+  scene.querySelector('.svarene')?.classList.toggle('venter', n < antall); // svarene kommer når hele spørsmålet er vist
+  scene.querySelector('.tid')?.classList.toggle('skjult', t.fase === 'les');
+}
+setInterval(() => { if (t?.fase === 'les') visOrd(); }, 40);
+
 function runde() {
   const s = t.sporsmal;
   const fasit = t.fase === 'fasit';
@@ -156,7 +171,7 @@ function runde() {
       <div class="tid" ${t.frist ? '' : 'style="visibility:hidden"'}><i></i><b class="meme"></b></div>
     </div>
     <div class="sporsmal ramme ${s.tekst.length > 75 ? 'lang' : ''}"><div>
-      <h1>${trygg(s.tekst)}</h1>${fasit ? `<p class="fakta">${trygg(s.fakta)}</p>` : ''}
+      <h1>${ordvis() ? enkeltord(s.tekst) : trygg(s.tekst)}</h1>${fasit ? `<p class="fakta">${trygg(s.fakta)}</p>` : ''}
     </div></div>
     ${s.slider ? skala(s) : t.jeopardy?.skriv ? skrevet(s) : `<ul class="svarene">${svar}</ul>`}
     <div id="stripe"></div>
@@ -286,7 +301,7 @@ function tegn() {
   if (t.fase === 'lobby') { sett(scene, lobby()); gjester(); }
   else if (t.kategori) sett(scene, kategori());
   else if (iModus) sett(scene, modusScene(t));
-  else if (iRunde) sett(scene, runde());
+  else if (iRunde) { sett(scene, runde()); visOrd(); }
   else if (t.fase === 'brett') sett(scene, t.jeopardy.form === 'bondesjakk' ? sjakk() : brett());
   else sett(scene, tavle());
 
@@ -308,7 +323,8 @@ function tegn() {
   lydForSvar();
   if (t.fase !== forrigeFase && forrigeFase) {
     if (['tavle', 'kategori', 'brett', 'skriv', 'velg', 'stem', 'ord', 'tegn'].includes(t.fase)) lyd.spill('bjeller');
-    if (t.fase === 'buzz' && forrigeFase !== 'les') lyd.spill('feil'); // noen bommet, og de andre får prøve
+    const videre = t.fase === 'les' && ['prov', 'dom'].includes(forrigeFase) && t.sporsmal.bommet?.length; // spørsmålet fortsetter
+    if ((t.fase === 'buzz' && forrigeFase !== 'les') || videre) lyd.spill('feil'); // noen bommet, og de andre får prøve
     if (t.fase === 'slutt') { lyd.spill('riktig'); konfetti(320); }
     if (t.fase === 'fasit' && iModus) modusLyd();
     else if (t.fase === 'fasit') setTimeout(visFyr, VARER.riktig + 300, t.runde);

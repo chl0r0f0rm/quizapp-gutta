@@ -32,7 +32,7 @@ function statuslinje() {
   return {
     lobby: t.tavle.length > PLASS[form] ? `${t.tavle.length} {lag|spillere} er med, men denne spillformen tar høyst ${PLASS[form]}` : t.tavle.length ? `${t.tavle.length} {lag|${t.tavle.length === 1 ? 'spiller' : 'spillere'}} er {klare|${t.tavle.length === 1 ? 'klar' : 'klare'}}` : 'Venter på {lagene|spillerne}',
     kategori: 'Viser kategoriplakaten',
-    les: 'Alle leser, svarknappene er låst',
+    les: ordForOrd() ? 'Spørsmålet kommer ord for ord, og buzzeren er åpen' : 'Alle leser, svarknappene er låst',
     svar: `${s?.antallSvart} av ${t.tavle.length} {lag|spillere} har svart`,
     fasit: `${rette} av ${t.tavle.length} ${s?.slider ? 'var nær nok til å få poeng' : 'svarte riktig'}`,
     tavle: 'Poengtavla vises på storskjermen',
@@ -44,6 +44,9 @@ function statuslinje() {
   }[t.fase];
 }
 
+// Jeopardy: spørsmålet er på vei fram på storskjermen.
+const ordForOrd = () => t.fase === 'les' && !!t.sporsmal?.ord && t.sporsmal.ord.vist < t.sporsmal.ord.antall;
+
 function naa() {
   const status = `<div class="status"><span>${statuslinje()}</span><b class="tid"></b></div>`;
   if (t.fase === 'lobby') {
@@ -54,7 +57,7 @@ function naa() {
         <div><dt>1. Storskjermen</dt><dd><small>Åpne den, dra vinduet over på TV-en og klikk i det.${a ? ` Har TV-en egen nettleser: gå til <strong>${kort(a.base)}/tv</strong> og skriv <strong>${rom}</strong>.` : ''}</small></dd></div>
         <div><dt>2. {Lagene|Spillerne}</dt><dd>${a ? `<strong>${kort(a.url)}</strong>` : 'Fant ikke noe nettverk. Koble til wifi og start quizen på nytt.'}<small>{Ett lag|Én spiller} per mobil. De skanner koden på TV-en.${a?.hostet ? '' : ' Mobilene må være på samme nett som denne maskinen.'}</small></dd></div>
         ${info.adresser.length > 1 ? `<div><dt><label for="adr">Virker ikke koden? Prøv en annen adresse</label></dt><dd><select id="adr">${valg}</select></dd></div>` : ''}
-        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>${modus.HJELP[form] ?? (form === 'bondesjakk' ? `${side() ** 2} ruter med hver sin kategori. Er dere flere enn to, passer et større brett bedre. {Laget|Spilleren} som har tur, velger rute og svarer først. Feil svar gir de andre sjansen til å stjele ruta med buzzeren. ${paaRad(rad())} vinner, og blir brettet fullt, vinner {laget|den} med flest ruter. ` : form === 'jeopardy' ? `Det blir fem spørsmål i hver kategori, ${5 * antallKategorier()} til sammen. Riktig svar gir poengene på ruta, feil svar trekker like mange. ` : `Tre riktige på rad gir ${t.rekkeregel.bonus} ekstra poeng, og bonusen øker med ${t.rekkeregel.bonus} for hvert nye, opp til ${t.rekkeregel.maks}. ${t.auto ? 'Automatisk gamemaster: Quizen går videre av seg selv etter start, og du kan være med og spille. ' : ''}`)}Høyst ${PLASS[form]} {lag|spillere}. ${egenNaa() ? egenTekst() : modus.FORMER[form].kategorier ? delt()[1].length ? `Kategoriene trekkes blant ${delt()[0].length} vanlige og ${delt()[1].length} med ${sesong()}. Du velger hvor mange som skal være vanlig quiz.` : `Kategoriene trekkes blant ${delt()[0].length} vanlige, uten jul og påske.` : ''}</small></dd></div>
+        <div><dt>3. Velg antall nede til høyre og start</dt><dd><small>${modus.HJELP[form] ?? (form === 'bondesjakk' ? `${side() ** 2} ruter med hver sin kategori. Er dere flere enn to, passer et større brett bedre. {Laget|Spilleren} som har tur, velger rute og svarer først. Feil svar gir de andre sjansen til å stjele ruta med buzzeren. ${paaRad(rad())} vinner, og blir brettet fullt, vinner {laget|den} med flest ruter. ` : form === 'jeopardy' ? `Det blir fem spørsmål i hver kategori, ${5 * antallKategorier()} til sammen. Spørsmålet kommer ord for ord, og buzzeren er åpen hele tida. Riktig svar gir poengene på ruta, feil svar trekker like mange. ` : `Tre riktige på rad gir ${t.rekkeregel.bonus} ekstra poeng, og bonusen øker med ${t.rekkeregel.bonus} for hvert nye, opp til ${t.rekkeregel.maks}. ${t.auto ? 'Automatisk gamemaster: Quizen går videre av seg selv etter start, og du kan være med og spille. ' : ''}`)}Høyst ${PLASS[form]} {lag|spillere}. ${egenNaa() ? egenTekst() : modus.FORMER[form].kategorier ? delt()[1].length ? `Kategoriene trekkes blant ${delt()[0].length} vanlige og ${delt()[1].length} med ${sesong()}. Du velger hvor mange som skal være vanlig quiz.` : `Kategoriene trekkes blant ${delt()[0].length} vanlige, uten jul og påske.` : ''}</small></dd></div>
       </dl></div>`;
   }
   if (t.modus && !t.sporsmal && t.fase !== 'slutt') return status + modus.naa(t);
@@ -152,7 +155,7 @@ $('quiznavn').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.targ
 function tegnUtseende() {
   const nyttDesign = brukTema(t.quiz, 'Gamemaster – ');
   if (nyttDesign || $('ordvalg').value !== t.quiz.ord) { $('ordvalg').value = t.quiz.ord; fyllValg(); }
-  $('utseende').hidden = t.fase !== 'lobby';
+  $('utseende').hidden = $('egnekort').hidden = t.fase !== 'lobby';
   for (const b of $('temaer').children) b.setAttribute('aria-pressed', b.dataset.tema === t.quiz.tema);
   $('quiznavn').placeholder = tema.quiz;
   if (document.activeElement !== $('quiznavn')) $('quiznavn').value = t.quiz.eget;
@@ -175,11 +178,18 @@ const innhold = (q) => q.kategorier.map((navn) => info.kategorier.find((k) => k.
 const passerNaa = (q) => form in TRENGER && innhold(q).length >= TRENGER[form];
 const egenQuiz = () => quizer?.alle().find((q) => q.id === valgtQuiz && passerNaa(q));
 const egenNaa = () => { const q = egenQuiz(); return q && innhold(q); };
+const TRENGERTEKST = { jeopardy: 'Jeopardy trenger minst 2 kategorier', bondesjakk: 'Bondesjakk trenger minst 9 kategorier' };
+// Ruta under deltakerlisten i lobbyen: quizene gamemaster har laget. Er ingen valgt, trekkes kategoriene som ellers.
 function tegnEgenvalg() {
   const alle = quizer?.alle() ?? [];
-  $('egenvalg').hidden = !alle.length || !(form in TRENGER);
+  const kan = form in TRENGER;
   const naa = egenQuiz()?.id;
-  $('egenquiz').innerHTML = `<option value="">Tilfeldige kategorier</option>${alle.map((q) => `<option value="${trygg(q.id)}" ${q.id === naa ? 'selected' : ''} ${passerNaa(q) ? '' : 'disabled'}>${trygg(q.navn)}${passerNaa(q) ? '' : ` (trenger ${TRENGER[form]} kategorier)`}</option>`).join('')}`;
+  sett($('egnehjelp'), !kan ? 'Egne quizer virker i klassisk quiz, Jeopardy og Bondesjakk.'
+    : !alle.length ? 'Bestem kategoriene selv, i den rekkefølgen du vil. Da kan du bruke quizen igjen senere.'
+      : naa ? 'Trykk på quizen en gang til for å bruke tilfeldige kategorier i stedet.'
+        : 'Trykk på quizen dere skal spille. Velger du ingen, trekkes kategoriene tilfeldig.');
+  const linje = (q) => (!kan || passerNaa(q) ? `${q.kategorier.length} ${q.kategorier.length === 1 ? 'kategori' : 'kategorier'}: ${q.kategorier.map(trygg).join(', ')}` : TRENGERTEKST[form] ?? 'Kategoriene finnes ikke lenger');
+  sett($('egenliste'), alle.map((q) => `<li><button type="button" data-velg="${trygg(q.id)}" aria-pressed="${q.id === naa}" ${passerNaa(q) ? '' : 'disabled'}><span>${q.id === naa ? '✓ ' : ''}${trygg(q.navn)}</span><small>${linje(q)}</small></button></li>`).join(''));
 }
 function egenTekst() {
   const alle = egenNaa();
@@ -232,8 +242,15 @@ function fyllValg() {
   const minst = (liste, antall) => liste.map((k) => k.antall).sort((a, b) => a - b).slice(0, antall).reduce((a, b) => a + b, 0);
   valgliste($('antall'), f.tall ? f.valg.filter((x) => x <= minst(vanlige, valgt) + minst(andre, n - valgt)) : [20], 20, valgtAntall.klassisk ?? 20);
 }
-$('egenquiz').addEventListener('change', (e) => { valgtQuiz = e.target.value; fyllValg(); if (t) tegn(); });
-$('aapnequizer').addEventListener('click', () => quizer.vis(valgtQuiz));
+$('egenliste').addEventListener('click', (e) => {
+  const velg = e.target.closest('button')?.dataset.velg;
+  if (!velg) return;
+  valgtQuiz = egenQuiz()?.id === velg ? '' : velg; // et trykk til tar valget bort
+  fyllValg();
+  if (t) tegn();
+  if (!e.detail) [...$('egenliste').querySelectorAll('button')].find((b) => b.dataset.velg === velg)?.focus(); // valgt med tastaturet
+});
+$('lagquiz').addEventListener('click', () => quizer.vis(''));
 $('antall').addEventListener('change', () => { valgtAntall[form] = Number($('antall').value); });
 $('kategorier').addEventListener('change', () => { fyllValg(); if (t) tegn(); });
 for (const felt of ['side', 'rad']) $(felt).addEventListener('change', () => { fyllValg(); if (t) tegn(); });
@@ -260,7 +277,7 @@ function lagreTider(endret) {
 // Feltene bygges bare på nytt når spillformen endres, så man ikke mister plassen mens man skriver.
 function tegnTider() {
   const alle = aktuelleTider();
-  sett($('tider'), `${alle.map(([navn, tekst]) => `<label>${tekst}<span><input type="number" inputmode="numeric" data-tid="${navn}" min="${TIDER[navn].min}" max="${TIDER[navn].maks}"> sek</span></label>`).join('')}<button type="button">Vanlige tider</button>`);
+  sett($('tider'), `${alle.map(([navn, tekst]) => `<label>${tekst}<span><input type="number" inputmode="${TIDER[navn].desimaler ? 'decimal' : 'numeric'}" step="${10 ** -(TIDER[navn].desimaler ?? 0)}" data-tid="${navn}" min="${TIDER[navn].min}" max="${TIDER[navn].maks}"> sek</span></label>`).join('')}<button type="button">Vanlige tider</button>`);
   for (const el of $('tider').querySelectorAll('input')) if (el.value !== String(tid(el.dataset.tid))) el.value = tid(el.dataset.tid);
   $('tider').querySelector('button').hidden = alle.every(([navn]) => tid(navn) === TIDER[navn].vanlig);
 }
@@ -306,7 +323,7 @@ function tikk() {
   const v = document.querySelector('#naa .verdt');
   if (v && t?.sporsmal) v.textContent = verdtNaa(t);
   if (!el || !t) return;
-  const sek = t.frist ? Math.max(0, Math.ceil((t.frist - performance.now()) / 1000)) : null;
+  const sek = t.frist && !ordForOrd() ? Math.max(0, Math.ceil((t.frist - performance.now()) / 1000)) : null;
   el.textContent = sek ?? '';
   el.parentElement.classList.toggle('haster', t.fase === 'svar' && sek <= 5);
 }

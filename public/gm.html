@@ -18,7 +18,6 @@
     <button id="aapneregler" class="knapp liten">Spilleregler</button>
     <a href="/veiledning" target="quiz-veiledning" class="knapp liten">Hjelp</a>
     <button id="aapneegne" class="knapp liten" hidden>Egne spørsmål</button>
-    <button id="aapnequizer" class="knapp liten" hidden>Egne quizer</button>
     <button id="aapnetv" class="knapp liten">Åpne storskjermen</button>
     <button id="lyd" class="knapp liten" aria-pressed="false">Lyd på TV: av</button>
   </nav>
@@ -46,7 +45,14 @@
     </section>
     <section id="naa" class="kort" aria-label="Akkurat nå"></section>
   </div>
-  <section id="folk" class="kort" aria-label="Deltakere"></section>
+  <div id="hoyre">
+    <section id="folk" class="kort" aria-label="Deltakere"></section>
+    <section id="egnekort" class="kort" aria-labelledby="egnekorttittel" hidden>
+      <div class="korthode"><h2 id="egnekorttittel">Egne quizer</h2><button type="button" id="lagquiz" class="knapp liten">Lag egen quiz</button></div>
+      <p id="egnehjelp"></p>
+      <ul id="egenliste"></ul>
+    </section>
+  </div>
 </main>
 
 <section id="ikkevert" class="kort" hidden>
@@ -61,7 +67,6 @@
   <button id="aapnepaanytt" class="knapp liten" hidden>Spill på nytt</button>
   <span id="melding" role="status"></span>
   <span id="valgene">
-    <label id="egenvalg" hidden>Quiz <select id="egenquiz"></select></label>
     <label id="antallvalg"><span id="antallnavn">Spørsmål</span> <select id="antall"></select></label>
     <label>Kategorier <select id="kategorier"></select></label>
     <label>Vanlig quiz <select id="vanlige"></select></label>

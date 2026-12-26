@@ -214,3 +214,9 @@ body {
 .slutt .vinner .midt { width: calc(var(--u) * 26); height: calc(var(--u) * 26); animation: rist .2s linear infinite; }
 .slutt .vinner .meme { font-size: calc(var(--u) * 11 * var(--ms)); }
 
+/* Jeopardy: spørsmålet kommer ord for ord, og stopper med prikker når noen buzzer. */
+.o { display: inline-block; max-width: 100%; overflow-wrap: anywhere; transition: transform .16s cubic-bezier(.2, 1.6, .4, 1), opacity .06s; }
+.o.skjult { opacity: 0; transform: scale(1.7) rotate(-7deg); }
+.o.siste::after { content: ' …'; position: absolute; color: var(--rod); }
+.tid.skjult, .svarene.venter .ord { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .o { transition: none; } }

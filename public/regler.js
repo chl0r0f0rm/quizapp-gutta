@@ -108,7 +108,7 @@ const FORMER = [
     steg: [
       ['jbrett', 'Brettet', 'Kategoriene står øverst og poengene under. Spilte ruter blir tomme.'],
       ['velg', 'Velg rute', '{Laget|Spilleren} som har tur, velger kategori og poeng på mobilen. Hvem som begynner, trekkes.'],
-      ['buzzer', 'Buzz!', 'Alle får en buzzer. Den åpner etter noen sekunder, og førstemann får svare.'],
+      ['buzzer', 'Buzz!', 'Spørsmålet kommer ord for ord, og buzzeren er åpen hele tida. Buzzer noen, stopper det til {laget|spilleren} har svart.'],
       ['pluss', 'Pluss eller minus', 'Riktig svar gir poengene, og {dere|du} velger neste rute. Feil svar trekker like mye, og de andre kan buzze.'],
       ['skriv', 'Alternativer eller skrive selv', 'Gamemaster bestemmer før start. Skriver {lagene|spillerne} svaret, dømmer gamemaster.'],
       ['pall', 'Vinneren', 'Når brettet er tomt, vinner {laget|den} med flest poeng. Poengene kan gå under null.'],
