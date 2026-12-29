@@ -4,8 +4,8 @@ Quiz med storskjerm, gamemaster og mobiler. `LES-MEG.md` forklarer spillformene,
 
 ## Før du begynner
 
-- Les `~\Desktop\test-spill\HR-teamet\samarbeidsregler.md`. Der står hvem som eier hva, og hva som krever et ja.
-- Alle agenter skal ha riktig modell etter rollen. Slå opp rollen i `~\Desktop\test-spill\vibe-code-studio\modeller.json` før du starter en økt eller underagent, og oppgi modellen uttrykkelig. Hvilken rolle som er hva, står i samarbeidsreglene.
+- Les `~\Desktop\The Office\HR-teamet\samarbeidsregler.md`. Der står hvem som eier hva, og hva som krever et ja.
+- Alle agenter skal ha riktig modell etter rollen. Slå opp rollen i `~\Desktop\The Office\Kontor-driften\modeller.json` før du starter en økt eller underagent, og oppgi modellen uttrykkelig. Hvilken rolle som er hva, står i samarbeidsreglene.
 
 ## Push legger ut spillet
 
