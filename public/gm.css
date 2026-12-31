@@ -130,7 +130,8 @@ footer { position: sticky; bottom: 1rem; display: flex; align-items: center; gap
 #valgene { display: flex; gap: 1rem; flex-wrap: wrap; }
 #styring { white-space: nowrap; }
 #valgene select, #styring select { color: #111; background: #fff; padding: .3rem; }
-#antall, #kategorier { width: 4.4rem; }
+/* «select» må stå her. Siden med alle spørsmålene bruker også dette stilarket, og har en liste som heter #kategorier. */
+select:is(#antall, #kategorier) { width: 4.4rem; }
 #vanlige { width: 12rem; }
 #valgene label { display: flex; align-items: center; gap: .4rem; }
 #valgene select, #spillform select { margin-left: auto; }
