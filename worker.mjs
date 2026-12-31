@@ -5,7 +5,8 @@ import alleSporsmal from './sporsmal.json';
 import egneLyder from './dist/team_sounds.json'; // lages av bygg.mjs
 import { Quiz, STROMHODER, raskeRegler, tolk } from './lib/quiz.mjs';
 import { rensUtseende } from './lib/spill.mjs';
-import { BORTE, ROMTID, eierAv, nyNokkel, nyRomkode, rensRom, ventMedStenging } from './lib/rom.mjs';
+import { BORTE, ROMTID, eierAv, erProve, nyNokkel, nyRomkode, rensRom, ventMedStenging } from './lib/rom.mjs';
+import { oppsummer, romTall, tellOpp } from './lib/statistikk.mjs';
 
 const json = (kode, data) => Response.json(data, { status: kode, headers: { 'cache-control': 'no-store' } });
 
@@ -44,6 +45,7 @@ export class QuizRom extends DurableObject {
       adresser: (vert) => (vert ? [vert] : []),
       rom: rom.kode,
       vedSteng: () => this.slettRom(),
+      ...(!erProve(rom.eier) && { tell: (endringer) => statistikk(this.env).tell(endringer) }),
     });
     if (rom.utseende) this.quiz.spill.settUtseende(rom.utseende); // valgt på forsiden
     return rom;
@@ -78,6 +80,20 @@ export class QuizRom extends DurableObject {
 
   async bankSlett(id) {
     await this.ctx.storage.delete(`s:${id}`);
+  }
+
+  // Statistikken ligger i et fast objekt for alle rommene. Tallene holdes i minnet, så siden kan åpnes uten å lese lageret hver gang.
+  // Kalles også bare fra de andre objektene, og må som banken virke likt i alle versjoner.
+  tellere() {
+    this.tall ??= this.ctx.storage.list().then((alle) => Object.fromEntries(alle)).catch((e) => { this.tall = null; throw e; });
+    return this.tall;
+  }
+
+  async tell(endringer) {
+    const tall = await this.tellere();
+    const nye = tellOpp(tall, endringer);
+    Object.assign(tall, nye);
+    await this.ctx.storage.put(nye);
   }
 
   async fetch(req) {
@@ -138,29 +154,33 @@ export class QuizRom extends DurableObject {
 
 // Hver versjon får sine egne objekter. De gamle kan leve videre lenge etter en deploy, med gammel kode.
 const romobjekt = (env, kode) => env.QUIZ.get(env.QUIZ.idFromName(`rom:${env.VERSJON.id}:${kode}`));
+const statistikk = (env) => env.QUIZ.get(env.QUIZ.idFromName('statistikk')); // det samme i alle versjoner
 
-async function lagRom(req, env) {
+async function lagRom(req, env, ctx) {
   const { vertsid, utseende } = tolk(req.headers.get('content-type'), await req.text());
   const rent = utseende && rensUtseende(utseende);
   const eier = await eierAv(vertsid);
   const nokkel = nyNokkel();
   for (let i = 0; i < 8; i++) {
     const rom = nyRomkode();
-    if (await romobjekt(env, rom).lagRom(rom, nokkel, eier, rent)) return { rom, nokkel };
+    if (!await romobjekt(env, rom).lagRom(rom, nokkel, eier, rent)) continue;
+    if (!erProve(eier)) ctx.waitUntil(statistikk(env).tell(romTall()).catch((e) => console.error('Får ikke talt rommet:', e.message)));
+    return { rom, nokkel };
   }
   throw new Error('Fant ingen ledig romkode. Prøv igjen.');
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) {
       // /ELG7 er mobilsiden til rommet. Resten er faste filer.
       return env.ASSETS.fetch(rensRom(url.pathname.slice(1)) ? new Request(new URL('/deltaker', url), req) : req);
     }
     if (url.pathname === '/api/rom' && req.method === 'POST') {
-      try { return json(200, await lagRom(req, env)); } catch (e) { return json(400, { feil: e.message }); }
+      try { return json(200, await lagRom(req, env, ctx)); } catch (e) { return json(400, { feil: e.message }); }
     }
+    if (url.pathname === '/api/statistikk' && req.method === 'GET') return json(200, oppsummer(await statistikk(env).tellere(), alleSporsmal));
     const kode = rensRom(url.searchParams.get('rom'));
     return kode ? romobjekt(env, kode).fetch(req) : json(404, BORTE);
   },

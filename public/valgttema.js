@@ -5,7 +5,7 @@ import { FORSTE_TEMA, TEMAER } from '/temaer.js';
 export const valgtTema = window.temavalg?.find((id) => Object.hasOwn(TEMAER, id)) ?? FORSTE_TEMA;
 
 // Lenker til sidene uten rom tar med temaet, så det følger med også når nettleseren ikke får lagre noe.
-const UTEN_ROM = ['/', '/regler', '/veiledning'];
+const UTEN_ROM = ['/', '/regler', '/veiledning', '/statistikk'];
 for (const trykk of ['click', 'auxclick']) {
   addEventListener(trykk, (e) => {
     const lenke = e.target.closest?.('a[href^="/"]');

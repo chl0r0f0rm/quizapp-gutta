@@ -7,7 +7,8 @@ import { readFile, rename, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { sjekkSporsmal } from './lib/spill.mjs';
 import { Quiz, STROMHODER, raskeRegler, tolk } from './lib/quiz.mjs';
-import { BORTE, ROMTID, eierAv, nyNokkel, nyRomkode, rensRom, ventMedStenging } from './lib/rom.mjs';
+import { BORTE, ROMTID, eierAv, erProve, nyNokkel, nyRomkode, rensRom, ventMedStenging } from './lib/rom.mjs';
+import { oppsummer, romTall, tellOpp } from './lib/statistikk.mjs';
 import { genserSvg } from './lib/genser.mjs';
 import { lydfiler, lydtype } from './lib/lydfiler.mjs';
 
@@ -46,7 +47,8 @@ const LYDMAPPER = { musikk: path.join(ROT, 'musikk'), team_sounds: path.join(ROT
 
 // Spørsmålene gamemaster legger til selv, ligger i en egen fil ved siden av.
 const EGNE = process.env.EGNE_SPORSMAL || path.join(ROT, 'egne-sporsmal.json');
-let skriver = Promise.resolve(); // én endring om gangen
+// Statistikken ligger ved siden av dem igjen, så den som prøver noe med en annen fil for spørsmålene, ikke teller med.
+const STATISTIKK = path.join(path.dirname(path.resolve(EGNE)), 'statistikk.json');
 // Windows nekter av og til et øyeblikk, når noe annet holder i fila. Da prøver vi igjen.
 async function byttUt(fra, til) {
   for (let i = 1; ; i++) {
@@ -56,19 +58,25 @@ async function byttUt(fra, til) {
     }
   }
 }
-const lager = {
-  async les() {
-    try { return JSON.parse(await readFile(EGNE, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
-  },
-  endre(f) {
-    const ferdig = skriver.then(async () => {
-      await writeFile(`${EGNE}.ny`, JSON.stringify(f(await this.les()), null, 2));
-      await byttUt(`${EGNE}.ny`, EGNE); // slik at et strømbrudd ikke etterlater en halv fil
-    });
-    skriver = ferdig.catch(() => {});
-    return ferdig;
-  },
-};
+function lagerfil(fil, tom) {
+  let skriver = Promise.resolve(); // én endring om gangen
+  return {
+    async les() {
+      try { return JSON.parse(await readFile(fil, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return tom; throw e; }
+    },
+    endre(f) {
+      const ferdig = skriver.then(async () => {
+        await writeFile(`${fil}.ny`, JSON.stringify(f(await this.les()), null, 2));
+        await byttUt(`${fil}.ny`, fil); // slik at et strømbrudd ikke etterlater en halv fil
+      });
+      skriver = ferdig.catch(() => {});
+      return ferdig;
+    },
+  };
+}
+const lager = lagerfil(EGNE, []);
+const tellere = lagerfil(STATISTIKK, {});
+const tell = (endringer) => tellere.endre((tall) => ({ ...tall, ...tellOpp(tall, endringer) }));
 // På laptopen deler alle rommene spørsmålene (eier er undefined). På nett ser hver gamemaster bare sine egne.
 const lagerFor = (eier) => ({
   les: async () => (await lager.les()).filter((s) => s.eier === eier),
@@ -88,7 +96,7 @@ function lagRom(eier, utseende) {
   do kode = nyRomkode(); while (rommene.has(kode));
   const rom = { nokkel: nyNokkel(), opprettet: Date.now() };
   const fjern = () => { clearTimeout(rom.klokke); rommene.delete(kode); };
-  rom.quiz = new Quiz({ hentSporsmal, lager: lagerFor(eier), egneLyder: lydfiler(LYDMAPPER.team_sounds), adresser, hostet: HOSTET, regler: raskeRegler(Number(process.env.QUIZ_FART)), rom: kode, vedSteng: fjern });
+  rom.quiz = new Quiz({ hentSporsmal, lager: lagerFor(eier), egneLyder: lydfiler(LYDMAPPER.team_sounds), adresser, hostet: HOSTET, regler: raskeRegler(Number(process.env.QUIZ_FART)), rom: kode, vedSteng: fjern, ...(!erProve(eier) && { tell }) });
   if (utseende) rom.quiz.spill.settUtseende(utseende); // valgt på forsiden
   const utlop = () => {
     const vent = ventMedStenging(rom.quiz, rom.opprettet, LEVETID);
@@ -98,6 +106,7 @@ function lagRom(eier, utseende) {
   };
   rom.klokke = setTimeout(utlop, LEVETID);
   rommene.set(kode, rom);
+  if (!erProve(eier)) tell(romTall()).catch((e) => console.error('Får ikke talt rommet:', e.message));
   return { rom: kode, nokkel: rom.nokkel };
 }
 
@@ -141,7 +150,7 @@ async function api(req, res, url, quiz, erVert) {
   res.on('close', quiz.koble({ ...skjerm, skriv, lukk: () => res.end() }));
 }
 
-const SIDER = { '/': 'forside.html', '/tv': 'tv.html', '/gm': 'gm.html', '/sporsmal': 'sporsmal.html', '/regler': 'regler.html', '/veiledning': 'veiledning.html' };
+const SIDER = { '/': 'forside.html', '/tv': 'tv.html', '/gm': 'gm.html', '/sporsmal': 'sporsmal.html', '/regler': 'regler.html', '/veiledning': 'veiledning.html', '/statistikk': 'statistikk.html' };
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const sti = url.pathname;
@@ -150,6 +159,7 @@ const server = http.createServer(async (req, res) => {
       const { vertsid, utseende } = await lesKropp(req);
       return json(res, 200, lagRom(HOSTET ? await eierAv(vertsid) : undefined, utseende));
     }
+    if (sti === '/api/statistikk' && req.method === 'GET') return json(res, 200, oppsummer(await tellere.les(), hentSporsmal()));
     if (sti.startsWith('/api/')) {
       const rom = rommene.get(rensRom(url.searchParams.get('rom')));
       if (!rom) return json(res, 404, BORTE);

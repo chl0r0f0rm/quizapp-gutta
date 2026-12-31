@@ -144,6 +144,18 @@ Bløffen er tatt ut av valgene og reglene, men koden ligger der. Vil du ha den t
 Trykk **Alle spørsmål** hos gamemaster. Der ligger alle kategoriene med spørsmål, svar og fasit, og du kan søke.
 Siden åpner seg i en egen fane, og bare gamemaster får se den. Ikke vis den på TV-en.
 
+## Statistikk
+
+Trykk **Statistikk** nederst på forsiden, eller åpne `/statistikk`. Der står det hvor mange rom som er laget, hvor mange quizer og deltakere det har vært i hver spillform, og hvor mange spørsmål som er spilt. Du kan også se quizer per måned, temaene, kategoriene, og hvor ofte og hvor godt hvert spørsmål er besvart.
+
+- Alle med adressen kan åpne siden. Den viser ingen fasit.
+- Bare summer lagres, aldri navn, romkoder eller hvem som svarte hva. Egne spørsmål telles samlet, uten teksten.
+- En quiz teller fra den første fasiten er vist. Et spørsmål teller hver gang fasiten vises.
+- Tellingen begynte med v2.11. Det som ble spilt før det, finnes ikke noe sted.
+- På Cloudflare blir tallene liggende når en ny versjon legges ut. På laptopen ligger de i `statistikk.json`, i samme mappe som de egne spørsmålene. De to stedene deler ikke tall.
+- Lager du et rom for å prøve noe på nett, kan `vertsid` begynne med `prove-`. Da telles det ikke.
+- Hva som telles, står i `lib/statistikk.mjs` og i `tell()` i `lib/spill.mjs`.
+
 ## Egne spørsmål
 
 Trykk **Egne spørsmål** hos gamemaster. Du kan lage spørsmål med fire svar, eller slider der spillerne gjetter et tall.

@@ -1,5 +1,6 @@
 // Felles for skjermene i Siste lag står, Bløffen, Hvem i rommet og Tegn og gjett.
 export const MODUSNAVN = { overlev: 'Siste {lag|spiller} står', bloff: 'Bløffen', hvem: 'Hvem i rommet?', tegn: 'Tegn og gjett' };
+export const FORMNAVN = { klassisk: 'Klassisk quiz', jeopardy: 'Jeopardy', bondesjakk: 'Bondesjakk', ...MODUSNAVN };
 
 // Så mange lag eller spillere tar hver spillform. Lobbyen tar imot så mange som den største.
 export const PLASS = { klassisk: 60, overlev: 60, jeopardy: 30, bondesjakk: 30, bloff: 30, hvem: 30, tegn: 30 };

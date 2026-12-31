@@ -1,0 +1,56 @@
+/* Statistikken. Bygger på veiledning.css. */
+main { width: min(100%, 62rem); }
+
+#tall { margin: 0 0 1rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+#tall div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .8rem .9rem; background: #fff; border: 2px solid #111; }
+#tall dt { font-size: .98rem; line-height: 1.3; }
+#tall dd { margin: 0; font: 900 2.6rem/1.1 var(--brod); color: var(--rod); overflow-wrap: anywhere; }
+
+th, td { overflow-wrap: break-word; }
+tbody th { background: #fff; color: #111; font-weight: 700; }
+thead th { font-size: .92rem; line-height: 1.3; vertical-align: bottom; }
+/* Tallene står under hverandre, med lik bredde på sifrene. */
+td { font-variant-numeric: tabular-nums; }
+th:nth-child(3) { width: auto; }
+#former th:first-child, #maaneder th:first-child { width: 24%; }
+th.bred { width: 40%; }
+#maaneder th.bred { width: 34%; }
+#pertema th.bred { width: 72%; }
+#sporsmal th:first-child { width: 64%; }
+#sporsmal tbody th { font-weight: 400; }
+small { display: block; font-size: .85rem; color: #555; }
+
+/* Søylene har samme farge i hele tabellen, for lengden er det eneste de skal si. */
+td:has(.soyle) { vertical-align: middle; }
+.soyle { display: inline-block; vertical-align: middle; width: calc(100% - 4.5rem); height: .9rem; margin-right: .6rem; }
+.soyle i { display: block; height: 100%; background: var(--rod); border-radius: 0 4px 4px 0; }
+
+#filter { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-bottom: .8rem; }
+#filter label { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+#filter :is(input, select) { min-width: 0; max-width: 100%; padding: .4rem .6rem; font-weight: 400; color: #111; background: #fff; border: 2px solid #111; }
+#filter .sok { flex: 1 1 16rem; }
+#filter .sok input { flex: 1; }
+#treff { margin-bottom: .4rem; }
+#alle, #flere { font-size: 1.1rem; }
+
+@media (max-width: 44rem) {
+  #tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #tall dd { font-size: 2.1rem; }
+  .soyle { width: calc(100% - 3.4rem); margin-right: .4rem; }
+  #sporsmal th:first-child { width: 54%; }
+  #kategorier th:first-child { width: 38%; }
+  #kategorier th.bred { width: 36%; }
+  #filter label { flex: 1 1 100%; }
+  #filter select { flex: 1; width: 0; }
+
+  /* Tabellene med mange kolonner blir til ett kort per rad. */
+  .kortpaamobil { display: block; background: none; }
+  .kortpaamobil thead { display: none; }
+  .kortpaamobil tbody { display: grid; gap: .7rem; }
+  .kortpaamobil tr { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border: 2px solid #111; }
+  .kortpaamobil :is(th, td) { width: auto !important; border: 0; padding: .3rem .6rem; }
+  .kortpaamobil th { grid-column: 1 / -1; background: var(--blekk); color: #fff; }
+  .kortpaamobil td::before { content: attr(data-navn); display: block; font-size: .85rem; color: #555; }
+  .kortpaamobil td:has(.soyle) { grid-column: 1 / -1; padding-top: .5rem; }
+  .kortpaamobil td:has(.soyle)::before { content: none; } /* overskriften over tabellen sier alt at det er quizer */
+}

@@ -10,7 +10,7 @@ window.temavalg = (() => {
   // Forsiden viser det siste valget. De andre sidene følger siden de ble åpnet fra.
   const valg = (sti === '/' && svar === 'ja' ? [lagret, iAdressen] : [iAdressen, lagret]).filter((id) => /^[a-z]+$/.test(id ?? ''));
   // Rommet kan ha et annet tema enn det som er lagret her. Bare gamemaster gjetter, for rommet er laget i samme nettleser.
-  const tidlig = ['/', '/regler', '/veiledning'].includes(sti) ? valg[0] ?? 'gutta' : ['/gm', '/sporsmal'].includes(sti) ? valg[0] : valg.find((id) => id === iAdressen);
+  const tidlig = ['/', '/regler', '/veiledning', '/statistikk'].includes(sti) ? valg[0] ?? 'gutta' : ['/gm', '/sporsmal'].includes(sti) ? valg[0] : valg.find((id) => id === iAdressen);
   if (tidlig) document.documentElement.dataset.tema = tidlig;
   return valg;
 })();

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistikk – Kvisster</title>
+<script src="/forst.js"></script>
+<link rel="stylesheet" href="/felles.css">
+<link rel="stylesheet" href="/veiledning.css">
+<link rel="stylesheet" href="/statistikk.css">
+<link rel="stylesheet" href="/temaer.css">
+</head>
+<body>
+<main class="ramme">
+  <header>
+    <h1>Statistikk</h1>
+    <p id="siden" role="status">Henter tallene …</p>
+  </header>
+
+  <div id="innhold" hidden>
+    <dl id="tall"></dl>
+    <p id="ellers"></p>
+
+    <section>
+      <h2>Spillformene</h2>
+      <table id="former" class="kortpaamobil">
+        <thead><tr><th>Spillform</th><th>Quizer</th><th>Spilt ferdig</th><th>Deltakere</th><th>Flest i én quiz</th><th>Spørsmål</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Quizer per måned</h2>
+      <table id="maaneder" class="kortpaamobil">
+        <thead><tr><th>Måned</th><th class="bred">Quizer</th><th>Rom</th><th>Deltakere</th><th>Spørsmål</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Temaene</h2>
+      <table id="pertema">
+        <thead><tr><th>Tema</th><th class="bred">Quizer</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Kategoriene</h2>
+      <p id="omkategorier"></p>
+      <table id="kategorier">
+        <thead><tr><th>Kategori</th><th class="bred">Ganger spilt</th><th>Brukt</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button type="button" class="knapp" id="alle" hidden>Vis alle kategoriene</button>
+    </section>
+
+    <section>
+      <h2>Spørsmålene</h2>
+      <p id="omsporsmal"></p>
+      <div id="filter">
+        <label class="sok">Søk <input id="sok" type="search" autocomplete="off" placeholder="Ord i spørsmålet"></label>
+        <label>Kategori <select id="velgkategori"><option value="">Alle</option></select></label>
+        <label>Vis først <select id="rekkefolge">
+          <option value="mest">Mest spilt</option>
+          <option value="minst">Minst spilt</option>
+          <option value="vanskelig">Vanskeligst</option>
+          <option value="lett">Lettest</option>
+        </select></label>
+      </div>
+      <p id="treff" role="status"></p>
+      <table id="sporsmal">
+        <thead><tr><th>Spørsmål</th><th>Ganger spilt</th><th>Riktige svar</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button type="button" class="knapp" id="flere" hidden>Vis flere</button>
+    </section>
+
+    <section>
+      <h2>Slik telles det</h2>
+      <ul>
+        <li>En quiz teller fra den første fasiten er vist. Avbrytes den før det, er den ikke med.</li>
+        <li>Et spørsmål teller hver gang fasiten vises.</li>
+        <li>En deltaker er en spiller eller et lag. Den som er med på tre quizer, teller tre ganger.</li>
+        <li>Navn, romkoder og hvem som svarte hva, lagres ikke. Teksten i egne spørsmål lagres heller ikke.</li>
+      </ul>
+    </section>
+  </div>
+  <p class="tilbake"><a class="knapp" href="/">Til forsiden</a></p>
+</main>
+<script type="module" src="/statistikk.js"></script>
+</body>
+</html>
