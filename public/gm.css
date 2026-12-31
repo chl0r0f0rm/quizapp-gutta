@@ -15,7 +15,7 @@ main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr
 .navnefelt { display: flex; align-items: center; gap: .8rem; font-weight: 700; }
 .navnefelt input { flex: 1; min-width: 0; font-size: 1.2rem; font-weight: 700; color: #111; background: #fff; border: 2px solid #111; padding: .3rem .6rem; }
 .navnefelt input::placeholder { color: #666; font-weight: 400; }
-.navnefelt select { font-size: 1.05rem; font-weight: 700; color: #111; background: #fff; border: 2px solid #111; padding: .3rem; }
+.navnefelt select { font-size: 1.05rem; font-weight: 700; color: #111; background: #fff; border: 2px solid #111; padding: 0 .3rem; }
 #temaer { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; }
 #spillform { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 #spillform button { border: 3px solid #111; background: #fff; color: #111; padding: .3rem .6rem; font-weight: 700; }

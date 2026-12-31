@@ -13,6 +13,7 @@ a.knapp { text-decoration: none; }
 #filter { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 -1.2rem; padding: .8rem 1.2rem; background: var(--krem); border-bottom: 3px solid var(--blekk); }
 #filter label { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
 #filter :is(input, select) { min-width: 0; font-weight: 400; color: #111; background: #fff; border: 2px solid #111; padding: .4rem .6rem; }
+#filter select { height: 2.3rem; padding-block: 0; } /* like høyt som søket, med plass til skriften i alle temaene */
 #filter .sok { flex: 1 1 16rem; }
 #filter .sok input { flex: 1; }
 #filter .smal { display: none; }
